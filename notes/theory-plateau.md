@@ -10,7 +10,16 @@ Take a one-hidden-layer sigmoid network with m hidden units, a sigmoid output, a
 
 where c_j = (1/2n) Σᵢ eᵢ h′ⱼ(xᵢ) x̃ᵢ, eᵢ = 1/2 − yᵢ, h′ⱼ is the slope of unit j, and x̃ᵢ is the input with a 1 appended.
 
-For the d = 2 and 3 cases checked here, c_j is an analytic function of that unit's input weights and is nonzero at tested points, so it is nonzero for almost every choice. The count is then exactly m.
+For d = 2 and d = 3, c_j is nonzero for almost every choice of that unit's input weights (see the examples below), so the count is then exactly m.
+
+## Analytic nonzero examples
+
+c_j is analytic in unit j's input weights and bias, so one point with c_j ≠ 0 shows that its zeros have measure zero. For parity, eᵢ = (−1)^|xᵢ| / 2, where |x| is the number of ones in x. Give the unit input weights all equal to ln 3 and bias 0. Its slope at x is then h′(|x|), with h′(k) = 3ᵏ / (1 + 3ᵏ)², that is 1/4, 3/16, 9/100 and 27/784 for k = 0 to 3. The bias component of c_j is (1/4n) Σₓ (−1)^|x| h′(|x|):
+
+- d = 2 (n = 4): (1/16) (1/4 − 2·3/16 + 9/100) = −7/3200.
+- d = 3 (n = 8): (1/32) (1/4 − 3·3/16 + 3·9/100 − 27/784) = −377/156800.
+
+Both are nonzero. No claim is made here for d above 3.
 
 ## Proof
 
@@ -40,7 +49,7 @@ The column of B for output weight j holds c_j in unit j's block. The bias column
 
 - Real runs do not sit at such points. At step 100 only 47 of 200 pilot runs had exactly two negative eigenvalues. In the median run, though, the first two (−0.0048, −0.0022) are much larger in size than the third (−0.0003).
 - It does not explain why a more negative second eigenvalue predicts failure.
-- It needs balanced labels. If the constant output is not 1/2, σ″ ≠ 0 and the G block changes.
+- It needs the output bias to be zero as well as the output weights. With a nonzero bias the constant output is not 1/2, σ″ ≠ 0, the G block changes and this proof does not apply. Balanced labels are not needed: at zero output parameters the output is 1/2 and the loss is 0.25 for any 0/1 labels, although which c_j vanish does depend on the labels.
 
 ## Next
 
