@@ -41,4 +41,16 @@ The one-look tests compare 90 small panels against unrestricted randomized count
 
 The synthetic measurements in defer.py and the --measure modes of backend.py and full_control.py need native Apple MPS and PYTORCH_ENABLE_MPS_FALLBACK=0. The committed prices are the input to the reproducible calculations. Any new price sample belongs in a separate study.
 
-To typeset the Markdown with the local Tectonic cache and STIX Two fonts, run `python3 synthesis/build_paper.py --appendices synthesis/MANUSCRIPT.md /tmp/curvature-manuscript.pdf`. The early Boolean-network paper in paper/ is an earlier research direction.
+## Building the manuscript
+
+The PDF uses the single-column A4 layout of the [Springer Nature LaTeX template](https://www.springernature.com/la/authors/campaigns/latex-author-support). The manuscript and four proof files supply the text and equations. [references.json](references.json) supplies publication details for the linked literature in citation order. The earlier Boolean-network paper in `paper/` is a separate research direction.
+
+Use Python 3.10 or later, Tectonic with a populated package cache and a local copy of `sn-jnl.cls` from the template. This build uses the class dated 2019/11/18 v0.1 with `sn-mathphys-num`. A different class version may change page breaks. Set `SN_JNL_CLASS` to its path, place it beside the manuscript, or pass the path explicitly.
+
+```sh
+python3 -B synthesis/build_paper.py --appendices \
+  --class-file /path/to/sn-jnl.cls --tex-output /tmp/paper.tex \
+  synthesis/MANUSCRIPT.md /tmp/paper.pdf
+```
+
+The build runs offline. Keep the generated `paper.tex` and `sn-jnl.cls` together to edit the LaTeX version. References are included in the TeX source.

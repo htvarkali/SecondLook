@@ -4,7 +4,15 @@
 
 ## Abstract
 
-A partial validation check can rule out a training checkpoint early, but each intermediate decision can force the host to wait for an accelerator. How much can more decisions save? For a uniformly sampled validation panel, we show that a single sequential rule can approach a classical bound on the value of extra observations when the benefits of early exits are flexible. With cost proportional to images processed, the two-look bound remains sharp. With three or more looks, every fixed grid size and risk level has a strictly smaller supremum. As the risk limit tends to zero, that distinction vanishes in relative terms when the panel can grow with the grid and risk level. These results assume free intermediate decisions and concern savings on failing checks. We then measure the costs that the idealization removes. Five paired experiments on one Apple M1 cover 1,680 attempts, including 165 failures. On a plain CNN, history-based screening cut images scored by 13.70% and 18.23% while time per verified hit changed by less than 0.23% on either task. Larger residual gains were largely captured by a simple two-look rule. No experiment passed its primary test on both tasks. In a separate 55% CIFAR-10 development study, every start passed on the first scheduled check, leaving no failed check to shorten.
+**Purpose.** A partial validation check can rule out a training checkpoint early, but each intermediate decision can force the host to wait for an accelerator. How much can more decisions save?
+
+**Methods.** We bound the savings on failing checks for a uniformly sampled validation panel when intermediate decisions are free. We then measure the costs that this idealization removes. Five paired experiments on one Apple M1 cover 1,680 attempts, including 165 failures.
+
+**Results.** A single sequential rule can approach a classical bound on the value of extra observations when the benefits of early exits are flexible. With cost proportional to images processed, the two-look bound remains sharp. With three or more looks, every fixed grid size and risk level has a strictly smaller supremum. As the risk limit tends to zero, that distinction vanishes in relative terms when the panel can grow with the grid and risk level. On a plain CNN, history-based screening cut images scored by 13.70% and 18.23% while time per verified hit changed by less than 0.23% on either task. A simple two-look rule captured most of the larger residual network gains. In a separate 55% CIFAR-10 development study, every start passed on the first scheduled check, leaving no failed check to shorten.
+
+**Conclusion.** Scoring fewer images did not reliably shorten the time to a verified hit. No experiment passed its primary test on both tasks.
+
+**Keywords:** Sequential validation, Neural network training, Early rejection, Computational cost, Risk control
 
 ## 1. The cost of finding the first hit
 
@@ -27,6 +35,8 @@ A [bounded prophet inequality](https://digitalcommons.calpoly.edu/rgp_rsr/57/) d
 For each task we took three disjoint, class-balanced subsets of the training archive. We trained on 12,000 images, monitored a fixed panel of 6,000 and audited terminal accuracy on a separate 2,000. We kept the official evaluation sets closed. CIFAR-100 received fixed Gaussian pixel noise with standard deviation 32, clipped to the range 0–255. This is a custom corruption. We resized Tiny ImageNet training images from 64 × 64 to 32 × 32 by bilinear interpolation. The [data record](../late/DATA.md) and [split specification](../late/PROTOCOL.md) document the source archives and sampling.
 
 Six development trajectories per task determined the [targets and first checks](../late/calibration/policy.json). We took each trajectory’s highest count through update 160, then the lower median of the six maxima, subject to a floor of twice chance performance. Monitoring began at the earliest development hit. The same settings applied to both networks.
+
+**Table 1.** Validation thresholds and monitoring windows for the paired experiments
 
 | Task | Required correct | Accuracy | First update | Last update |
 |---|---:|---:|---:|---:|
@@ -90,6 +100,8 @@ For example, if all currently correct IDs were in $A$ and the checkpoint was six
 
 The first three experiments tested screens against original and then optimized full validation. Entries below are percentage savings per hit with paired intervals. The residual transfer row was exploratory. Start counts are per task. The first two experiments used the plain network.
 
+**Table 2.** Percentage savings in time per hit in the first three experiments
+
 | Comparison | Noisy CIFAR-100 | Tiny ImageNet |
 |---|---:|---:|
 | [One look vs original full](../late/results/REPORT.md), 16 starts | 4.86 [−8.28, 16.60] | 6.50 [0.48, 12.07] |
@@ -104,6 +116,8 @@ Fusing classification with invalid-value detection and removing intermediate tra
 ### Residual network on fresh starts
 
 The [residual replication](../replicate/PROTOCOL.md) compared six policies on 36 new starts per task. It retained stock AdamW and the optimized full control with inference batches of at most 512. Each arm achieved 32 hits on CIFAR and 17 on Tiny. Joint reduced milliseconds per hit from 1,277.50 to 1,084.27 and from 3,381.88 to 2,645.15. Tiny fell one hit short of the minimum. The [primary criterion failed](../replicate/results/REPORT.md) despite positive intervals on both tasks.
+
+**Table 3.** Percentage savings in time per hit on the residual network
 
 | Percentage saved | Noisy CIFAR-100 | Tiny ImageNet |
 |---|---:|---:|
@@ -121,6 +135,8 @@ The additional claim required positive lower endpoints for joint against fixed, 
 The [plain experiment](../plaincheck/PROTOCOL.md) compared two implementation changes with the same stock AdamW and optimized full check. **Flat** used one parameter vector and a matching gradient vector for AdamW, retaining the prior full check in batches of at most 512. **Packed full** also scored the entire panel in one forward pass. Each screen shared the packed optimizer and used one forward pass per requested chunk. **Fresh** repeated the uniform one-look rule with a new permutation at every check. History changed both the ordering and the conditional cutoff.
 
 All six policies achieved 36 of 36 hits on both tasks. Packed full reduced milliseconds per hit from 387.66 to 370.30 on CIFAR and from 488.66 to 459.20 on Tiny. History took 369.89 and 460.22. The [primary systems comparison](../plaincheck/results/REPORT.md) fell short of 5% on CIFAR. The additional claim required a primary pass and at least 5% savings with positive lower bounds for history against both full controls on both tasks.
+
+**Table 4.** Percentage savings in time per hit on the plain network
 
 | Percentage saved | Noisy CIFAR-100 | Tiny ImageNet |
 |---|---:|---:|
@@ -236,6 +252,8 @@ The most important limitation of the first five studies is their reliance on low
 
 The rule required at least two hits and a modeled ceiling of at least 5% for deferred gathering at 1,536 images on both grids. All starts cleared 55% at the very first scheduled check on each grid. The [recorded outcomes](../transferlab/results/REPORT.md) therefore test opportunity at the selected checkpoints. There were no failures at which early rejection could have helped. The entire modeled difference came from small measured differences in completion price.
 
+**Table 5.** CIFAR-10 development runs at a 55% target on the wider network
+
 | Schedule | First check | Hits | Seconds per hit | Secondary accuracy | Deferred ceiling |
 |---|---:|---:|---:|---:|---:|
 | Every 100 steps | 300 | 3/3 | 16.314 | 61.60% | 0.0394% |
@@ -270,6 +288,8 @@ The next comparison should identify a schedule from independent trajectories, re
 The PDF includes four technical appendices covering [sequential comparison](SPENDING.md), [linear prices at fixed risk](LINEAR.md), [the vanishing-risk limit](GROWING.md) and [randomized lengths and recovery](THEORY.md).
 
 This AI-assisted research draft synthesizes five closed timing experiments. The later development series and synthetic diagnostics are separate. It has not undergone external peer review. The links below pair each design with the original attempt records and offline replay instructions.
+
+**Table 6.** Attempts and failures in the five paired timing experiments
 
 | Study | Attempts | Failed attempts | Evidence |
 |---|---:|---:|---|
