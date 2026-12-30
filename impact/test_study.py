@@ -41,6 +41,31 @@ class TestStudy(unittest.TestCase):
         finally:
             torch.set_num_threads(cpu)
 
+    def test_source_coverage(self):
+        sources = study.source_hashes()
+        for path in ("extensions/training.py","extensions/decisions.py","extensions/study.py",
+                     "frontiers/transfer/experiment.py","frontiers/comparisons/benchmark.py",
+                     "diagnostics/policies/policy.py","impact/filter.py"):
+            self.assertIn(path,sources)
+
+    def test_interrupted_timing_is_preserved(self):
+        def fail_second(task,data,split,index,target,arm,runtime):
+            if split=="test":
+                if (folder/"timings.jsonl").stat().st_size:
+                    raise InterruptedError("fixture")
+                return dict(seed=7)
+        with TemporaryDirectory() as tmp, patch.object(study,"panels",toy), \
+             patch.object(study,"verify",return_value={k:(None,None) for k in TASKS}), \
+             patch.object(study,"attempt",fail_second):
+            folder = Path(tmp)
+            (folder/"lock.json").write_text("{}")
+            with self.assertRaises(InterruptedError):
+                study.evaluate_timed(None,folder)
+            self.assertTrue((folder/"started.json").is_file())
+            self.assertEqual((folder/"timings.jsonl").read_text(),study.encode(dict(seed=7,order=0)))
+            with self.assertRaises(FileExistsError):
+                study.evaluate_timed(None,folder)
+
     def test_synthetic_pipeline_and_corruption(self):
         cpu = torch.get_num_threads()
         torch.set_num_threads(1)

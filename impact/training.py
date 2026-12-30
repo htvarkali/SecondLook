@@ -103,7 +103,7 @@ def attempt(task, data, split, index, target, arm="Record", runtime=None):
     total = tick()-start
     if arm != "Record":
         return dict(task=task, seed=seed, index=index, arm=arm, limit=limit, stop=step,
-                    solved=hit is not None, routed=routed, bought=bought, forced=int(forced),
+                    accuracy=history, solved=hit is not None, routed=routed, bought=bought, forced=int(forced),
                     observe_ns=observe_ns, screen_ns=screen_ns, check_ns=check_ns,
                     probe_ns=probe_ns, paid_ns=paid_ns, elapsed_ns=total)
     if not np.isfinite(cheap+extra+control).all():

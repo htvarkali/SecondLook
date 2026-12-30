@@ -17,7 +17,7 @@ The two tasks recognize 26 classes from printed-letter measurements or speech fe
 
 The deployed controller evaluates a frozen forest that may use four new inputs. Each measurement costs four gradient calls. The [implementation](filter.py) represents each tree leaf by a bit, then intersects the masks compatible with the visible features. If the bounds force a single answer, return that paid answer. Otherwise measure as usual. Both filtered and unfiltered models use the same accelerated full-input scorer. Every decision must match an independent replay. Testing speed requires a separate comparison to simply spending those updates on training.
 
-The study records 384 development trajectories, verifies fitted model fingerprints including the delayed control, and evaluates 128 new seeds in eight paired conditions. The [protocol](PROTOCOL.md) sets the decision criteria before fitting. The results directory is populated in two reviewed releases. A model freeze contains development.jsonl, setup.json and lock.json. A full release also contains timings.jsonl, reference.jsonl, summary.csv, contrasts.csv and REPORT.md.
+The study records 384 development trajectories, verifies fitted model fingerprints including the delayed control, and evaluates 128 new seeds in eight paired conditions. The [protocol](PROTOCOL.md) sets the decision criteria before fitting. The results directory is populated in two reviewed releases. A model freeze contains development.jsonl, setup.json and lock.json. A full release also contains started.json, timings.jsonl, reference.jsonl, summary.csv, contrasts.csv and REPORT.md.
 
 ### Reproduce
 

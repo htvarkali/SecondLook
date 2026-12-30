@@ -70,6 +70,16 @@ def records(folder, test=False):
     return groups
 
 
+def source_hashes():
+    """Bind the project code, including imported training, decisions and feature extraction."""
+    repo = ROOT.parent
+    paths = [ROOT/"PROTOCOL.md", ROOT/"pilot.json", repo/"requirements.txt",
+             repo/"extensions"/"requirements.txt"]
+    for package in ("impact", "extensions", "diagnostics", "frontiers"):
+        paths.extend((repo/package).rglob("*.py"))
+    return {p.relative_to(repo).as_posix(): original.digest(p) for p in sorted(paths)}
+
+
 def reconstruct(folder):
     data = records(folder)
     policies, setup, choices = {}, {}, {}
@@ -86,8 +96,7 @@ def reconstruct(folder):
                              delay=original.tree_digest(p.delay) if p.delay else None,
                              control=original.tree_digest(b.control.base.models["TimeRich"])
                              if p.price is not None else None)
-    code = [*ROOT.glob("*.py"),ROOT/"PROTOCOL.md",ROOT/"pilot.json"]
-    lock = dict(sources={p.name:original.digest(p) for p in code},inputs=ARCHIVES,
+    lock = dict(sources=source_hashes(),inputs=ARCHIVES,
                 rows=original.digest(folder/"development.jsonl"),choices=choices,
                 seeds=SEED,n=N,order=sha256(encode(list(order())).encode()).hexdigest(),
                 cpu=platform.machine(),system=platform.system(),python=platform.python_version(),
@@ -106,6 +115,7 @@ def develop(root,folder=OUT):
             for split,n in FIT.items():
                 for i in range(n):
                     f.write(encode(attempt(name,data,split,i,target)))
+                    f.flush()
     _,lock,setup = reconstruct(folder)
     store(folder/"setup.json",encode(setup))
     lock["setup"] = original.digest(folder/"setup.json")
@@ -159,7 +169,7 @@ def audit(row, ref, expected, runtime):
         require(row["limit"]==limit,"Wrong continuation decision")
     require((row["probe_ns"]>0)==bought and (row["paid_ns"]>0)==bought and
             (row["check_ns"]>0)==(arm=="Certified" and routed),"Acquisition accounting")
-    require(row["secondary"]==(ref["secondary"] if solved else None),"Secondary panel drift")
+    require(row["accuracy"]==ref["accuracy"][:stop//5+1],"Monitored accuracy path changed")
 
 
 def reports(folder,policies,rows):
@@ -167,34 +177,42 @@ def reports(folder,policies,rows):
     raw = records(folder,test=True)
     expected = {k:reference_actions(policies[k][0],raw[k,"test"]) for k in TASKS}
     require(len(rows)==len(TASKS)*N*len(ARMS),"Incomplete timing blocks")
+    require((folder/"started.json").read_text()==marker(folder),"Timing manifest changed")
+    scored = []
     for r, (name,i,j,arm) in zip(rows,order()):
         require((r["task"],r["index"],r["order"],r["arm"])==(name,i,j,arm),"Timing order drift")
         audit(r,raw[name,"test"][i],expected[name],policies[name][1])
-    return render(rows,json.loads((folder/"setup.json").read_text()))
+        secondary = raw[name,"test"][i]["secondary"] if r["solved"] else None
+        scored.append(dict(r,secondary=secondary))
+    return render(scored,json.loads((folder/"setup.json").read_text()))
+
+
+def marker(folder):
+    return encode(dict(lock=original.digest(folder/"lock.json"),blocks=len(TASKS)*N,
+                       attempts=len(TASKS)*N*len(ARMS)))
 
 
 def evaluate_timed(root,folder=OUT):
     models = verify(folder)
+    store(folder/"started.json",marker(folder))
     data = {k:panels(k,root) for k in TASKS}
     targets = {k:goal(k) for k in TASKS}
     for k in TASKS:
         for arm in ARMS:
             attempt(k,data[k],"warm",2,targets[k],arm,models[k][1])
-    rows = []
-    for k,i,j,arm in order():
-        r = attempt(k,data[k],"test",i,targets[k],arm,models[k][1])
-        rows.append(dict(r,order=j))
+    with (folder/"timings.jsonl").open("x") as f:
+        for k,i,j,arm in order():
+            r = attempt(k,data[k],"test",i,targets[k],arm,models[k][1])
+            f.write(encode(dict(r,order=j)))
+            f.flush()
     # Each reference run is outside the timed comparison. Never use it to make an early decision.
     with (folder/"reference.jsonl").open("x") as f:
         for k in TASKS:
             for i in range(N):
                 r = attempt(k,data[k],"test",i,targets[k])
                 f.write(encode(r))
-    raw = records(folder,test=True)
-    for r in rows:
-        ref = raw[r["task"],"test"][r["index"]]
-        r["secondary"] = ref["secondary"] if r["solved"] else None
-    store(folder/"timings.jsonl","".join(map(encode,rows)))
+                f.flush()
+    rows = list(map(json.loads,(folder/"timings.jsonl").read_text().splitlines()))
     for name,text in reports(folder,models,rows).items():
         store(folder/name,text)
 
