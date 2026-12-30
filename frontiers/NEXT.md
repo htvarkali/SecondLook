@@ -1,56 +1,55 @@
-# Can a few validation decisions pay for themselves?
+# Should the count choose the next validation read?
 
-Probe 4 | sparse | 1
+Probe 5 | adaptive | 1
 
-This is a prediction for the [scheduled offline comparison](../late/SPARSE.md) before computation. It uses released paths and prices. No new timings, retuning or changes to earlier decisions are proposed.
+This is a post hoc, offline prediction on [released paths](../syncstudy/results/REPORT.md), written before running the [probe 5 driver](../syncstudy/adaptive.py). It proposes no new training, timing or retuning. Those paths and the realized results of the two-look screen were already public, so the forecast is not blind.
 
-## Full-price prediction
+## Prediction
 
-I predict that development selects **one** on noisy CIFAR-100 and **thirds** on Tiny ImageNet. On the 16 late-control paths per task, I expect one to beat zero but tie the deployed rule by construction, and thirds to beat both controls. **Joint prediction — fail.**
+At the primary prices, h = 250 and R = 6,000 image equivalents, I predict:
 
-The [development counts](../late/calibration/policy.json) include 12 subthreshold checks on noisy and 31 on Tiny, with six first hits each. Tiny offers more chances to exit early per hit that must pay for every look. I expect the 2,048 prefix to catch enough weak Tiny checks to justify a second decision on survivors. On noisy I expect the extra decisions on near-target checks to consume the gain.
+- **noisy100:** adaptive minus the strongest of the four controls is at most 0.000001.
+- **tiny200:** that margin exceeds 0.000001.
+- **Joint decision — fail.**
 
-**Rival — joint pass.** Development selects thirds on both tasks and it beats both controls on each roster. A later second look at 4,096 could catch enough borderline noisy failures missed at 3,584 to cover its cost. A different selection refutes the corresponding forecast even if the joint verdict agrees.
+The adaptive method must use the [eleven-look mixture](../late/diagnostic.json), prefixes 512 through 5,632. Its cutoffs are tighter than some control cutoffs:
 
-## Frozen comparison
+| Task | Look | Mixture components | Control |
+|---|---:|---:|---:|
+| noisy100 | 2,560 | 178 | pair 181 |
+| noisy100 | 3,584 | 260 | one 265 |
+| noisy100 | 4,096 | 302 | pair 305 |
+| tiny200 | 2,560 | 35 | pair 37 |
+| tiny200 | 3,584 | 54 | one 57 |
+| tiny200 | 4,096 | 64 | pair 64 |
 
-[Primary decision](../late/SPARSE.md) reproduced verbatim
+So adaptive does not contain One or Pair and can lose to them. I expect this loss, plus a prior fitted on only 18 development checks, to outweigh state-dependent jumps on noisy100. Tiny has 37 development checks and smaller gaps at 4,096. I expect jumps to pay there. This is a judgment, not a calculation.
 
-> At full measured price, the rule selected on development must yield strictly greater projected savings than both zero and the deployed one-look rule in each task. Pay no credit for alternative prices or hindsight winners. A pass motivates a future live comparison. Failure argues against adding look decisions at the measured prices. The half-frequency schedule changes which checkpoints qualify and remains a separate practical competitor.
+A noisy100 margin above 0.000001 or a tiny200 margin at or below it refutes the corresponding forecast, even if the joint verdict agrees.
 
-The [implementation](../late/sparse.py) maximizes projected net savings separately on six development paths per task at each price. First in this order wins ties.
+**Rival — joint pass.** The margin exceeds 0.000001 on both tasks because choosing the next look from the count saves enough reads and images to repay the tighter cutoffs.
 
-| Rule | Intermediate prefixes out of 6,000 |
+## Controls and fixed inputs
+
+| Policy | Rule |
 |---|---|
-| tail | None, full late reference |
-| one | 3,584 |
-| early_pair | 1,536 and 3,584 |
-| thirds | 2,048 and 4,096 |
-| quarters | 1,536, 3,072 and 4,608 |
-| many | Previously fitted active boundaries every 512 through 5,632, starting at 512 on noisy and 1,024 on Tiny |
+| Full late | Finish every panel. Net score is zero. |
+| One | At 3,584 reject counts of 265 or less (noisy100) or 57 or less (tiny200). |
+| Pair | At 2,560 reject 181 or less, or 37 or less. Inspect 4,096 only for 182–201 or 38–44. Reject there at 305 or less, or 64 or less. |
+| Fixed | In each component, the best of all 2,048 look subsets on development, with the smallest mask on ties and the same impossible-rejection bypass. |
 
-Only the three new grids use new fits. The [common-rule optimizer](../late/OPTIMAL.md) maximizes expected images avoided on subthreshold development checks. Under uniform order independent of fixed predictions, the mixture of up to two cutoff schedules must reject with probability at most 1% at every passing full count. This is a per-check constraint. Every claimed hit needs full verification.
+All policies use the 6,000-image panel, targets 486 and 117, and the same 36 fast trajectories per task. Twin runs are excluded. Fixed and Adaptive use the same component cutoffs and integer mixing weights. Both are selected on the six [development paths](../late/calibration/paths.jsonl) per task, from the late start through the first hit or horizon, then frozen. Ties and unseen states follow [the design](../syncstudy/ADAPTIVE.md). Each score is expected failure images omitted minus h times net extra reads minus R times missed hits, averaged over uniform image orders.
 
-Keep the [late protocol](../late/PROTOCOL.md) and fitted starts of 140 and 100 updates, targets 486 and 117 respectively. Count every tenth update from the start through first verified hit or update 240, including failures. Score all six rules on the same 16 tail paths per task. Average over uniform orders and the mixing coin. Credit only images avoided below target. Charge every active intermediate decision reached, including the first and those on first hits. Report expected first-hit misses separately.
+## Exact decision
 
-## Prices and evidence against extra looks
+The probe passes only if Adaptive exceeds Full late, One, Pair and Fixed, each by more than 0.000001 image equivalents in aggregate, on both tasks at h = 250 and R = 6,000. Otherwise it fails. Report all margins. The other prices, h = 0, 125 and 500 at R = 6,000 and R = 250 and 12,000 at h = 250, are sensitivity checks and never replace the primary result. Run twice with identical output bytes before evidence review.
 
-Multiply expected credited images by combined tail and twin validation time per image, then subtract expected decisions times the packed fee. Use unrounded inputs throughout. Half and zero fees are descriptive only.
+## Theory check
 
-- The [diagnostic](../late/diagnostic.json) gives 7,953.09 and 8,394.44 ns per image. Many expects 452.95 and 810.53 active decisions against 50 and 110 for one. Expected first misses rise from 0.0192 to 0.0277 and from 0.0310 to 0.0387.
-- The [synthetic MPS benchmark](../late/overhead.py) forced full passes in 32 paired rounds per width. Packed many minus packed single divided by 10 or 9 extra decisions averaged [2.09 and 1.83 ms](../late/SPARSE.md), above the [many versus one break-even estimates](../late/FINDINGS.md) of 0.41 and 0.70 ms. This comparison leaves the sparse grids unresolved.
+Inspection of [the two-boundary argument](../syncstudy/WINDOW.md), [the optimizer](../syncstudy/jump.py), [the subset enumerator](../syncstudy/subsets.py) and the driver found no material error in read accounting, tie order or the crossing certificate. A rejection by either selective policy lies inside its component's full-grid crossing event, so the certified mixture bound of 1% still applies per start. Exact risk values and agreement between enumeration and individual evaluation are checked by the driver at run time. Neither they nor the tests were executed for this proposal.
 
-## What the clocks measured
+## Limitations
 
-The [earlier live trial](../late/FINDINGS.md) failed jointly. One saved 4.86% on noisy and 6.50% on Tiny against the average late controls. Half-frequency cost less on both but delayed 10/16 and 6/15 hits.
+The optimality result holds only for the fitted development prior, count-only observations and a common fee. It ignores information from earlier checkpoints. The evaluation reuses 36 starts per task from one small CNN, one fixed training-split panel, one device and low targets. The model omits setup, dispatch, batch shape, saturation, scheduling and recovery after a missed hit. A tiny positive margin has no practical meaning, and there is no uncertainty interval or multiplicity adjustment.
 
-The separate [Metal trial](../syncstudy/README.md) used [conditional thresholds fit on development](../syncstudy/PROTOCOL.md) at a nominal price of 250 images. It inspected 4,096 only for counts of 182–201 or 38–44 at 2,560. Its [measured costs](../syncstudy/results/REPORT.md) include failed starts and use the matched optimized fast and twin average within seed.
-
-| Task | Conditional vs optimized ms per hit | Saving and nominal 97.5% interval |
-|---|---:|---:|
-| Noisy CIFAR-100 | 651.86 vs 641.28 | −1.65% [−11.18, 6.73] |
-| Tiny ImageNet | 746.98 vs 817.21 | 8.59% [−2.04, 17.49] |
-
-Neither passed. The conditional screen matched stops, but [half-frequency monitoring](../syncstudy/FINDINGS.md) delayed 14/36 and 17/34 shared hits and lost one Tiny hit. These measurements supply context only.
-
-The projection reuses evaluation clocks and paths. A constant fee from forced passes may misprice early exits. It bundles reductions, launches and transfers. Setup differences, fitting, terminal audit, recovery after misses and training-time variation are omitted. No projected gain establishes a wall-time improvement or transfer beyond this small CNN and one device.
+A pass would only motivate a new protocol with a frozen policy, independent starts and an optimized full control. It would not show a speedup. The [timed comparison](../syncstudy/FINDINGS.md) failed jointly and that decision stands.
