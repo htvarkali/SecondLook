@@ -1,8 +1,16 @@
 # When do training diagnostics save time?
 
+**The residual CNN saved time on both datasets, but missed the prespecified two-task criterion.** The [432-attempt replication](replicate/FINDINGS.md) showed 15.125% lower time per verified hit on noisy CIFAR-100 and 21.785% lower on Tiny ImageNet versus optimized late-start. Tiny had 17 hits with an 18-hit minimum. The added value of adaptive lengths over strong fixed orders remains unresolved.
+
+[Residual timings](replicate/results/REPORT.md) · [Block checks](replicate/BLOCKS.md) · [New plain CNN protocol](plaincheck/PROTOCOL.md) · [Conditional rejection proof](plaincheck/THEORY.md)
+
+The next experiment separates cheaper AdamW updates from the incremental value of revisiting previously correct validation examples. Both questions use the same target and detection grid as the earlier plain experiment.
+
+## Earlier adaptive study
+
 [2,048 schedules](readcost/COMPARISON.md) · [Joint optimizer](readcost/README.md) · [Strict separation](readcost/SEPARATION.md) · [Risk bound](readcost/CAP.md) · [Live protocol](readcost/PROTOCOL.md) · [2026 papers](review2026/README.md)
 
-**An adaptive policy beat the fixed schedules in the cost model. The live two-dataset test failed.** In the [256-attempt trial](readcost/FINDINGS.md), joint read and rejection decisions saved 7.47% per verified hit on Tiny ImageNet and cost 14.52% more on noisy CIFAR-100 using a plain CNN. A development-selected fixed schedule had the lowest mean time on both plain tasks. The residual CNN showed 16.81% and 13.13% savings against full validation on noisy CIFAR-100 and Tiny ImageNet, respectively. Those two estimates come from eight starts each, only six successful. The [six-policy replication](replicate/PROTOCOL.md) is the next test.
+**An adaptive policy beat the fixed schedules in the cost model. The live two-dataset test failed.** In the [256-attempt trial](readcost/FINDINGS.md), joint read and rejection decisions saved 7.47% per verified hit on Tiny ImageNet and cost 14.52% more on noisy CIFAR-100 using a plain CNN. A development-selected fixed schedule had the lowest mean time on both plain tasks. The residual CNN showed 16.81% and 13.13% savings against full validation on noisy CIFAR-100 and Tiny ImageNet, respectively. Those two estimates come from eight starts each, only six successful. See the [six-policy replication](replicate/FINDINGS.md) for the independent sample.
 
 [Timing report](readcost/results/REPORT.md) · [Analysis and limitations](readcost/FINDINGS.md) · [Reproduction](readcost/README.md) · [Plan](PLAN.md)
 
