@@ -1,5 +1,9 @@
 # When does an early Hessian pay for itself?
 
+**Current benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/curvature-research/issues/27)
+
+The [Wine study](frontiers/results/wine/REPORT.md) found that transferred rules bought measurements without changing their decisions. The new study measures an exact shortcut against the unfiltered rule, waiting, a first-order control and uninterrupted training. Read the [research plan](PLAN.md) for the next experiments.
+
 **Active research** · [Transfer, cost-matched controls and statistical novelty](frontiers/README.md) · [Queue and reviews](https://github.com/htvarkali/curvature-research/issues/27) · [Scientific findings](frontiers/FINDINGS.md)
 
 The [reviewed image evidence](diagnostics/results/wave-2/REPORT.md) ruled out the six-setting savings promise at the stipulated price. The current project tests whether that interpretation survives stronger alternatives and new tasks. It continues into reviewed computational questions after the manuscript.

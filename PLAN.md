@@ -1,10 +1,19 @@
 # Curvature research
 
-## Active research after the image study
+## Practical impact and originality
+
+[Plan and reproduction](impact/README.md) · [Timing design](impact/PROTOCOL.md) · [Prior-art audit](impact/RELATED.md) · [Decisions](https://github.com/htvarkali/curvature-research/issues/27)
+
+1. Preserve Wine and the image experiments. Review the Letter and ISOLET pilot, measurement design and code before collecting development data. Freeze policies by separate agreement before timing.
+2. Collect one fixed cohort of eight-arm real training runs. Require independent action replay and timing arithmetic. Publish adverse results on the same terms as gains. Compare elapsed time per solve including failed starts and discuss setup costs.
+3. Use the new evidence to address the [outstanding manuscript objections](https://github.com/htvarkali/curvature-research/issues/4#issuecomment-8211933723), including where prior methods outperform our proposal. Keep the statistical and software claims distinct.
+4. After the integrated manuscript, agree on a falsifiable test of ordering the two curvature directions before running the supported offline probe. Continue with a reviewed interpretation and new research questions where needed. The hourly coordinator uses the local Mac and existing plan allowances. No submission or paid service.
+
+## Earlier transfer and theory work
 
 [Three challenges](frontiers/README.md) · [Protocol](frontiers/PROTOCOL.md) · [Live decisions](https://github.com/htvarkali/curvature-research/issues/27)
 
-The paired image study has been released. Its testing authority has ended. The next design compares a refit against two transfers on Wine, contrasts first-order probes with curvature, tests random purchase and waiting controls and studies which event counts can detect infeasibility. No prior test may be repeated for significance. The research queue continues after the integrated manuscript through prereviewed questions, executable sensitivity studies, paired audits and additional proof work within the published scope.
+The paired image study has been released. Its testing authority has ended. The [released study](frontiers/results/wine/REPORT.md) compares a refit against two transfers on Wine, contrasts first-order probes with curvature, tests random purchase and waiting controls and studies which event counts can detect infeasibility. No prior test may be repeated for significance. The research queue continues after the integrated manuscript through prereviewed questions, executable sensitivity studies, paired audits and additional proof work within the published scope.
 
 ## Paired study on the cost of information
 
