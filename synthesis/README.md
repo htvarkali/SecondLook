@@ -8,7 +8,7 @@ The article combines five closed timing experiments and a new three-start develo
 |---|---|---|
 | Can randomized lengths or a missed hit overcome the one-look limit? | [Sharp factors and ratio after misses](THEORY.md) · [Prior art](PRIOR.md) | [Measured prices and archived paths](BOUNDS.md) |
 | Can adaptive jumps help if intermediate reads are free? | [Dominance, dual and sharpness](SPENDING.md) · [Precedents](SPENDING_PRIOR.md) | [Conditional upper bounds](MULTIPLE.md) |
-| Is the numerical factor new? | [Prophet-inequality reduction](FACTOR.md) | [Where linear prices force a gap](LINEAR.md) · [Exact finite checks](LINEAR_CHECK.md) |
+| Is the numerical factor new? | [Prophet-inequality reduction](FACTOR.md) | [Where linear prices force a gap](LINEAR.md) · [Exact finite checks](LINEAR_CHECK.md) · [1% numerical certificates](GRID_BOUND.md) |
 | What if decisions omit whole checkpoints? | [Conditional coverage and joint scheduling](GRID.md) · [Prior art](GRID_PRIOR.md) | [Synthetic optimizer](COUPLED.md) · [Replay of 208 starts](SCHEDULE.md) |
 | How strong should a residual control be? | [AdamW by validation batch size](CONTROL.md) | [Same-host CPU and MPS](BACKEND.md) |
 | Is the opportunity large at 55% on a wider network? | [Frozen development design](../transferlab/PROTOCOL.md) | [Negative result](../transferlab/results/REPORT.md) · [Costs](../transferlab/results/NOTES.md) |
@@ -28,6 +28,7 @@ python -B -m unittest discover -s transferlab
 python -B synthesis/estimate.py | diff - synthesis/BOUNDS.md
 python -B synthesis/spending.py | diff - synthesis/MULTIPLE.md
 python -B synthesis/opportunity.py transferlab/results | diff - synthesis/OPPORTUNITY.md
+python -B synthesis/grid_bound.py | diff - synthesis/GRID_BOUND.md
 python -B synthesis/linear_check.py | diff - synthesis/LINEAR_CHECK.md
 python -B synthesis/schedule.py | diff - synthesis/SCHEDULE.md
 python -B synthesis/coupled.py | diff - synthesis/COUPLED.md
@@ -40,4 +41,4 @@ The one-look tests compare 90 small panels against unrestricted randomized count
 
 The synthetic measurements in defer.py and the --measure modes of backend.py and full_control.py need native Apple MPS and PYTORCH_ENABLE_MPS_FALLBACK=0. The committed prices are the input to the reproducible calculations. Any new price sample belongs in a separate study.
 
-To typeset the Markdown with the local Tectonic cache and STIX Two fonts, run `python3 synthesis/build_paper.py synthesis/MANUSCRIPT.md /tmp/curvature-manuscript.pdf`. The early Boolean-network paper in paper/ is an earlier research direction.
+To typeset the Markdown with the local Tectonic cache and STIX Two fonts, run `python3 synthesis/build_paper.py --appendices synthesis/MANUSCRIPT.md /tmp/curvature-manuscript.pdf`. The early Boolean-network paper in paper/ is an earlier research direction.

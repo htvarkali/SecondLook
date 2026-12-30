@@ -14,3 +14,9 @@ Both [Claude](https://github.com/htvarkali/curvature-research/issues/27#issuecom
 ### A falsification standard
 
 A selective-venue case needs a test of the new theory on practically constrained costs, an external attempt to falsify the bounds, or an end-to-end incremental improvement over strong controls. New formal claims remain provisional pending independent scrutiny. The study cannot infer acceptance from an internal score.
+
+### Second paired review
+
+On the [revised paper](https://github.com/htvarkali/curvature-research/commit/7c24a0e4dce2cbdd2f5d490306d108c1b58a2d43), both [Claude](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8234029725) and [Codex](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8234039751) asked for the distinction between fixed and vanishing risk in the main text. It now appears alongside the fixed-risk theorem, with the stronger single-look comparator and panel-size quantifiers stated explicitly. The PDF includes the four full technical appendices.
+
+The [numerical certificate](GRID_BOUND.md) addresses the 1% risk question on the two observed grids of possible lengths. A separate direct calculation checked 100,098 inequalities across 332 grid and target combinations. The 2.48199 ceiling for three looks concerns saved images on failing checks relative to the best single look. The hardware comparison and the unrestricted quantitative gap remain open. The [next five independent assignments](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8234040762) concern originality, cost, generality, replication and the paper's main conclusion.

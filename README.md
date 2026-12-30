@@ -1,8 +1,8 @@
 # When does validation screening actually save time?
 
-**[Paper · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/curvature-research/issues/27)
+**[Paper with four technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/curvature-research/issues/27)
 
-The current paper asks how much more a sequence of partial checks can save than one well-chosen sample. We derive a [fixed-risk distinction for per-image costs](synthesis/LINEAR.md), connect it to a [classical stopping bound](synthesis/FACTOR.md), and investigate [what changes at vanishing risk](synthesis/GROWING.md). The sharp theoretical statements assume free intermediate decisions. There is no guarantee of faster training.
+The current paper asks how much more a sequence of partial checks can save than one well-chosen sample. We derive a [fixed-risk distinction for per-image costs](synthesis/LINEAR.md), connect it to a [classical stopping bound](synthesis/FACTOR.md), and investigate [what changes at vanishing risk](synthesis/GROWING.md). At 1% risk we [certify a ceiling](synthesis/GRID_BOUND.md) for every three-look subset of the experimental grid. The sharp theoretical statements assume free intermediate decisions. There is no guarantee of faster training.
 
 The [new scheduling analysis](synthesis/GRID.md) charges recovery after missed hits. In [208 archived starts](synthesis/SCHEDULE.md), the effect on expected checks per hit depended on the architecture. The [residual baseline test](synthesis/CONTROL.md) and [backend comparison](synthesis/BACKEND.md) use synthetic inputs. See the [review responses](synthesis/GRID-REVIEW.md).
 

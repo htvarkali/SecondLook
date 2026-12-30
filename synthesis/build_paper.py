@@ -1,6 +1,7 @@
 """Typeset MANUSCRIPT.md with Python 3.10+ and Tectonic using its local cache.
 
-Run python3 build_paper.py [MANUSCRIPT.md] [MANUSCRIPT.pdf].
+Run python3 build_paper.py [--appendices] [MANUSCRIPT.md] [MANUSCRIPT.pdf].
+With --appendices, include the four proof files beside MANUSCRIPT.md.
 Supported syntax includes headings, links, emphasis, tables and dollar math.
 Rendering is offline. Tectonic needs a populated cache with STIX Two fonts.
 """
@@ -13,6 +14,7 @@ import tempfile
 from urllib.parse import urljoin, urlsplit
 
 ROOT = "https://github.com/htvarkali/curvature-research/blob/main/synthesis/"
+PROOFS = ("SPENDING.md", "LINEAR.md", "GROWING.md", "THEORY.md")
 ESCAPE = {c: "\\" + c for c in "#%&_{}$"}
 ESCAPE.update({"~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
                "\\": r"\textbackslash{}", "−": r"\ensuremath{-}"})
@@ -31,6 +33,7 @@ exp sup inf lim le leq ge geq ne neq approx equiv sim simeq in notin subset
 subseteq mid cap cup to mapsto implies iff cdot times pm mp Rightarrow
 left right lfloor rfloor lceil rceil lvert rvert big Big bigl Bigl bigr Bigr
 cdots ldots dots quad qquad infty hat bar overline underbrace overset
+liminf limsup downarrow varepsilon tag rm
 """.split())
 
 PREAMBLE = r"""
@@ -92,10 +95,23 @@ def escape(text):
 
 def equation(source):
     """Accept mathematical notation and reject file access and macro definitions."""
-    unknown = set(re.findall(r"\\([A-Za-z]+)", source)) - COMMANDS
+    checked = source.removeprefix(r"\begin{aligned}").removesuffix(r"\end{aligned}")
+    unknown = set(re.findall(r"\\([A-Za-z]+)", checked)) - COMMANDS
     if unknown or any(c in source.replace(r"\%", "") for c in ("^^", "#", "%", "$", "\0")):
         raise ValueError(f"Unsupported equation {source!r}, unknown commands {unknown}")
     return source
+
+
+def display(source):
+    math = equation(source.strip())
+    # Break long strings of equalities at a clause boundary, keeping full-size type.
+    if math.startswith(r"G=\max_i g_i\pi_i,\qquad") and "\nH/G" in math:
+        math = math.replace("\\qquad\nH/G", "\\\\\nH/G")
+        math = r"\begin{gathered}" + math + r"\end{gathered}"
+    if math.startswith(r"h=\frac{L-\sqrt L}{d-1}"):
+        math = math.replace("\n\\quad v_i", "\\\\\nv_i")
+        math = r"\begin{gathered}" + math + r"\end{gathered}"
+    return r"\[" + math + r"\]"
 
 
 def inline(text):
@@ -158,23 +174,14 @@ def table(lines):
 """
 
 
-def render(source):
-    title, subtitle, body = re.split(r"\n\s*\n", source.strip(), maxsplit=2)
-    if not title.startswith("# ") or not re.fullmatch(r"\*[^*]+\*", subtitle):
-        raise ValueError("Expected title and italic subtitle")
-    title = inline(title[2:])
-    yield PREAMBLE
-    yield rf"""\newcommand{{\runningtitle}}{{{title}}}
-\hypersetup{{pdftitle={{{title}}},pdfsubject={{{escape(subtitle[1:-1])}}}}}
-\begin{{document}}
-\paperTitle{{{title}}}{{{inline(subtitle[1:-1])}}}"""
+def render_blocks(body, *, appendix=False):
     # Keep an equation with its introduction, even with blank lines in the source.
     parts = body.split("$$")
     if len(parts) % 2 == 0:
         raise ValueError("Unclosed display equation")
     for i, part in enumerate(parts):
         if i % 2:
-            yield r"\[" + equation(part.strip()) + r"\]"
+            yield display(part)
             continue
         if i and part.startswith("\n\n"):
             yield r"\par"
@@ -184,12 +191,21 @@ def render(source):
                 continue
             if block.startswith("|"):
                 yield table(block.splitlines())
+            elif block.startswith("* "):
+                yield r"\begin{itemize}\setlength{\itemsep}{2pt}"
+                for item in block.splitlines():
+                    if not item.startswith("* "):
+                        raise ValueError("Expected a single line per list item")
+                    yield r"\item " + inline(item[2:])
+                yield r"\end{itemize}"
             elif block == "## Abstract":
                 yield r"\pdfbookmark[1]{Abstract}{abstract}\noindent{\color{accent}\bfseries Abstract}\par\nobreak\noindent"
             elif block.startswith(("## ", "### ")):
                 level, label = block.split(" ", 1)
-                kind = "section" if level == "##" else "subsection"
+                kind = "section" if level == "##" and not appendix else "subsection"
                 reserve = 8 if kind == "section" else 5
+                if label == "Reproducibility":
+                    reserve = 22
                 yield rf"\par\Needspace{{{reserve}\baselineskip}}\{kind}{{{inline(label)}}}"
                 if label == "Reproducibility":
                     yield r"\small"
@@ -197,17 +213,51 @@ def render(source):
                 yield inline(" ".join(block.splitlines()))
                 if index + 1 < len(blocks):
                     yield r"\par"
+
+
+def render(source, proofs=()):
+    title, subtitle, body = re.split(r"\n\s*\n", source.strip(), maxsplit=2)
+    if not title.startswith("# ") or not re.fullmatch(r"\*[^*]+\*", subtitle):
+        raise ValueError("Expected title and italic subtitle")
+    title = inline(title[2:])
+    yield PREAMBLE
+    yield rf"""\newcommand{{\runningtitle}}{{{title}}}
+\hypersetup{{pdftitle={{{title}}},pdfsubject={{{escape(subtitle[1:-1])}}}}}
+\begin{{document}}
+\paperTitle{{{title}}}{{{inline(subtitle[1:-1])}}}"""
+    yield from render_blocks(body)
+    if proofs:
+        chapters = []
+        for index, proof in enumerate(proofs):
+            heading, content = proof.strip().split("\n", 1)
+            if not heading.startswith("# "):
+                raise ValueError(f"Expected a title in {PROOFS[index]}")
+            chapters.append((chr(ord("A") + index), inline(heading[2:]), content.strip()))
+        yield r"""\par\normalsize\Needspace{10\baselineskip}
+\section{Technical appendices}\label{proofs}\medskip"""
+        for key, heading, _ in chapters:
+            yield rf"""\noindent\hyperref[proof:{key}]{{\textbf{{{key}}}\quad {heading}}}%
+\dotfill\pageref{{proof:{key}}}\par\smallskip"""
+        for key, heading, content in chapters:
+            yield r"\Needspace{28\baselineskip}" if key == "A" else r"\clearpage"
+            yield rf"""\fancyhead[R]{{\small\sffamily\hyperref[proofs]{{Appendix {key}}}}}
+\section{{{key}. {heading}}}\label{{proof:{key}}}"""
+            yield from render_blocks(content, appendix=True)
     yield r"\end{document}"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--appendices", action="store_true", help="Include proofs A through D")
     parser.add_argument("source", type=Path, nargs="?", default=Path("MANUSCRIPT.md"))
     parser.add_argument("output", type=Path, nargs="?", default=Path("MANUSCRIPT.pdf"))
     args = parser.parse_args()
     if args.output.suffix.lower() != ".pdf":
         parser.error("Expected a PDF output path")
-    tex = "\n".join(render(args.source.read_text(encoding="utf-8")))
+    proofs = []
+    if args.appendices:
+        proofs = [args.source.with_name(name).read_text(encoding="utf-8") for name in PROOFS]
+    tex = "\n".join(render(args.source.read_text(encoding="utf-8"), proofs))
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
         (root / "paper.tex").write_text(tex, encoding="utf-8")

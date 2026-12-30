@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A partial validation check can rule out a training checkpoint early, but each intermediate decision can force the host to wait for an accelerator. How much can more decisions save? For a uniformly sampled validation panel, we show that a single sequential rule can approach a classical bound on the value of extra observations when the benefits of early exits are flexible. With cost proportional to images processed, the two-look bound remains sharp. With three or more looks, every fixed grid size and risk level has a strictly smaller supremum. These results assume free intermediate decisions and concern savings on failing checks. We then measure the costs that the idealization removes. Five paired experiments on one Apple M1 cover 1,680 attempts, including 165 failures. On a plain CNN, history-based screening cut images scored by 13.70% and 18.23% while time per verified hit changed by less than 0.23% on either task. Larger residual gains were largely captured by a simple two-look rule. No experiment passed its primary test on both tasks. In a separate 55% CIFAR-10 development study, every start passed on the first scheduled check, leaving no failed check to shorten.
+A partial validation check can rule out a training checkpoint early, but each intermediate decision can force the host to wait for an accelerator. How much can more decisions save? For a uniformly sampled validation panel, we show that a single sequential rule can approach a classical bound on the value of extra observations when the benefits of early exits are flexible. With cost proportional to images processed, the two-look bound remains sharp. With three or more looks, every fixed grid size and risk level has a strictly smaller supremum. As the risk limit tends to zero, that distinction vanishes in relative terms when the panel can grow with the grid and risk level. These results assume free intermediate decisions and concern savings on failing checks. We then measure the costs that the idealization removes. Five paired experiments on one Apple M1 cover 1,680 attempts, including 165 failures. On a plain CNN, history-based screening cut images scored by 13.70% and 18.23% while time per verified hit changed by less than 0.23% on either task. Larger residual gains were largely captured by a simple two-look rule. No experiment passed its primary test on both tasks. In a separate 55% CIFAR-10 development study, every start passed on the first scheduled check, leaving no failed check to shorten.
 
 ## 1. The cost of finding the first hit
 
@@ -216,6 +216,20 @@ If the variance scale stays bounded, the near-indistinguishability of the first 
 
 An [exact enumeration](LINEAR_CHECK.md) covered 11,502 combinations of small panels, grids, failing counts and risk levels. At 1% risk the largest ratio for three looks was 1.901, below the general bound of 2.8. These checks test the recursion. They cannot establish an asymptotic result.
 
+**Numerical limits on the experimental grid.** At 1% risk, we also [certified bounds](GRID_BOUND.md) using the eleven lengths 512 through 5,632 on a 6,000-image panel. For each failure count, the sequential reward is bounded by the sum of reward drops times the corresponding single-look powers. A nonnegative weighted sum of single-look rewards that covers this bound for every count also covers it for every mixture. The sum of the weights is a valid factor. We verified the inequalities with outward-rounded powers and integer arithmetic. Across all 165 three-look subsets, the largest certificate was 2.48199 for each of the two targets, compared with 2.8 in the unrestricted model. With all eleven looks it was 3.18830 at target 486 and 3.18059 at target 117. These bounds need not be attainable and apply to saved images under the stated free-look assumptions.
+
+### A different limit when the tolerated risk vanishes
+
+Write $B_d(\alpha)=1+(d-1)(1-\alpha^{1/(d-1)})$ for the flexible-price factor. The fixed-risk theorem does not give a constant gap that holds at every risk level. Consider the stronger comparator $M$ that may select a single length at random and spend its risk unequally across lengths, with average risk at most $\alpha$ on each passing total. Both methods use the same grid. Let $R_d(\alpha)$ be the supremum of $H_d/M$ under linear prices over all panel sizes, targets, grids of size $d$ and mixtures of failing counts.
+
+**Theorem.** For free intermediate decisions,
+
+$$
+\lim_{\alpha\to0^+}\inf_{d\ge2}\frac{R_d(\alpha)}{B_d(\alpha)}=1.
+$$
+
+In particular, at fixed $d$ this ratio of optimal savings $R_d(\alpha)$ approaches $d$ as the risk vanishes. Allowing the grid size to vary, its supremum grows like $\log(1/\alpha)$. The [proof](GROWING.md) takes the large-panel limit first for each risk and grid size. Different failing totals become distinguishable at different geometric scales. A single look can concentrate its error allowance on rare choices, but the total benefit of those choices is small relative to the sequential gain in the construction. This statement gives no rate for a fixed panel of 6,000 images or evidence of faster training.
+
 ## 6. A later target on a wider network
 
 The most important limitation of the first five studies is their reliance on low accuracy thresholds. A [separate development study](../transferlab/PROTOCOL.md) used a six-convolution network with batch normalization and widths 32, 64 and 128. It trained on 18,000 CIFAR-10 images with a new 6,000-image panel and a separate secondary panel of 1,000. Three starts each ran for 1,200 updates. Every 100 steps starting at 300, we timed five forced validation paths. We checked the correctness of every permuted prediction against the direct order.
@@ -252,6 +266,8 @@ The residual comparison also needs a stronger full control. A [synthetic factori
 The next comparison should identify a schedule from independent trajectories, retain equally fast full checks and use a second device. A screen needs enough failed checks to offset both synchronization and reordering. Any claim about missed hits must charge the cost of recovering or failing through the horizon. The [proposed next study](NEXT.md) separates these questions from the retired one-look variant.
 
 ## Reproducibility
+
+The PDF includes four technical appendices covering [sequential comparison](SPENDING.md), [linear prices at fixed risk](LINEAR.md), [the vanishing-risk limit](GROWING.md) and [randomized lengths and recovery](THEORY.md).
 
 This AI-assisted research draft synthesizes five closed timing experiments. The later development series and synthetic diagnostics are separate. It has not undergone external peer review. The links below pair each design with the original attempt records and offline replay instructions.
 

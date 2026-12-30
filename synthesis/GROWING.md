@@ -1,6 +1,6 @@
 # Linear image prices at vanishing risk
 
-Draft for independent assessment. Use the [uniform prefix model](SPENDING.md) with one common rule for a distribution of failing counts. Rejection at $n_i$ earns the remaining image fraction $g_i=1-n_i/N$, and completion earns zero. Intermediate decisions have no overhead. Let $H$ be the best sequential gain at risk $\alpha$ and $M$ the best one-look gain allowing a pre-observation lottery over the same $d$ grid lengths with **average** risk at most $\alpha$ at each passing count. Write $R_d(\alpha)$ for the supremum of $H/M$ over panels, targets, $d$ distinct positive proper lengths and failure mixtures.
+Use the [uniform prefix model](SPENDING.md) with one common rule for a distribution of failing counts. Rejection at $n_i$ earns the remaining image fraction $g_i=1-n_i/N$, and completion earns zero. Intermediate decisions have no overhead. Let $H$ be the best sequential gain at risk $\alpha$ and $M$ the best one-look gain allowing a pre-observation lottery over the same $d$ grid lengths with **average** risk at most $\alpha$ at each passing count. Write $R_d(\alpha)$ for the supremum of $H/M$ over panels, targets, $d$ distinct positive proper lengths and failure mixtures.
 
 **Claim.** As $\alpha\downarrow0$ the flexible-price bound becomes asymptotically sharp even for these linear prices and the shared one-look budget. In fact
 $$
