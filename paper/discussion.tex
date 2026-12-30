@@ -28,6 +28,10 @@ rules. Repeating the development process could move conclusions,
 especially where a threshold is on the search boundary. On three-unit
 parity both primary predictors warned on 640 of 800 tuning starts.
 No search beyond that boundary was attempted.
+On four-unit XOR, Timeout, Matched, Curvature, Width and Weights
+all selected the shortest cutoff tested ($1{,}000$ updates).
+Curvature also selected the lowest threshold tested, the 20th
+percentile of the 788 tuning scores available at update 100.
 
 The unit of work also matters. A gradient equivalent omits classifier
 latency, so an implementation making one prediction at a time might
