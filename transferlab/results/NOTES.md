@@ -1,0 +1,7 @@
+# Collection boundary
+
+The [Claude review](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8233545877) and [independent Codex review](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8233550155) approved only three fully instrumented development starts at [the frozen revision](https://github.com/htvarkali/curvature-research/commit/4dfede901ec7f98e6a920d76a6335ac34a54a96f). There is one session. No attempt was replaced. The data archive and Python environment were already local. No cloud compute was used.
+
+The outer runner process took 273.308 seconds, from process invocation to exit. Its internal elapsed time of 270.833 seconds includes warm-up, loading, all starts and the attempt log flushes. The outer clock also includes Python startup, initial revision checks and final receipt handling. This clarifies the protocol's reference to receipt writes. The difference is 2.475 seconds. Neither clock includes initial project installation, the separate synthetic dry run, offline analysis or reviewer time.
+
+One Apple M1 served the complete study. The machine was in ordinary use with concurrent editing and local controller tests. Power, thermals and contention were uncontrolled. Full and staged paths both transfer logits to the host. A device-side counting baseline could reduce the available opportunity further. The measured gates use common prices and cannot quantify a deployment benefit. No independent hardware has been verified.
