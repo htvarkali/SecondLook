@@ -1,0 +1,176 @@
+{
+  "xor_2-2-1": {
+    "Timeout": {
+      "threshold": 2.0,
+      "cutoff": 2600
+    },
+    "Matched": {
+      "threshold": 2.0,
+      "cutoff": 2600
+    },
+    "History": {
+      "threshold": 0.36504572395879786,
+      "cutoff": 2600
+    },
+    "Late": {
+      "threshold": 0.40092740478804645,
+      "cutoff": 2900
+    },
+    "Curvature": {
+      "threshold": 0.06872652502900543,
+      "cutoff": 3700
+    },
+    "Width": {
+      "threshold": 0.05946645465441422,
+      "cutoff": 3700
+    },
+    "Weights": {
+      "threshold": 0.21327209449839707,
+      "cutoff": 2800
+    },
+    "Tangent": {
+      "threshold": 0.6026506915266103,
+      "cutoff": 2800
+    },
+    "TransferCurvature": {
+      "threshold": 0.09354939660221259,
+      "cutoff": 2800
+    }
+  },
+  "xor_2-3-1": {
+    "Timeout": {
+      "threshold": 2.0,
+      "cutoff": 1100
+    },
+    "Matched": {
+      "threshold": 0.016285670275904662,
+      "cutoff": 1400
+    },
+    "History": {
+      "threshold": 0.02661177320942948,
+      "cutoff": 1100
+    },
+    "Late": {
+      "threshold": 0.10422893739098936,
+      "cutoff": 2500
+    },
+    "Curvature": {
+      "threshold": 0.05378931810377122,
+      "cutoff": 1100
+    },
+    "Width": {
+      "threshold": 0.04130130391590638,
+      "cutoff": 1000
+    },
+    "Weights": {
+      "threshold": 0.19321416448948825,
+      "cutoff": 1300
+    },
+    "Tangent": {
+      "threshold": 0.3472505155235817,
+      "cutoff": 2800
+    }
+  },
+  "xor_2-4-1": {
+    "Timeout": {
+      "threshold": 2.0,
+      "cutoff": 1000
+    },
+    "Matched": {
+      "threshold": 0.04407432925275299,
+      "cutoff": 1000
+    },
+    "History": {
+      "threshold": 0.11539642442422773,
+      "cutoff": 1100
+    },
+    "Late": {
+      "threshold": 0.1612260880761449,
+      "cutoff": 1400
+    },
+    "Curvature": {
+      "threshold": 0.0655364091203935,
+      "cutoff": 1000
+    },
+    "Width": {
+      "threshold": 0.10066425959406197,
+      "cutoff": 1000
+    },
+    "Weights": {
+      "threshold": 0.2565422060323255,
+      "cutoff": 1000
+    },
+    "Tangent": {
+      "threshold": 0.3888740302544696,
+      "cutoff": 3200
+    }
+  },
+  "par3_3-3-1": {
+    "Timeout": {
+      "threshold": 2.0,
+      "cutoff": 2000
+    },
+    "Matched": {
+      "threshold": 0.15740052373505847,
+      "cutoff": 2400
+    },
+    "History": {
+      "threshold": 0.19064484723176126,
+      "cutoff": 2000
+    },
+    "Late": {
+      "threshold": 0.06546425135194665,
+      "cutoff": 4600
+    },
+    "Curvature": {
+      "threshold": 0.12446498190814169,
+      "cutoff": 2000
+    },
+    "Width": {
+      "threshold": 0.12988913730009782,
+      "cutoff": 2000
+    },
+    "Weights": {
+      "threshold": 0.2834653548491438,
+      "cutoff": 2300
+    },
+    "Tangent": {
+      "threshold": 0.3557623017284546,
+      "cutoff": 6700
+    }
+  },
+  "par3_3-4-1": {
+    "Timeout": {
+      "threshold": 2.0,
+      "cutoff": 1800
+    },
+    "Matched": {
+      "threshold": 0.0331810173279915,
+      "cutoff": 2100
+    },
+    "History": {
+      "threshold": 0.035772622759413494,
+      "cutoff": 2100
+    },
+    "Late": {
+      "threshold": 0.02827382036366411,
+      "cutoff": 4400
+    },
+    "Curvature": {
+      "threshold": 0.029228455980294225,
+      "cutoff": 2100
+    },
+    "Width": {
+      "threshold": 0.016470536841630593,
+      "cutoff": 2100
+    },
+    "Weights": {
+      "threshold": 0.0969093744669342,
+      "cutoff": 2600
+    },
+    "Tangent": {
+      "threshold": 0.26703484532806815,
+      "cutoff": 6600
+    }
+  }
+}

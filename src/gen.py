@@ -1,4 +1,4 @@
-"""General d-m-1 sigmoid net on Boolean tasks. Usage: gen.py rates | gen.py full"""
+"""General d-m-1 sigmoid net on Boolean tasks. Usage: gen.py rates"""
 import numpy as np, itertools, sys, time
 s=lambda a:1/(1+np.exp(-np.clip(a,-500,500)))
 class Net:

@@ -1,0 +1,13 @@
+{
+  "src/first_hit.c": "217948287f4438ad7f90d824f8b7fb63307b073415d7948bc348af79cedac44e",
+  "src/gen.py": "88a3eefea29d408da477b57c9139ea1fb24242c7ada4c1d980a52e35de5f5cf7",
+  "src/trajectories.py": "bb3ab478290e6e04b9d0278bdd2008415ed0c76f09b4aa992a249713a58d5799",
+  "src/policies.py": "4a1447cd44506d00469a4e09d59f208729defbe14fbe66d2df01cdc08c1e1ee8",
+  "src/inference.py": "053a400d3d8516cad4938afa811c045e6a23da9e3b2a4c39be60ceae43f9b42a",
+  "configs/study.json": "3234608030af232b4eb1176b66c0fe4a7387c8062df7cec54190c60563257ca8",
+  "notes/experiment-plan.md": "cd382aa74c3098c15dd6ccbd5d6daa2d52a7ac56f405d2628931eea0b1c44fe6",
+  "requirements.txt": "483c717cf4c27fc8a0a2fc1c2115cd52f805a8e9f597bf43130871ca4f24b5db",
+  "results/study/policy.json": "6c99ac63149b1fcab434ed7bebd31dcf8f7967731998887e4b85b24be7fee344",
+  "results/study/prices.csv": "4390ad7a904e1f6c43321ebe79557af10f00a1557ac570ae4df6491b4d881938",
+  "results/study/development.csv": "ed669c420abbc9fcb5239fadae2426021eb3a1109d5c732f65301f8596d1c3d6"
+}
