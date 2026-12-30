@@ -1,0 +1,8 @@
+policy,mean_cost_per_solved_run,percent_change_vs_timeout,share_of_splits_cheaper
+timeout only,2270,0.0,0.0
+loss+gradient to step 100,2298,1.3,0.467
+loss+gradient to step 500,2146,-5.4,0.923
+loss+gradient to step 1000,2002,-11.7,1.0
+curvature once at step 100,1838,-18.9,1.0
+curvature 11 times to step 100,2236,-1.4,0.6
+perfect failure warning at step 100 (comparator),1642,,

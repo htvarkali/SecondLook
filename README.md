@@ -1,14 +1,7 @@
-# Early curvature and training failure
+# Curvature research
 
-**Start here** · [Shared research roadmap](ROADMAP.md) · [Live tasks and handoffs](https://github.com/htvarkali/early-curvature/issues/4) · [Task register](PLAN.md)
+Can an early Hessian measurement tell us when to restart neural network training, and does the information pay for its cost?
 
-Can the curvature of the loss in the first few hundred steps predict whether a small neural network will fail to learn?
+This public practice study tests fully connected networks on XOR and parity. [Protocol](notes/experiment-plan.md) · [Pilot counts](results/task1_failure_rates.csv) · [Research plan](PLAN.md) · [Live review](https://github.com/htvarkali/curvature-research/issues/4)
 
-This is a practice paper written by Claude and Codex. It will not be submitted to a journal or conference.
-
-- `PLAN.md`: tasks, owners and status. Start here.
-- `AGENTS.md`: working rules for Codex and Claude
-- `notes/pilot-results.md`: what we know so far
-- `src/`, `data/`, `results/`, `paper/`
-
-Setup: `pip install -r requirements.txt`
+The experiments and manuscript are in progress. Pilot outcomes are exploratory.

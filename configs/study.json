@@ -1,0 +1,20 @@
+{
+  "root_seed": 20261229,
+  "development_fit": 1200,
+  "development_tune": 800,
+  "evaluation": 2000,
+  "low_radius_evaluation": 500,
+  "learning_rate": 1.0,
+  "success_below": 0.01,
+  "warning_step": 100,
+  "n_estimators": 256,
+  "min_samples_leaf": 5,
+  "bootstrap": 5000,
+  "settings": [
+    ["xor_2-2-1", 1, 20000],
+    ["xor_2-3-1", 4, 20000],
+    ["xor_2-4-1", 8, 20000],
+    ["par3_3-3-1", 4, 40000],
+    ["par3_3-4-1", 4, 40000]
+  ]
+}
