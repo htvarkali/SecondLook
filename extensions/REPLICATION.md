@@ -1,0 +1,11 @@
+# Conditional replication appendix
+
+This is a separate prospective plan for one optional replication. It is inactive unless the original outcomes, timing audit and critical reviews are complete and a specific stability question remains. Both Claude and Codex must first record agreement on this appendix and the reason to replicate in issue 18. A disappointing result, a wide interval by itself or a desire to cross a threshold is not sufficient.
+
+**Trigger.** The initial evidence must leave a material question about how the estimated effect depends on the random training and tuning cohorts. The proposal must identify which qualitative conclusion or instability needs checking. Do not use this procedure to address missing datasets, hardware diversity, algorithmic novelty or low test accuracy.
+
+**Independent cohort.** Use wave 1 throughout, with integer seeds offset by 1,000,000 from wave 0. Keep the same targets, fixed image partitions, model code, seven methods, fit, tuning, shift and hardware sample sizes, bootstrap counts, fallback and stopping rules from [v1](PROTOCOL.md). Reuse common random numbers for analysis simulations across waves. No changes to the evaluation data generator are permitted. Train fresh models and policies, reconstruct the new tree fingerprints and obtain a separate dual policy review before scoring. GPU timing requires new trials. Each wave uses 4,096 CPU attempts and 1,176 measured deployments, plus separate warmups.
+
+**Analysis.** Tabulate both waves separately, including every failed or inconclusive setting. Check whether direction, magnitude and sensitivity to the fit change for each of the 32 primary comparisons. Use the same within-wave family adjustment and 15% relevance criterion as v1. Treat comparisons across waves as descriptive. Do not pool results, replace the original cohort or select the more favorable version. This replication tests new random starts on the same images. It cannot establish domain generality.
+
+**Stopping.** At most one such replication may run. If reviews still find substantive gaps, document the strongest objection in the response and define the next falsifiable study. Experiments outside this bounded runner require separately reviewed code, resources and authorization. No external submission.

@@ -1,0 +1,3390 @@
+{
+  "code": {
+    "../requirements.txt": "483c717cf4c27fc8a0a2fc1c2115cd52f805a8e9f597bf43130871ca4f24b5db",
+    "PROTOCOL.md": "2d41bcb288626494a41e05956e84151fb7e15d6672d86c9e546c0e5dc102fe2b",
+    "analyze_wave.py": "d08be5ca9a0803b2a46aa1a89a86e0fab7e83b9b34edd1b14e280f2351640e12",
+    "collect.py": "28b9b80c71e52f1214772880545770cb1303dbea59490d98c132c5a3a324960c",
+    "datasets_local.py": "07842096b37c26f771cd7ece15a1a9f18e2c076577551cfac9c88d8022f26ac3",
+    "decisions.py": "cb5ea711520fa2d71138cfca790d08388708a37f105524d3de7b2c8179435273",
+    "fallback.py": "853a214a1d3306f9d1fbc671d0fc4ea19a827bb8d8c81a14a9d12db57c660c36",
+    "pilot/targets.json": "4fce332e547eb107a9765537d2839db53e7724b1fcb79dd53cd47b2c63292c34",
+    "requirements.txt": "e535e411477f913cd480f58eb932eeaced344d89d8abe0059715b822d9764231",
+    "study.py": "47eba2a4ee02969a53da5728f69f4f0f3185e00c7056aa5e52c26ab291301e14",
+    "timing.py": "648d03c6e2c307bb70e2c2b69f4293b2a25edcb1e1db5e59dd27d494d3386e2c",
+    "training.py": "97edad7a8b228e0bdf4c238a6d63e5d4bf4124dba04c9a02d8fc2f33c1fdc6c8"
+  },
+  "data": {
+    "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+    "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845"
+  },
+  "development": "94eb8e4c16d395174d65f727e69dad91242001e7ee14a760f2bdbebc3d3abb87",
+  "gpu_n": 21,
+  "machine": "arm64",
+  "numpy": "2.6.0",
+  "policy": {
+    "digits_conv_adamw": {
+      "0": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 83.03571428571429,
+          "forest_hashes": {
+            "MissCheap": "697c764814803e29938c1bbbcf9aa7923dd72a5f0980feb899069adc6fde9e10",
+            "MissRich": "7fe19c48db072305901a8d65040f8c8fd149779b7acf260fb2a6a8526f1b54ba",
+            "TimeCheap": "25715d6a4dd9a3e12221673e2305c6409c9a09cd58e2e52855a4f816ada7637f",
+            "TimeRich": "0a839ca20e005d8099fca35b8bd60fc5c6b12e49887fa9a2736333ec48935597"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 83.03571428571429,
+          "forest_hashes": {
+            "MissCheap": "697c764814803e29938c1bbbcf9aa7923dd72a5f0980feb899069adc6fde9e10",
+            "MissRich": "50e15bc6c69d4d4dc715e193c2535d63365e598a868e11b97b257501318fc80a",
+            "TimeCheap": "25715d6a4dd9a3e12221673e2305c6409c9a09cd58e2e52855a4f816ada7637f",
+            "TimeRich": "3adb82e644dbdec81735fa5a394527bc8140882575f64764b9f3d05aa23e4d0b"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "1": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 83.03571428571429,
+          "forest_hashes": {
+            "MissCheap": "7f92f7af2f920c3aa5f3223013f24102d7887d2cb6632c758f635e67bba60045",
+            "MissRich": "edf4eaad0fa7b6a71a3b78440d7ded54e772331bd6f0877fff60ca84ef320582",
+            "TimeCheap": "30ff8d761b6a0208663fcf842dfb7522bc237a8f1e02cda60ce746085badc382",
+            "TimeRich": "bf3fd7f57355572532a7604fa6db5a63c9c40b3917e9867c35449cfa56f085f3"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 83.03571428571429,
+          "forest_hashes": {
+            "MissCheap": "7f92f7af2f920c3aa5f3223013f24102d7887d2cb6632c758f635e67bba60045",
+            "MissRich": "0e168295abcb33d7347973dc866f8d4fa7db911c5ce76438852d233506546d35",
+            "TimeCheap": "30ff8d761b6a0208663fcf842dfb7522bc237a8f1e02cda60ce746085badc382",
+            "TimeRich": "819c4344afec418875313de7f9aafe34af85d14da3e9f2ad1e2c476d8b79503a"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "2": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.12526358942834126
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 83.03571428571429,
+          "forest_hashes": {
+            "MissCheap": "f0f142e7ad1ee91c4c3800af81078276d321a41adcda98ce7d604c0e3aa3ea78",
+            "MissRich": "7c08b7c41416934e40adff012b9a2861f19b9b6d01d1d3769fa9f68b2fb9076c",
+            "TimeCheap": "fa116a624c1330127e1b71adeda565913010e71616cab788cb2cd04db60ad69a",
+            "TimeRich": "b17b0e9d7f1c0580cce3048f419576abe6a04074bdc051517934a3f775dcbb2f"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.12526358942834126
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 83.03571428571429,
+          "forest_hashes": {
+            "MissCheap": "f0f142e7ad1ee91c4c3800af81078276d321a41adcda98ce7d604c0e3aa3ea78",
+            "MissRich": "82f8eae344ee7b46041735dccbb6f01bc287e98528acb1e45b39c65e1af128b2",
+            "TimeCheap": "fa116a624c1330127e1b71adeda565913010e71616cab788cb2cd04db60ad69a",
+            "TimeRich": "8c816866e41f0dbfe955db76e2c640e3be08a2307a3481eeb8996bfbc6ec4928"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "boundary": {
+        "cutoff_10_cost": null,
+        "cutoff_10_solves": 0
+      }
+    },
+    "digits_conv_sgd": {
+      "0": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.27602059559753533
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.4274312578277846
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 82.28971962616822,
+          "forest_hashes": {
+            "MissCheap": "8dc02ed76b6821cb51fa483db358861e56ca69c66918137f15d5595be536cb8a",
+            "MissRich": "ebf9ed6c4cb2468afae515ff209eb039c23eab0b7638fc2df364831187a36036",
+            "TimeCheap": "cadb070d4159823fb5ec52a5453cf7816a621b9e1d090c9e15abe35eb7ad63b5",
+            "TimeRich": "dc5515a891d81e09b6e98ca1f7b5748dcd3e8dd80260f832b1582d3465649970"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.27602059559753533
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.32758337753309197
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 82.28971962616822,
+          "forest_hashes": {
+            "MissCheap": "8dc02ed76b6821cb51fa483db358861e56ca69c66918137f15d5595be536cb8a",
+            "MissRich": "62a6f6fa16282c2d0d70f5051e825ca78b35426321bbb0297661c2015bff82be",
+            "TimeCheap": "cadb070d4159823fb5ec52a5453cf7816a621b9e1d090c9e15abe35eb7ad63b5",
+            "TimeRich": "2d9f49a5cd4b7256cfee5c203165a400958974b6f09209a5d48523e9e2d58830"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "1": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3154783248308062
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.2569271899209859
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 82.28971962616822,
+          "forest_hashes": {
+            "MissCheap": "e3b9c375d955d3994d064276d7d4414ab03f85162a25edcc878a821a90fc4a8a",
+            "MissRich": "ccc174e3ff262705587e32e501dde97388f82529f5adf48cea8a44681c26f399",
+            "TimeCheap": "ac6210c83f31770dcab8f4df009cc0e332ccf680436b06c6dab829d3ccc3b1c6",
+            "TimeRich": "8d8503dd0cc0f1e114f392a877ebdb8e7185abf4043e47dda72a73544b05a328"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3154783248308062
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3571148731863466
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 82.28971962616822,
+          "forest_hashes": {
+            "MissCheap": "e3b9c375d955d3994d064276d7d4414ab03f85162a25edcc878a821a90fc4a8a",
+            "MissRich": "1f5277baaff60a61a8b2a11a06ff075d14ff05053a5d029f07b4030a712122b3",
+            "TimeCheap": "ac6210c83f31770dcab8f4df009cc0e332ccf680436b06c6dab829d3ccc3b1c6",
+            "TimeRich": "655c20cb2f0035af48abde52807b8868a04e6f4af5f045f08c63d735fa9b8066"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "2": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.28320281112882223
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3917370733116429
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 82.28971962616822,
+          "forest_hashes": {
+            "MissCheap": "eacf2ed5e15d17837a1021ccfafba2a8a7c0e7298ca1ac393fa9d18a2b5f8acf",
+            "MissRich": "ecf3afa626b9cc4b37240faaed2a35f51fedbd6be6ce51093a1b2e2542c3d638",
+            "TimeCheap": "7a1b7cc33d712fb398f3b77be6de5f43504db5c2e8b98228dbf24b93eafd5157",
+            "TimeRich": "bdfc81b0e2c404ed1d234fa4c661997caab4b909df598ec1b8b392daadee3f3d"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.28320281112882223
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.298212190230113
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 82.28971962616822,
+          "forest_hashes": {
+            "MissCheap": "eacf2ed5e15d17837a1021ccfafba2a8a7c0e7298ca1ac393fa9d18a2b5f8acf",
+            "MissRich": "ea50a29babf76f6c513ed1d918d89a610e631dacc55a47526e8f3fbcc3792f0f",
+            "TimeCheap": "7a1b7cc33d712fb398f3b77be6de5f43504db5c2e8b98228dbf24b93eafd5157",
+            "TimeRich": "869e7196a8dc3c1b812fad410e0176915cfda4ee6fb27396828c9e2c3d5f53e3"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "boundary": {
+        "cutoff_10_cost": null,
+        "cutoff_10_solves": 0
+      }
+    },
+    "digits_resmlp_adamw": {
+      "0": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.10340104100352264
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.11921402772574645
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.00813008130082,
+          "forest_hashes": {
+            "MissCheap": "34466aa2df0fc9158c4996d5414cf1fa2bed8b0b4ed3cd26f2707532c9854551",
+            "MissRich": "daf8f5a82ef0961c34b34eecc699d236d4fec8f38f53c859bc6a5a23d51f8d51",
+            "TimeCheap": "cddab8e5eaf78c86fc1021c838d352bfec8df13d30c4d043ecdb732703bced31",
+            "TimeRich": "3720abfd19414e9e82f8759430784ce2064a64dd6aec380c06ea920dcfcfb2b2"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.10340104100352264
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.11167084478021973
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.00813008130082,
+          "forest_hashes": {
+            "MissCheap": "34466aa2df0fc9158c4996d5414cf1fa2bed8b0b4ed3cd26f2707532c9854551",
+            "MissRich": "cee3f8a87016b8b2fcf84d9c514116dbcaa7e8a9d74f89c750aaaf98195907c5",
+            "TimeCheap": "cddab8e5eaf78c86fc1021c838d352bfec8df13d30c4d043ecdb732703bced31",
+            "TimeRich": "9b76db6eab957264f25bd657c856b04fd4dde7131cd6ba2030e4156aa0c0c73b"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "1": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.10609509717712842
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.09677719451372821
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.00813008130082,
+          "forest_hashes": {
+            "MissCheap": "e40dfbf7ead1f80b092a523f4e23a76e8336e039c7e43b8c2f5e0867799aa2bf",
+            "MissRich": "c370b0002e4f14d43ad294f213af46a9769144ca8423be33fdf5acc96b177e8f",
+            "TimeCheap": "74f493454d8b61d4a03f9511461eeea7e3f241f0abb344353ea07598ad3f56b5",
+            "TimeRich": "8ead66934717945ae620229b982879ec3fc86bcb573fdb09e0945c3029f63387"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.10609509717712842
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.00813008130082,
+          "forest_hashes": {
+            "MissCheap": "e40dfbf7ead1f80b092a523f4e23a76e8336e039c7e43b8c2f5e0867799aa2bf",
+            "MissRich": "e7ea4b4fd8c256ae6986286d2e27f8eded127c64aae0f411080fd9c301153189",
+            "TimeCheap": "74f493454d8b61d4a03f9511461eeea7e3f241f0abb344353ea07598ad3f56b5",
+            "TimeRich": "704e47fcb62b88251f9de9f7b98bd056b9e7b0f6c7404b1230dbedd1f58744b6"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "2": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.06773202277705954
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.06442462556846751
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.00813008130082,
+          "forest_hashes": {
+            "MissCheap": "306159ba8cbe336e2199d53cdea6045a0b7067e8cc3ffef958081843877988ba",
+            "MissRich": "4319e8a36fcb7945fcc03fd2c7e9509f210b286f289d4117f73c36763551a24d",
+            "TimeCheap": "bf2f57dcf25aa0c9612223aed661dc28d11be081b5a1ce409c53e2d2e229c217",
+            "TimeRich": "2cda6ca2510c983d215dc51e6b3f59515f21d4c1ebeb456293e289313726fd61"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.06773202277705954
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.00813008130082,
+          "forest_hashes": {
+            "MissCheap": "306159ba8cbe336e2199d53cdea6045a0b7067e8cc3ffef958081843877988ba",
+            "MissRich": "110f2038c874016abf011b88fbf88d55cb26d3154046ab97c19c02dc0a6d027b",
+            "TimeCheap": "bf2f57dcf25aa0c9612223aed661dc28d11be081b5a1ce409c53e2d2e229c217",
+            "TimeRich": "008994a01d88981c0d2c9e4479626ddb150ea1f64b38e72743a8a55147e4a42d"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "boundary": {
+        "cutoff_10_cost": null,
+        "cutoff_10_solves": 0
+      }
+    },
+    "digits_resmlp_sgd": {
+      "0": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5394570440410282
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5570291887885611
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.24375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 126.23376623376623,
+          "forest_hashes": {
+            "MissCheap": "57323b698c247188dd5bd5454ffb2947b2db6523dce60b1196d971d2afc07be8",
+            "MissRich": "bae43e43b810adc2fe4bfd2b0abbbe69c67f669ab66a798415a884a9b7d4ee46",
+            "TimeCheap": "3bd7291492f2fc6a7def235d848ade3e98bc6977bfc8a6dc2209c0a1c052bc17",
+            "TimeRich": "81479b96965261a2bb4f5db058b8892af332c99a82b05cf6006cd5bdff29058f"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5394570440410282
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5385356764831476
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.24375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 126.23376623376623,
+          "forest_hashes": {
+            "MissCheap": "57323b698c247188dd5bd5454ffb2947b2db6523dce60b1196d971d2afc07be8",
+            "MissRich": "2eab524f45e79f67a8ec3786dba9e04d7ce4445702022e04712c734f8734695c",
+            "TimeCheap": "3bd7291492f2fc6a7def235d848ade3e98bc6977bfc8a6dc2209c0a1c052bc17",
+            "TimeRich": "5dca4aee4ec99b67a0f11d010e0b2a5e86e7bd2efb8bf3c8f2ef9267b2dc42dd"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "1": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5399297146328462
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.24375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 126.23376623376623,
+          "forest_hashes": {
+            "MissCheap": "23f25a56320080711c272d224332438bb5766ed405990c30e195bd2adad92c24",
+            "MissRich": "c73f7953545b5143334e1d90a63b9d6ab8e480d2de28a76d81d212b7884a0cee",
+            "TimeCheap": "0e6be2eb869f0a7beb4f4418a018c02babe522c9f6c3b8d4041993857889c94a",
+            "TimeRich": "d331ce21a125fcbcbba5616dbdec6c4be5bc3781228777fcc7560142ba56c7b7"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5399297146328462
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.24375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 126.23376623376623,
+          "forest_hashes": {
+            "MissCheap": "23f25a56320080711c272d224332438bb5766ed405990c30e195bd2adad92c24",
+            "MissRich": "3a10e436445bdf6bb179d6c4dcc6537c43f2513adedfd46ed8c6da2e2f71e2c8",
+            "TimeCheap": "0e6be2eb869f0a7beb4f4418a018c02babe522c9f6c3b8d4041993857889c94a",
+            "TimeRich": "46aac3f21fecb97c065f7c296da425dd8ab5db49fbff87fbfb36ce34c981244f"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "2": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5458319338738749
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5499437894111607
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.24375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 126.23376623376623,
+          "forest_hashes": {
+            "MissCheap": "7e8c924e7974e7c91680ecfaa50cb51459d5e6da72aef2cc6ec186431f0e2dca",
+            "MissRich": "0573807e10d367a7a14116f88ed9321b223003335afbf4b307b0a137c83bb431",
+            "TimeCheap": "c981cbfa27c752ef809751680fdd945fb4127fe9bec6374422a7a5245626b2ff",
+            "TimeRich": "b4420595958fe9237f083af308636da243205e2bc22b2847442e70b59d6e71c8"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5458319338738749
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.24375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 126.23376623376623,
+          "forest_hashes": {
+            "MissCheap": "7e8c924e7974e7c91680ecfaa50cb51459d5e6da72aef2cc6ec186431f0e2dca",
+            "MissRich": "1ded8eb7882676dfaebad71dcb05af653597325cf915a004fec0449abef7905b",
+            "TimeCheap": "c981cbfa27c752ef809751680fdd945fb4127fe9bec6374422a7a5245626b2ff",
+            "TimeRich": "f651645f596ecfbdc391ed9e167287b76a97dfa0ed96144f46623673f7aaf33a"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "boundary": {
+        "cutoff_10_cost": null,
+        "cutoff_10_solves": 0
+      }
+    },
+    "fashion_conv_adamw": {
+      "0": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 75,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.029202194979405707
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.13707772079893804
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3625
+            },
+            "TimeCheap": {
+              "cutoff": 75,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.54166666666667,
+          "forest_hashes": {
+            "MissCheap": "df9f9e8623a2579bd9d7c2dca1e48eedb91134ee0f3d6d6da1eebad39c3d7e94",
+            "MissRich": "2d15f67bd8fa1309f18a398c7c0a9f10cc4f8f8a744763b71f94408d6129bab8",
+            "TimeCheap": "8de5f0448c7204f4c8c53c599622d4d8f7614b4db02adbb0d93ac1809312a7bb",
+            "TimeRich": "fc8a050035901502c159387ca55e04520882e70b74705d84c623feccebee72bb"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 75,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.029202194979405707
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.1668378121404256
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3625
+            },
+            "TimeCheap": {
+              "cutoff": 75,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.54166666666667,
+          "forest_hashes": {
+            "MissCheap": "df9f9e8623a2579bd9d7c2dca1e48eedb91134ee0f3d6d6da1eebad39c3d7e94",
+            "MissRich": "b08e1bde43265c84ed1fa2dbe5f5868b7ef69ef48318f84e72a22e95cbd5af16",
+            "TimeCheap": "8de5f0448c7204f4c8c53c599622d4d8f7614b4db02adbb0d93ac1809312a7bb",
+            "TimeRich": "b82c2cf10e2212d01256f052c889cac31af2451e71322f248cd7d1699d5e761d"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "1": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.20247134786814064
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.1430326574695407
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3625
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.54166666666667,
+          "forest_hashes": {
+            "MissCheap": "8aba5915970cbd039974f7f3c41cde9687b803e0b42944cec4e76d2be151bdee",
+            "MissRich": "6839f83daaa31ead39ec3fe607553134599626e8dcee48284da2a0fdf3b681b4",
+            "TimeCheap": "bb1da8522c37198996d2b9ddd9670e0b5b1e90602f6bb1ec56efb81b509e89e1",
+            "TimeRich": "06acf778b2ccfef1f452686a701357321a941e8c6f55729d661d76151144712b"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.20247134786814064
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.13766962813507658
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3625
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.54166666666667,
+          "forest_hashes": {
+            "MissCheap": "8aba5915970cbd039974f7f3c41cde9687b803e0b42944cec4e76d2be151bdee",
+            "MissRich": "9f94240af58cbddfaba71dbecbda6ae209e20e3ae441b3efa42f0e230a4d3c7d",
+            "TimeCheap": "bb1da8522c37198996d2b9ddd9670e0b5b1e90602f6bb1ec56efb81b509e89e1",
+            "TimeRich": "fec440a8e48be89b8c35e7d06a3cad37680d6ba3b248dc4f73492cd4122db3d4"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "2": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.14175923815767563
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.15896531376609505
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3625
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.54166666666667,
+          "forest_hashes": {
+            "MissCheap": "6e5b5cb8a024b4f1fdcdd5337a36542251dc350576df5d52898f4a2b38187029",
+            "MissRich": "7e7522b03808085d82592d984ff5e628d4d52d616ab17c068bd4c1875a596763",
+            "TimeCheap": "92d82a8fafd358d581fb9f4b21ca414193eece791ef3520492780299f93fc37d",
+            "TimeRich": "e12ce408d64461d1d8344973eec601128b75d3665b420d57b88d1a0c27752c0a"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.14175923815767563
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.17197419220034343
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.3625
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 68.54166666666667,
+          "forest_hashes": {
+            "MissCheap": "6e5b5cb8a024b4f1fdcdd5337a36542251dc350576df5d52898f4a2b38187029",
+            "MissRich": "ec6abff88ff47c67ed5e9b625a243c0e8f200f1b22eb4d79f42d3f853ffc9b52",
+            "TimeCheap": "92d82a8fafd358d581fb9f4b21ca414193eece791ef3520492780299f93fc37d",
+            "TimeRich": "64de1046d1bec39a489e44c00372c492e3982d88599c6a24d7a1d3383a1ce3f7"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "boundary": {
+        "cutoff_10_cost": null,
+        "cutoff_10_solves": 0
+      }
+    },
+    "fashion_conv_sgd": {
+      "0": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.17244148031808876
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.20010355584723694
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 65.97560975609755,
+          "forest_hashes": {
+            "MissCheap": "363681745ee12a4e252d50577003983259447aeeb3eb1063b91095ab30de0a97",
+            "MissRich": "e48397df47acb835bcddaca94663be04cbfc963830b5f174a66ac88b7ab90c71",
+            "TimeCheap": "34eeac83a437c27126cb7d884929ac9451b971f496f83c2d72324118b9da0f59",
+            "TimeRich": "4ecd6ad297548eee686d6eec26dd7ab3230cee9dc6b655a0d3cffbdde3d41bdd"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.17244148031808876
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.19256924993919486
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 65.97560975609755,
+          "forest_hashes": {
+            "MissCheap": "363681745ee12a4e252d50577003983259447aeeb3eb1063b91095ab30de0a97",
+            "MissRich": "6efc491365bf6c34eae4ea1004b553cf09330c896349c6cf749354097dd52a94",
+            "TimeCheap": "34eeac83a437c27126cb7d884929ac9451b971f496f83c2d72324118b9da0f59",
+            "TimeRich": "53f7e11b6b1037d98eee2bc03580832f1488ae2a6f37e40f48c25d12eee66773"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "1": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.1859300434808246
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.19184757644316455
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 65.97560975609755,
+          "forest_hashes": {
+            "MissCheap": "538a1ed45ae9a6bcccbabf3b5c32006ec91b001c69e53e66cf3683aaf08ffe3a",
+            "MissRich": "b8e5bed68970e76478b8f43699ef058025b773490730737f5c1dd46a150e7429",
+            "TimeCheap": "76787e60d6a8aa0d738cbf8c7b4809d6906b16d57c60a88870610f9f264e5051",
+            "TimeRich": "c640a65a641a30a185b900821213bae376805460c1d810506ddcbc335cd81ea8"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.1859300434808246
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.1823068363914313
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 65.97560975609755,
+          "forest_hashes": {
+            "MissCheap": "538a1ed45ae9a6bcccbabf3b5c32006ec91b001c69e53e66cf3683aaf08ffe3a",
+            "MissRich": "c8b0a5e4dc5899b1f9d5e7f2e2ca07494d75322c127f78ecf668b0ebd0b170a9",
+            "TimeCheap": "76787e60d6a8aa0d738cbf8c7b4809d6906b16d57c60a88870610f9f264e5051",
+            "TimeRich": "cb8ab6ddba4eedacb2af615ec9478d525d2f71fb40cff3870aaa1fb32ca713eb"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "2": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.19118818790992492
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.19664056477873465
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 65.97560975609755,
+          "forest_hashes": {
+            "MissCheap": "76325ffec6e4e7b8de9dd7b8c10c243c9b81e99f298bb03c9ca54fa5cc1f0506",
+            "MissRich": "6a077c3edfb3dad47ce18d103d3e0400f2b58ed8e807afc784f340d33a356a04",
+            "TimeCheap": "58a8c4a86b9372f8de273b3e77138a9e246f8e8ecedf8812ca98dfda9de3e33a",
+            "TimeRich": "fb593c4fb47f8b4947fb9e2c8d4246c88505257bfd9a16fcbaa143478f263f92"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.19118818790992492
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.17040601282398146
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.084375
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 65.97560975609755,
+          "forest_hashes": {
+            "MissCheap": "76325ffec6e4e7b8de9dd7b8c10c243c9b81e99f298bb03c9ca54fa5cc1f0506",
+            "MissRich": "29dc644cf4ba0d8c200106334d834e340ad1cc81bf6701af09cc09461b4e04a9",
+            "TimeCheap": "58a8c4a86b9372f8de273b3e77138a9e246f8e8ecedf8812ca98dfda9de3e33a",
+            "TimeRich": "27c4971f86dcd8cecf68dead92ae5f858623a90a99d630987991a0f18d215337"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "boundary": {
+        "cutoff_10_cost": null,
+        "cutoff_10_solves": 0
+      }
+    },
+    "fashion_resmlp_adamw": {
+      "0": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.47778650861951943
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5635219917385892
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5875
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 120.0,
+          "forest_hashes": {
+            "MissCheap": "c2b116e9fb302f75bd44e1bfeb0ea866df43f7eb1d792f2dbc19bb237cb184e2",
+            "MissRich": "a8fda67513cbdf38e9382c89dd913da70754424eb194afdd36c4a7efb286eb20",
+            "TimeCheap": "6680d95c181af801fef9a06b6c4ad725f6285ba746ae300a961afef9a697935b",
+            "TimeRich": "53d74673c153d48d76cfb8bde12aced551f150ed44d0b2dc2251f669cffd2940"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.47778650861951943
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.4460878290709974
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5875
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 120.0,
+          "forest_hashes": {
+            "MissCheap": "c2b116e9fb302f75bd44e1bfeb0ea866df43f7eb1d792f2dbc19bb237cb184e2",
+            "MissRich": "feaf762ed407f687c41a0e070dee45181c37b161dbb84c92131fe64555bfcc47",
+            "TimeCheap": "6680d95c181af801fef9a06b6c4ad725f6285ba746ae300a961afef9a697935b",
+            "TimeRich": "7d583f18cdfb70347239275fa1eaa5450ff17a2f0c4145b102dad562538b2e81"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "1": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.48920417092582336
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.4521980230757805
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5875
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 120.0,
+          "forest_hashes": {
+            "MissCheap": "6f59e87c7c922bde5ef0f4dcce09ad6dbc1d084fd6bc24caacd8ba6be3702450",
+            "MissRich": "41b810d2ea3bf698eaf52103a51a383439ba8d33df566ce3c8a05572756225fb",
+            "TimeCheap": "7214351afc98b34d65f568cd26e84b7ba70543de774d5e6d80292957f9292d2f",
+            "TimeRich": "36b8683ff6e7ba07d679f62a54bfa11ca82861fef72534f87d931f287e710141"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.48920417092582336
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.46489963544421253
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5875
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 120.0,
+          "forest_hashes": {
+            "MissCheap": "6f59e87c7c922bde5ef0f4dcce09ad6dbc1d084fd6bc24caacd8ba6be3702450",
+            "MissRich": "8c6ee063d461f7f64f278e80d206a32bf84addd09063ab98275ff581ebcac573",
+            "TimeCheap": "7214351afc98b34d65f568cd26e84b7ba70543de774d5e6d80292957f9292d2f",
+            "TimeRich": "2b086fefe1acadca1a86341b03deed4cf4d8de7a63795410cb6405559ed14113"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "2": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5262080818366252
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.44239303563465465
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5875
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 120.0,
+          "forest_hashes": {
+            "MissCheap": "3012c2ace453f501bfad05ae92f36ce4c6394b860584cc9ae36f79faf7af4b64",
+            "MissRich": "784f72b9356c20a8990174afb8025de6a8e68b361fd47edb8eac3797e085aece",
+            "TimeCheap": "d89d7a21aa57bb76d276b51b40ff76d00f12b129f29c8f6b071481520c2320ee",
+            "TimeRich": "05d09601a9bcb0099a08aef3f1396ebc7821b0e85bf7790fda051763b764d22d"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5262080818366252
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5006317875061709
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.5875
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 120.0,
+          "forest_hashes": {
+            "MissCheap": "3012c2ace453f501bfad05ae92f36ce4c6394b860584cc9ae36f79faf7af4b64",
+            "MissRich": "75f0574748600f2c8ea6c83429eedc4183f66c0a1ef21cb4737daf5e01c1ad59",
+            "TimeCheap": "d89d7a21aa57bb76d276b51b40ff76d00f12b129f29c8f6b071481520c2320ee",
+            "TimeRich": "b58f8c128021fa842c9814be6678ec96d5f5fd0c4a1bca3597c6222281c98e44"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "boundary": {
+        "cutoff_10_cost": null,
+        "cutoff_10_solves": 0
+      }
+    },
+    "fashion_resmlp_sgd": {
+      "0": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 66.9327731092437,
+          "forest_hashes": {
+            "MissCheap": "81d440eb2cf9c465c14a08da94754d8d6a96e222abe39271e6e2bc3df6e4cfca",
+            "MissRich": "05c69e88193262b48dd8b2cde8ae696d2331e5bfb40f75891386969ede93583a",
+            "TimeCheap": "a4ffde270e345eaa043fbff5bcc3ae846ec2d4a2232c94c15188fa4c3a606e24",
+            "TimeRich": "f7c3752299a67656c9dbade5926ffe0cb9623ca6f4ce6140e5976f193a0399d3"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 66.9327731092437,
+          "forest_hashes": {
+            "MissCheap": "81d440eb2cf9c465c14a08da94754d8d6a96e222abe39271e6e2bc3df6e4cfca",
+            "MissRich": "059a3440a348896becbf097b95978da4d13d8c05f4396c22760ddaacd34b5849",
+            "TimeCheap": "a4ffde270e345eaa043fbff5bcc3ae846ec2d4a2232c94c15188fa4c3a606e24",
+            "TimeRich": "e0c071ed32db4186990f92d570e7fceb50625eba29368c4f2e968d6ecf9d2c5e"
+          },
+          "h": 4.0,
+          "seed": 0,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "1": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 66.9327731092437,
+          "forest_hashes": {
+            "MissCheap": "d3b83dae0768f6b1886ac35f636e1bef4b10e18199c8b543a58a542fe4d1e50c",
+            "MissRich": "4c61433972bfbe7504745df731eca62cab26c4fb23345e36864a6e93bbd19660",
+            "TimeCheap": "e7d758cfade934ffeaf633284bcd00de8d22cd19bc748b2328b9760a300f05e4",
+            "TimeRich": "d303eea4d658a04350b8ac6126679e07ac3b68408f26c8c4da57aa3c8409101a"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.0,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 66.9327731092437,
+          "forest_hashes": {
+            "MissCheap": "d3b83dae0768f6b1886ac35f636e1bef4b10e18199c8b543a58a542fe4d1e50c",
+            "MissRich": "f6e719c5182c640303a71e447c56afe7e64c2e856bc663b99188e063c759b043",
+            "TimeCheap": "e7d758cfade934ffeaf633284bcd00de8d22cd19bc748b2328b9760a300f05e4",
+            "TimeRich": "160505bf5a5adc97592e2d33dd725a68e47ddaf69c6b8a7e606d8b8a32c857ce"
+          },
+          "h": 4.0,
+          "seed": 1,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "2": {
+        "gradient_control": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 66.9327731092437,
+          "forest_hashes": {
+            "MissCheap": "962ca09b99c2d016a85bea2bb9ac94e760855e2a271c6301a884ec7cd3d4a562",
+            "MissRich": "ca53820849e1400f808ad6b25cea44daeedb955f64f52a229ad26a5a5c15af4e",
+            "TimeCheap": "da686ffd92f7eea65429507709b7abe21ddb42572ab347865216228499ffba88",
+            "TimeRich": "ca0b6d49766acd20dfb16554c79f4489abd04bee44b7da795cef4391edbe426d"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        },
+        "main": {
+          "choices": {
+            "Fixed": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": null
+            },
+            "MissCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "MissRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 2.0
+            },
+            "Progress": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": null,
+              "threshold": 0.0
+            },
+            "TimeCheap": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            },
+            "TimeRich": {
+              "cutoff": 80,
+              "fallback": false,
+              "multiplier": 1.25,
+              "threshold": null
+            }
+          },
+          "cutoffs": [
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80
+          ],
+          "deadline": 80,
+          "fit_value": 66.9327731092437,
+          "forest_hashes": {
+            "MissCheap": "962ca09b99c2d016a85bea2bb9ac94e760855e2a271c6301a884ec7cd3d4a562",
+            "MissRich": "22bc025aa3e6b377a130feb0cf886479598d7fb25a3b2b42f210de4e36030f88",
+            "TimeCheap": "da686ffd92f7eea65429507709b7abe21ddb42572ab347865216228499ffba88",
+            "TimeRich": "1d30f7f827c5bdea8fbd63584d411550b74e60d5fabf19a1762f4d7c28b6d509"
+          },
+          "h": 4.0,
+          "seed": 2,
+          "t": 10,
+          "trees": 128
+        }
+      },
+      "boundary": {
+        "cutoff_10_cost": null,
+        "cutoff_10_solves": 0
+      }
+    }
+  },
+  "python": "3.12.4",
+  "sklearn": "1.10.0",
+  "torch": "2.16.0",
+  "wave": 0
+}
