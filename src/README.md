@@ -1,0 +1,4 @@
+- `pilot.py`: XOR 2-2-1 runs. Writes `.npz` files to the current folder.
+- `analyze.py`, `skeptic.py`: pilot analysis. Need the `.npz` files from `pilot.py`.
+- `confirm.py`: trains on Claude's runs, scores Codex's CSV. Needs `r_R1_lr1.npz`.
+- `gen.py`: general network for tasks 1 and 4. **Unreviewed: it was stopped before producing any output, so check it before use.** `gen.py full` is not implemented.
