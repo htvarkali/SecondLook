@@ -1,9 +1,29 @@
-# Literature
+# Prior work and claim boundaries
 
-| Paper | What it shows | Read in full? |
-|---|---|---|
-| [Predicting DNN Training Outcomes from Early Training Telemetry](https://arxiv.org/abs/2608.03709) | Early loss, accuracy, gradient and weight signals predict outcomes and failure. No curvature or repeated seeds reported. Closest prior work. | No, summary only |
-| [The Break-Even Point](https://arxiv.org/abs/2002.09572) | Early training shapes later curvature | No |
-| [Gradient Descent at the Edge of Stability](https://arxiv.org/abs/2103.00065) | Sharpness rises to about 2/learning rate | No |
-| [The Shape of the Error Surfaces of some simple Neural Networks](https://liacs.leidenuniv.nl/assets/PDF/TechRep/tr95-19.pdf) | Analyzes XOR error surfaces and local minima | No |
-| [Which functions do neural networks get wrong?](https://arxiv.org/abs/2612.44259) | Survey of small networks on Boolean functions | No |
+The [study protocol](experiment-plan.md) asks whether one Hessian at update 100 reduces expected work per solution on new random starts, compared with both a tuned time limit and a rule using loss and gradient norm at the same checkpoint. The experiment covers three XOR and two three-bit parity settings. The comparison and its uncertainty are the contribution to evaluate. Restarting on XOR, predicting failure from dynamics, and the cost-per-success identity all have direct precedents.
+
+This map consolidates the preliminary reading lists. The linked sections, equations or tables were checked in primary texts. Section numbers refer to the linked copies. This was a targeted review, not an exhaustive search or an independent reproduction. The [related work](../paper/related.tex) uses the corresponding [BibTeX records](../paper/references.bib).
+
+## Restarts and the value of a measurement
+
+| Evidence | Consequence for this study |
+|---|---|
+| [Fahlman, 1988, §§2.4 and 3.7](https://www.cosc.brocku.ca/Offerings/4P80/quickProp.pdf#page=6) includes work before a restart in learning time. The [two-hidden-unit XOR experiment](https://www.cosc.brocku.ca/Offerings/4P80/quickProp.pdf#page=15) used Quickprop and a 40-epoch limit. | Count the cost of every discarded attempt. Direct speed comparisons would confound optimizer, objective and success criterion. |
+| [Luby, Sinclair and Zuckerman, 1993, §2, Theorem 3](https://www.cs.utexas.edu/~diz/pubs/speedup.pdf#page=5) establish the optimality of repeating a suitable cutoff in their known-distribution model. | Include a tuned fixed cutoff. The theorem does not certify the cutoff selected from a finite development sample. |
+| [Magdon-Ismail and Atiya, 2000, §2, Eqs. 1–3](https://www.cs.rpi.edu/~magdon/ps/journal/restart.pdf#page=3) derive fixed-time restart cost allowing probability mass at infinite runtime. | Missing a finite deadline does not establish nonconvergence. For capped policies, all hits beyond the cap have the same observed consequence. |
+| [Kautz et al., 2002, Theorem 2, Eqs. 3–5 and Fig. 2](https://www.cs.cornell.edu/gomes/pdf/2002_kautz_aaai_iaai_dynamic.pdf#page=4) study different cutoffs for different observed run classes and the cost of waiting long enough to classify a run. | A warning followed by a possible restart is an established decision pattern. Here the checkpoint is fixed and acquiring an extra diagnostic has its own price. |
+| [Streeter, 2019 preprint, Lemma 1 and Theorem 1](https://arxiv.org/pdf/1902.08285#page=3) express expected work as mean attempt cost divided by success probability for a repeated rule. [Lemma 4](https://arxiv.org/pdf/1902.08285#page=5) converts a ratio comparison into a difference using success per unit cost. | Our analysis uses the reciprocal convention. Its population comparison does not show that a fitted warning threshold is optimal. |
+| [Hironaka et al., 2020, §1, pp. 2–3](https://arxiv.org/pdf/1909.00549#page=2) write the value of information as the gain from optimizing the action after observing a signal. | The break-even calculation applies this idea conditionally on survival and cheap observations, with two actions and a cost-per-solution objective. The empirical price for a frozen policy is a separate accounting identity. |
+
+## What curvature and training signals can tell us
+
+| Evidence | Consequence for this study |
+|---|---|
+| [Mizutani and Dreyfus, 2010, §3.1](https://proceedings.neurips.cc/paper_files/paper/2010/file/a9b7ba70783b617e9998dc4dd82eb3c5-Paper.pdf#page=6) analyze the nine-parameter XOR problem and distinguish the Gauss–Newton matrix from the loss Hessian. | The rank bound for the Gauss–Newton matrix cannot be applied directly to the full Hessian. Here we use spectral summaries to decide whether to continue an unmodified trajectory. |
+| [Ding, Li and Sun, 2026 preprint, Theorem 1](https://arxiv.org/pdf/2606.04327#page=10) classify stationary points from splitting a neuron at a nonzero-loss local minimum under conditions on its inner Hessian and splitting coefficients. | Our inertia calculation sets all output weights and the bias to zero. A point on that set need not be stationary. The calculation alone cannot explain which runs miss the deadline. |
+| [Sharafi, Martin and Hallerberg, 2025](https://doi.org/10.1103/PhysRevE.111.054208) study a nine-parameter regression network in §IV and a wider network in the appendix. In [§VI and Table I](https://link.aps.org/pdf/10.1103/PhysRevE.111.054208#page=11) the best finite-time Lyapunov exponent ranked high final losses better than loss observations at each reported time. They discuss reinitialization and question the extra computational cost. | This is the closest prediction precedent. Their [§V](https://link.aps.org/pdf/10.1103/PhysRevE.111.054208) uses Benettin's algorithm. Our Tangent baseline uses singular values of a finite product of update Jacobians. It is a related diagnostic, not a reproduction. Their endpoint and task differ, so AUCs are not directly comparable. |
+| [Naik, Nguyen and Singh, 2026 preprint, §§4.1–4.4](https://arxiv.org/pdf/2608.03709#page=4) study image classifiers with varied hyperparameters. [§6.3 and Table 3](https://arxiv.org/pdf/2608.03709#page=8) compare early loss and accuracy curves with versions augmented by gradient and weight statistics. | The comparison motivates controlling for cheaper signals. Our variation within a setting comes only from initialization. The endpoint is first passage below a training-loss threshold, with no test-accuracy claim. |
+
+## Limits on interpretation
+
+For Sharafi et al. use the [published paper](https://doi.org/10.1103/PhysRevE.111.054208) for the Table I comparison. Its discussion of the strongest individual exponent and the combined classifier differs from the [earlier manuscript](https://arxiv.org/pdf/2405.00743#page=10). Citations marked as preprints make no claim about peer review. Neither a favorable ranking of warnings nor a low nominal Hessian price establishes a wall-clock speedup. Report both primary comparisons, uncertainty, discarded would-be successes, and sensitivity to the measurement price. Avoid claims of priority, generality to large models or causation from an eigenvalue association.

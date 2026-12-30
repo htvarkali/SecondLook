@@ -1,0 +1,9 @@
+direction,radius,total,original_misses,rescued,spoiled,misses,mean_capped_steps_saved,median_capped_steps_saved,ref_mean_capped_steps,ref_median_capped_steps
+lowest,0.01,200,33,0,1,34,-52.095,6.0,4654.255,1569.0
+lowest,0.1,200,33,5,0,28,566.79,60.0,4654.255,1569.0
+second,0.01,200,33,1,0,32,31.55,0.0,4654.255,1569.0
+second,0.1,200,33,6,12,39,-518.595,0.0,4654.255,1569.0
+random,0.01,200,33,0,0,33,5.885,0.0,4654.255,1569.0
+random,0.1,200,33,4,6,35,-223.695,7.0,4654.255,1569.0
+gradient,0.01,200,33,0,0,33,4.655,4.0,4654.255,1569.0
+gradient,0.1,200,33,0,0,33,31.08,32.0,4654.255,1569.0

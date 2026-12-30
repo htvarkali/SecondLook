@@ -1,0 +1,9 @@
+direction,radius,helped,spoiled,other_helped,other_spoiled,at_least_one_rescue,expected_misses_random_sign
+lowest,0.01,0,1,2,2,2,33.5
+lowest,0.1,5,0,9,13,12,32.5
+second,0.01,1,0,1,0,2,32.0
+second,0.1,6,12,6,7,12,36.5
+random,0.01,0,0,0,1,0,33.5
+random,0.1,4,6,3,2,7,33.5
+gradient,0.01,0,0,0,0,0,33.0
+gradient,0.1,0,0,0,0,0,33.0

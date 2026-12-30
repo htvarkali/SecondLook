@@ -1,0 +1,46 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Restarting on XOR.}
+\citet[Secs.~2.4 and 3.7]{fahlman1988} counted the work of abandoned
+attempts when measuring learning speed on XOR. His two-hidden-unit
+Quickprop experiment used a 40-epoch cutoff. The optimizer and stopping
+criterion differ here, but the accounting principle is the same.
+\citet{magdon2000} derived the expected runtime under a fixed restart
+time, including the case where some initializations never converge.
+For the nine-parameter XOR network, \citet[Sec.~3.1]{mizutani2010}
+analyzed singularities and the role of negative curvature in finding
+descent directions. A related analysis by \citet[Theorem~1]{ding2026}
+classifies stationary points created by splitting a neuron at a local
+minimum. Our calculation concerns the full Hessian on a different set,
+where all output weights and the output bias vanish. Points on this set
+need not be stationary.
+
+\paragraph{Predicting the fate of a run.}
+\citet[Secs.~IV--VI]{sharafi2025} used finite-time Lyapunov exponents and angles
+between covariant Lyapunov vectors to predict extreme final losses across
+random starts of a nine-parameter regression network. In their Table~I,
+the best exponent outperformed loss observations at each reported time
+for predicting high final loss. They discussed restarting and questioned
+whether the gain justified the computation. Their work motivates our
+trajectory baseline, which uses singular values of a product of update
+Jacobians. Our primary diagnostic uses one loss Hessian. Across
+hyperparameter configurations, \citet{naik2026} tested how much gradient
+and weight statistics add to early loss and accuracy curves. Within each
+of our settings only the initialization varies, and success is defined by
+the first time training loss falls below a threshold.
+
+\paragraph{From prediction to a decision.}
+For independent runs with a known runtime law and only elapsed time to
+guide restarts, a repeated fixed cutoff can be optimal
+\citep[Theorem~3]{luby1993}. \citet{kautz2002} optimized cutoffs
+conditional on early observations and examined the cost of waiting for
+those observations. \citet[Lemmas~1 and 4]{streeter2019} gives the
+expected cost per success of repeating a stopping rule and a test for
+whether a rule can exceed a target success rate per unit cost.
+Our break-even calculation combines this ratio comparison with the
+expected value of observing a signal before choosing an action
+\citep[Sec.~1]{hironaka2020}. Across five Boolean settings we test
+whether adding Hessian features at update 100 lowers cost per solution
+on held-out starts after charging for the measurement. We compare with
+both a tuned cutoff and a rule observing loss and gradient norm at the
+same update.

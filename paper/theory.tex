@@ -1,0 +1,158 @@
+\section{When is a curvature measurement worth buying?}
+\label{sec:theory}
+
+\paragraph{Cost of restarting.}
+Let $T$ be the first update at which a fresh start reaches the loss target, with
+$T=\infty$ if it never does. Consider independent, identically distributed
+attempts with the same rule, a checkpoint $t$ and a finite cutoff $C>t$.
+Stop immediately on success, including a hit exactly at $t$ or $C$.
+At $C=t$ there would be no continuation decision or benefit to measurement.
+Let $K$ and $S$ denote cost and the binary success indicator for one attempt.
+With no setup overhead, the expected total work $R$ until the first success
+satisfies $R=\mathbb E K+(1-\mathbb E S)R$. Thus
+\begin{equation}
+ R=\frac{\mathbb E K}{\mathbb E S}.
+ \label{eq:renewal}
+\end{equation}
+We set $R=\infty$ for zero success probability. The recursion requires
+independence across starts, not between $K$ and $S$ within a start.
+
+\paragraph{One decision.}
+Assume $t>0$, $\Pr(T>t)>0$ and $\Pr(T\le C)>0$.
+On surviving attempts ($T>t$), observe a signal $X$ for free and optionally pay
+$h\ge 0$ units of work to observe $Z$, for example a Hessian spectrum.
+Observation leaves the trajectory unchanged. Either restart immediately or
+continue to the first hit or $C$. On survivors, continuation earns
+$Y=\mathbf{1}\{T\le C\}$ at additional cost $W=\min(T,C)-t$.
+Write $\mathbb E_t$ for expectation conditional on survival and
+$u_+=\max(u,0)$. Let $r$ be the minimum of \eqref{eq:renewal} over all
+rules using only $X$, at this fixed $t,C$. Define
+\begin{align}
+ U &= \mathbb E_t[rY-W\mid X,Z],\qquad
+ V = \mathbb E_t[U\mid X], \nonumber\\
+ \Delta(X) &= \mathbb E_t[U_+\mid X]-V_+ .
+ \label{eq:gap}
+\end{align}
+
+\begin{theorem}[Break-even price at a fixed cutoff]
+\label{thm:price}
+If every survivor is measured, the optimal rule strictly improves on $r$
+if and only if $h<\mathbb E_t[\Delta(X)]$.
+If purchase can depend on $X$, strict improvement is possible exactly when
+$\Pr(\Delta(X)>h\mid T>t)>0$.
+The conditional gain $\Delta(X)$ is positive exactly when, given $X$ and
+survival, $U$ takes both signs with positive probability.
+\end{theorem}
+
+\begin{proof}
+Compare a candidate rule with a work budget $a$ per success by minimizing
+$\mathbb E[K-aS]$. A negative value is equivalent to beating $a$.
+Before any decision the contribution is
+$\mathbb E[\min(T,t)]-a\Pr(T\le t)$.
+On a survivor, the best cheap action saves
+$(\mathbb E_t[aY-W\mid X])_+$ relative to restarting.
+Thus the minimum cheap objective is continuous in $a$, positive at zero,
+and eventually negative since always continuing has positive success probability.
+At any root the minimizing action has positive success probability
+(the initial expected work is positive), attains ratio $a$, and no rule beats
+it. This proves existence and identifies the unique root as $r$.
+
+At $a=r$, buying changes the best conditional saving from $V_+$ to
+$\mathbb E_t[U_+\mid X]-h$. Relative to the zero cheap objective the
+minimum with mandatory purchase is therefore
+$\Pr(T>t)(h-\mathbb E_t[\Delta(X)])$.
+With selective purchase it is
+$-\Pr(T>t)\mathbb E_t[(\Delta(X)-h)_+]$.
+Finally $\Delta(X)=\min\{\mathbb E_t[U_+\mid X],\mathbb E_t[(-U)_+\mid X]\}$,
+which proves the sign criterion.
+\end{proof}
+
+\paragraph{Tuning the cutoff changes the price.}
+Allow each policy to choose a single cutoff in a common finite grid
+$\mathcal C$ before seeing a start. Let $r_*$ minimize cheap-policy cost
+over this grid. Write $U_C,V_C$ for the conditional means in
+\eqref{eq:gap} with cutoff $C$ and the \emph{same} $r_*$ for every $C$.
+The exact break-even price for measuring every survivor is
+\begin{equation}
+ h_*=\max_{C\in\mathcal C}\mathbb E_t[(U_C)_+]
+      -\max_{C\in\mathcal C}\mathbb E_t[(V_C)_+] .
+ \label{eq:grid-price}
+\end{equation}
+Indeed, at $a=r_*$ the minimum cheap objective across cutoffs is zero.
+The pre-decision work and survival probability are common to all cutoffs,
+so the best measured objective is $\Pr(T>t)(h-h_*)$.
+Maximizing the difference of the two savings at a common cutoff can
+overstate $h_*$ because it denies the cheap policy its own best cutoff.
+
+\paragraph{Perfect classification can still waste work.}
+Suppose $t=100$, $C=900$ and $T$ is equally likely to be $200$, $800$
+or $\infty$. Even with $X=Y$ revealing success perfectly, the best cheap
+rule continues both successes and restarts failures, giving $r=550$.
+If $Z$ additionally distinguishes slow from fast successes, continuing only
+the fast successes costs $400+3h$ per solution. The break-even price is
+$50$ per survivor. The gain comes entirely from predicting time to success.
+Now allow $C\in\{200,900\}$ with the same $X=\mathbf{1}\{T\le900\}$.
+The cheap rule can stop both predicted successes at 200, giving one
+success per three starts for $r_*=500$. In \eqref{eq:grid-price} the
+rich and cheap maximum savings are $400/3$ and $100$, so $h_*=100/3$.
+The largest within-cutoff savings gap at $r_*$ is twice as large.
+
+\paragraph{From an optimal rule to a fitted policy.}
+Theorem~\ref{thm:price} specializes a value-of-information comparison to a
+renewal objective. It does not assume a fitted policy is optimal.
+For a fixed set of decisions with $s>0$ hits, $M>0$ measurements and total
+work $k$ excluding their price, the empirical cost is $(k+hM)/s$.
+Against a fixed comparator costing $r_0$ per solution it wins exactly when
+$h<(r_0s-k)/M$. This accounting identity holds even for different cutoffs.
+It cannot be extrapolated through a change in policy.
+
+\subsection{A curvature signal with zero decision value}
+\label{sec:inertia}
+Consider a sigmoid network with hidden weights and biases $a_j$,
+output weights $v_j$, output bias $b$ and augmented inputs $\tilde x=(x,1)$.
+Its prediction is $\sigma(b+\sum_{j=1}^m v_j \sigma(a_j^\top\tilde x))$.
+Use mean squared error over the full $d$-dimensional Boolean cube with
+$n=2^d$ binary labels $y_x$. At $v=0,b=0$ the loss is $1/4$.
+This constant-loss set need not consist of stationary points.
+
+\begin{proposition}[Hessian inertia at zero output parameters]
+\label{prop:inertia}
+For almost every choice of hidden parameters with respect to Lebesgue
+measure, the Hessian has $m$ negative, $md$ zero and $m+1$ positive
+eigenvalues, for any $d\ge 1$ and any binary labeling.
+\end{proposition}
+
+\begin{proof}
+Let $g_x=(\sigma(a_1^\top\tilde x),\ldots,\sigma(a_m^\top\tilde x),1)^\top$.
+Using $\sigma'(0)=1/4$ and $\sigma''(0)=0$ gives the block Hessian
+\[
+ H=\begin{pmatrix}0&B\\ B^\top&G\end{pmatrix},\qquad
+ G=\frac{1}{8n}\sum_x g_xg_x^\top,\qquad
+ c_j=\frac{1}{2n}\sum_x (1/2-y_x)\sigma'(a_j^\top\tilde x)\tilde x .
+\]
+Column $j$ of $B$ places $c_j$ in hidden block $j$ and zeros elsewhere.
+The bias column is zero. Generically every $c_j$ is nonzero. Indeed its
+last coordinate is rational in the exponentials of the entries of $a_j$
+with positive denominator. Set the hidden bias to zero and all input
+weights to $L$. As $L\to\infty$ only $x=0$ contributes in the limit,
+giving $(1/2-y_0)/(8n)\ne 0$. Hence the numerator is a nonzero polynomial.
+Its zero set has measure zero by induction on dimension and Fubini's theorem,
+and the logarithm is locally Lipschitz on the positive orthant.
+
+Now $B$ has rank $m$. For $s$ in its row space, the form on $(-\tau Bs,s)$
+is $-2\tau\|Bs\|^2+s^\top Gs$, strictly negative for nonzero $s$ and a
+uniformly large $\tau$ by compactness of the unit sphere there.
+The form on $(Bs,s)$ is positive for every nonzero $s\in\mathbb R^{m+1}$,
+since $\ker B$ is the bias axis and $G$ is positive on that axis.
+Finally $(u,0)$ with $u\in\ker B^\top$ supplies $md$ null directions.
+These dimensions exhaust the parameter space.
+\end{proof}
+
+If survivors lay on this set with an absolutely continuous distribution of
+hidden parameters, the negative count alone would be constant, giving
+$\Delta(X)=0$ regardless of $X$. The eigenvalue magnitudes could still
+vary. The predicted inertia held at all 2,500 constructed points across
+five architectures, using an absolute zero tolerance of $10^{-12}$.
+Only 47 of 200 archived XOR starts had exactly two negative eigenvalues at
+step 100. The proposition illustrates a limitation of signs alone and
+does not model those training trajectories.

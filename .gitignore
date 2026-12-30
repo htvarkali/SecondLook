@@ -2,3 +2,10 @@ __pycache__/
 *.npz
 .env
 .DS_Store
+.study/
+*.aux
+*.blg
+*.bbl
+*.log
+*.out
+*.synctex.gz
