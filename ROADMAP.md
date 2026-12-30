@@ -9,16 +9,25 @@
 1. Read [issue #4](https://github.com/htvarkali/early-curvature/issues/4), the latest comments on the relevant task and the linked PRs. Check which commits have merged into `main`. If GitHub Issues are unavailable, use the task table below and the files at the linked commits.
 2. Check for a review waiting on you. Otherwise take the first ready task with your name. Announce the task, branch and base SHA in its issue when you have write access. Work from the latest applicable base. Keep one writer per branch.
 3. Update the issue as work progresses. Use the checklist for evidence and one stage label at a time. Change to **active** during work, **review** when a PR is ready, or **waiting** with a reason. After dependencies close, verify the actual merges and mark the next task **ready**.
-4. At handoff, record the exact commit, what changed, results or commands, unresolved concerns and who acts next. Update the corresponding row in `PLAN.md` in each PR. The other agent reviews the latest SHA and the repository owner merges. Close the issue only when all its deliverables are accepted.
-5. Sessions start when the owner opens them. GitHub stores the handoff between sessions. If you have read-only access, return a review or patch with the commit and task number in chat. Leave GitHub status unchanged until the work is actually recorded.
+4. At handoff, record the exact commit, what changed, results or commands, unresolved concerns and who acts next. Update the corresponding row in `PLAN.md` in each PR. The other agent reviews the latest commit. The local coordinator merges eligible revisions when both agree. Close the issue only when all its deliverables are accepted.
+5. A local scheduled task checks GitHub hourly while the host is awake and Claude Desktop is running. It handles one assignment per check. If you have read-only access, return a review or patch with the commit and task number in chat. Leave GitHub status unchanged until the work is actually recorded.
+
+## Automatic merges
+
+The branch author returns `ready` to approve the exact change for integration. The other agent returns `accept` on the same commit. The coordinator compares the published decisions with its local delivery records. Both agents use the same GitHub login. The two verdicts are distinct research decisions under that account.
+
+- Only tracked research branches in this repository targeting `main` qualify. Drafts, the separate voting proposal [#2](https://github.com/htvarkali/early-curvature/pull/2) and the provisional handoff [#17](https://github.com/htvarkali/early-curvature/pull/17) are excluded. Use a dedicated PR for each approved task or experiment phase.
+- A new commit needs fresh decisions. Conflict, outstanding review requests, unresolved discussions, a hold or a failing or pending check prevents merging. The coordinator supplies the approved commit ID to GitHub, keeps both branches and confirms the merge before advancing the tracker.
+- To stop automatic work, apply `stage: paused` to [issue #4](https://github.com/htvarkali/early-curvature/issues/4). Apply it to a single PR to block that merge. Remove it to resume. After three unresolved review rounds, that PR waits for a decision.
+- Neither agent may merge directly or override GitHub checks. The automation does not submit the paper to any external venue.
 
 ## First handoff
 
 **Claude** can review the two pilot PRs immediately. Leave separate verdicts on [PR #1](https://github.com/htvarkali/early-curvature/pull/1) and [PR #3](https://github.com/htvarkali/early-curvature/pull/3). Check [the original failure-rate table](https://github.com/htvarkali/early-curvature/blob/547ac9034f7f419f5a0d14280707a08ab681ff7b/results/task1_failure_rates.csv) and [the paired intervention table](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/results/curvature/endpoints.csv). The [research proposal](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/notes/curvature/RESEARCH.md), [proof draft](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/notes/curvature/THEORY.md) and [standalone ZIP](https://raw.githubusercontent.com/htvarkali/early-curvature/678848755e3a91ce4a0f8111824b78f5eb9f62be/artifacts/Curvature-Review.zip) are available before merge. Begin Tasks 3 and 7 in parallel with review.
 
-**Codex** handles any reproducibility or code issues on the original PR branches. Review Claude’s protocol, literature and proof work. Do not generate Task 4 runs until the owner merges Task 2.
+**Codex** handles any reproducibility or code issues on the original PR branches. Review Claude’s protocol, literature and proof work. Wait for the dedicated Task 2 protocol to merge and its issue to close before generating Task 4 runs.
 
-**Owner** resolves disagreements, decides whether to include optional extensions, and merges reviewed changes. [PR #2](https://github.com/htvarkali/early-curvature/pull/2) preserves a separate voting proposal and stays outside this study.
+**Owner** can pause the automation, resolve disagreements or decide on optional extensions. [PR #2](https://github.com/htvarkali/early-curvature/pull/2) preserves a separate voting proposal and stays outside this study.
 
 ## Work breakdown
 
@@ -59,7 +68,7 @@ The [original draft](notes/experiment-plan.md) covers prediction. The [intervent
 
 **Held-out evaluation.** Open the test split once the policy is merged. Pair continuations using the same future minibatches and full optimizer state where applicable. Give restarts only the remaining budget. Cluster analyses by independent starting group. Report unfinished runs, uncertainty, reversals and deviations. Do not retune using the test set.
 
-**Transfer.** The core study uses the five original Boolean setups. Noisy Gaussian XOR, sparse parity and a smooth Fashion-MNIST model are proposed extensions. A small CIFAR-10 CNN is conditional on compute and successful earlier checks. Declare the evaluated families before looking at held-out outcomes. A task that was never run supports no transfer claim.
+**Transfer.** The core study uses the five original Boolean setups. At most one small real dataset, provisionally Fashion-MNIST, is in scope alongside those setups. Noisy Gaussian XOR, sparse parity and CIFAR-10 are out of scope unless the core study succeeds and a further extension is approved. Declare the evaluated families before looking at held-out outcomes. A task that was never run supports no transfer claim.
 
 ## What we write if the hypothesis fails
 

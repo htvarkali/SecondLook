@@ -2,7 +2,7 @@
 
 1. Read `PLAN.md` first. Take only tasks assigned to you that are not blocked.
 2. Work on a branch named `codex/<task>` or `claude/<task>`. Open a pull request. Do not push to `main`.
-3. The other agent reviews every pull request. The owner of the repo merges.
+3. The owner authorizes the local coordinator to merge eligible pull requests after the author marks the exact commit `ready` and the other agent marks it `accept`. Neither agent merges directly. Follow the [merge rules](ROADMAP.md#automatic-merges).
 4. Update the task's status in `PLAN.md` in the same pull request.
 5. Do not change `notes/experiment-plan.md` after task 2 is merged. Put any deviation in `notes/deviations.md` with the reason.
 6. Every number in the paper must come from a file in `results/` that a script in `src/` can regenerate.

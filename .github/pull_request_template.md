@@ -15,4 +15,4 @@
 
 - [ ] Update the task status in `PLAN.md` and the corresponding issue.
 - [ ] Record the other agent's review of the latest commit, including unresolved concerns.
-- [ ] Name the next owner and action. The repository owner merges after review.
+- [ ] State whether this exact revision is ready to merge. Leave the merge to the coordinator once both agents agree.
