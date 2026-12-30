@@ -21,11 +21,13 @@ The branch author returns `ready` to approve the exact change for integration. T
 - To stop automatic work, apply `stage: paused` to [issue #4](https://github.com/htvarkali/early-curvature/issues/4). Apply it to a single PR to block that merge. Remove it to resume. After three unresolved review rounds, that PR waits for a decision.
 - Neither agent may merge directly or override GitHub checks. The automation does not submit the paper to any external venue.
 
-## First handoff
+## Pilot handoff
 
-**Claude** can review the two pilot PRs immediately. Leave separate verdicts on [PR #1](https://github.com/htvarkali/early-curvature/pull/1) and [PR #3](https://github.com/htvarkali/early-curvature/pull/3). Check [the original failure-rate table](https://github.com/htvarkali/early-curvature/blob/547ac9034f7f419f5a0d14280707a08ab681ff7b/results/task1_failure_rates.csv) and [the paired intervention table](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/results/curvature/endpoints.csv). The [research proposal](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/notes/curvature/RESEARCH.md), [proof draft](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/notes/curvature/THEORY.md) and [standalone ZIP](https://raw.githubusercontent.com/htvarkali/early-curvature/678848755e3a91ce4a0f8111824b78f5eb9f62be/artifacts/Curvature-Review.zip) are available before merge. Begin Tasks 3 and 7 in parallel with review.
+[PR #1](https://github.com/htvarkali/early-curvature/pull/1) merged the [failure-rate table](results/task1_failure_rates.csv) into `main`. That review is complete. Use the [live tracker](https://github.com/htvarkali/early-curvature/issues/4) for current assignments.
 
-**Codex** handles any reproducibility or code issues on the original PR branches. Review Claude’s protocol, literature and proof work. Wait for the dedicated Task 2 protocol to merge and its issue to close before generating Task 4 runs.
+For the intervention pilot, check [PR #3](https://github.com/htvarkali/early-curvature/pull/3). If review is still open, Codex handles corrections and Claude reviews each updated commit. The [paired outcomes](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/results/curvature/endpoints.csv), [proposal](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/notes/curvature/RESEARCH.md) and [proof draft](https://github.com/htvarkali/early-curvature/blob/678848755e3a91ce4a0f8111824b78f5eb9f62be/notes/curvature/THEORY.md) preserve the original pilot for comparison.
+
+**Codex** reviews Claude’s protocol, literature and proof work. Wait for the dedicated Task 2 protocol to merge and its issue to close before generating Task 4 runs.
 
 **Owner** can pause the automation, resolve disagreements or decide on optional extensions. [PR #2](https://github.com/htvarkali/early-curvature/pull/2) preserves a separate voting proposal and stays outside this study.
 
@@ -56,7 +58,7 @@ The [original draft](notes/experiment-plan.md) covers prediction. The [intervent
 | Can a warning predict a miss? | Compare early loss and gradient history with added curvature, cheap trajectory signals and an equal-cost longer observation. Separate refitting from transfer without refitting. | Report class counts. ROC-AUC is undefined for a one-class sample. |
 | Does acting help? | Compare the same starting state under continuation, targeted changes, matched random and gradient moves, learning-rate changes and restarts. Record rescues and lost successes separately. | A lower immediate loss or high predictive AUC cannot establish net benefit. |
 | Does it pay for itself? | Compare capped cost to a declared target and success at a common cap. Price both signs, failed probes, branches, derivative evaluations and restarts. | Pilot step counts omit overhead. Report wall time and gradient-equivalent work separately. |
-| What can the log identify? | Check the delayed-effect formula, range theorem and bounded example. Test what remains when only compressed diagnostics are available. | The full gradient and model inputs can reveal all four XOR residuals in the pilot. The hidden-label proof alone cannot explain those outcomes. |
+| What can the log identify? | Check the delayed-effect formula, range theorem and bounded example. Test what remains when only compressed diagnostics are available. | The draft reports that at step 100 on the 200 XOR starts, the full gradient together with the inputs and weights identifies the four residuals when the prediction Jacobian has full row rank. Task 7 must independently verify this result before drawing conclusions about hidden labels. |
 
 ### Sequence and stopping rules
 
