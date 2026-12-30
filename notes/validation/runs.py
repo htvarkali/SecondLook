@@ -224,7 +224,6 @@ def certificate_bounds(grid, hits, update, check, available):
     pool = model._known(available)
     lower = model.singleton_lower(pool)
     upper = model.minimum_immediate(pool)
-    if upper is not None:
-        if lower is None or lower > len(upper) or not model.certify(upper)[0]:
-            raise ArithmeticError("Inconsistent bounds")
+    if upper is not None and (lower is None or lower > len(upper) or not model.certify(upper)[0]):
+        raise ArithmeticError("Inconsistent bounds")
     return lower, upper

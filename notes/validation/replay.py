@@ -61,11 +61,11 @@ def sensitivity(p, actual, groups):
                 for i, changed in zip(rows, new):
                     outcomes[i] = changed
 
-            def callback(i, t):
+            def callback(i, t, outcomes=outcomes):
                 return t in outcomes[i]
 
             scan = group_scan(p, callback)
-            assert scan is not None
+            assert scan is not None and all(t == p.hits[i] + 5 for i, t in scan)
             scan_misses = {c for c in scan if callback(*c)}
             assert p.separate(scan_misses).gap == 0
             if setup in (0, 10 * p.update):
@@ -134,7 +134,7 @@ def replay(folder):
         p = Problem(grid, [r["hit"] for r in rows], spec["update_ns"], spec["check_ns"])
         cells = [(i, t) for i, h in enumerate(p.hits) if h is not None for t in grid if t > h]
 
-        def missed(i, t):
+        def missed(i, t, rows=rows, grid=grid):
             return rows[i]["checks"][grid.index(t)][1] < rows[i]["target"]
 
         found, batches, end = discover(p, missed)

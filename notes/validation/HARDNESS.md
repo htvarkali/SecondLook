@@ -1,8 +1,8 @@
 # Verifying a supplied set of misses is coNP-complete
 
-**Decision problem.** Given an explicit grid from 0 to $H$, the first hit of each path and a set of disclosed post-hit misses, let $B$ check both endpoints and every distinct first hit. Is $B$ a minimizer of total work per detection among all fixed schedules containing both endpoints, for **every** compatible binary continuation? Checks leave the trajectory unchanged. Each path stops at its first observed hit or at $H$. At least one path has a first hit. Prices are positive rationals with a finite binary encoding. A schedule with no detections cannot win.
+**Decision problem.** Given an explicit grid from 0 to $H$, the first hit of each path and a set of disclosed post-hit misses, let $B$ check both endpoints and every distinct first hit. Is $B$ a minimizer of total work per detection among all fixed schedules containing both endpoints, for **every** compatible binary continuation? Checks leave the trajectory unchanged. Each path stops at its first observed hit or at $H$. At least one path has a first hit. Grid times are binary-encoded nonnegative integers. Prices are positive rationals with a finite binary encoding. A schedule with no detections cannot win.
 
-**Theorem.** The decision problem is coNP-complete even for consecutive integer times, unit update and check prices, and a first hit on every path. The same result holds for total work alone. The proof concerns verification of a supplied disclosure set. It does not establish the complexity of finding a smallest one.
+**Theorem.** The decision problem is strongly coNP-complete even for consecutive integer times, unit update and check prices, and a first hit on every path. The same result holds for total work alone. The proof concerns verification of a supplied disclosure set. It does not establish the complexity of finding a smallest one.
 
 ## A rival schedule is a short witness
 
@@ -39,7 +39,7 @@ If $r\ge k+1$, there is no saving on the terminal paths. Keeping all early times
 
 At least one of the $k+1$ early times is then omitted. Its group contains one path per element, all of which must be detected before $H$. Only late times for sets containing the respective element can do this. The selected late times thus give a cover of size at most $k$.
 
-This reduces Set Cover to the existence of a strictly better rival. Ties preserve universal optimality. The complement is NP-complete for either objective, proving both claims.
+This reduces Set Cover to the existence of a strictly better rival. Ties preserve universal optimality. The complement is NP-complete for either objective. All numerical quantities are polynomially bounded in the combinatorial input size, so the reduction survives unary encoding. [Claude’s internal audit](REVIEW.md) pointed out this strengthening.
 
 ## Finite checks and pruning
 

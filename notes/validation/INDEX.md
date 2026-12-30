@@ -11,6 +11,7 @@ A training trajectory may cross a target, fall back below it, then recover. A lo
 | Misses only at the next distinct first-hit time or horizon | [Linear verification and minimum disclosure count in this family](RUNS.md) | Irregular grids, arbitrary multiplicities, lost detections. One sweep after preprocessing. |
 | Misses at arbitrary later checks | [A coNP-completeness proof by reduction from Set Cover](HARDNESS.md) | Even with unit prices, consecutive times and every path hitting. Concerns verification of a given disclosure set. |
 | Few disclosed misses per column or short disclosure lag | [Exact search over sets of surviving paths](SEPARATION.md) | Exponential in the smaller of those two parameters. Each winning rival yields a necessary constraint with at most one cell per path. |
+| Unknown relative cost of validating | [Exactly certify the full price range](BOUNDARY.md) | Requires both successes and misses on these two fitting logs. The minimum is 9 and 19 cells. |
 | A saved state can be resumed to reveal a prefix | [Costed acquisition and two baselines](PREFIX.md) | Additional modeled work only. A cheaper certificate does not establish faster training. |
 
 A strict local minimum under single deletions can lose to deleting two checks. Even testing every consecutive deletion can fail once reports are allowed farther from the first hit. The [counterexamples](RUNS.md) explain both boundary conditions. The restricted theorem computes a minimum within its allowed family. General minimality needs a matching lower bound or the unrestricted solver.
@@ -24,6 +25,10 @@ The original [disclosure formula](README.md) depends on local spacing assumption
 - [Search record and open objections](SCOPE.md) separates the new candidates from standard proof techniques.
 - [Independent internal review](REVIEW.md) records the status of the additional proof check.
 
+## What changed after the first internal review
+
+[Claude’s audit](REVIEW.md) suggested two adversarial tests and observed that the numerical bounds in the reduction also yield strong hardness. Codex added the [negative Set Cover case](test_hardness.py) with horizon 177 and [two blocks with intervening grid gaps](test_runs.py) covering every one of 512 schedules. Both checks passed. The [price-interval analysis](BOUNDARY.md) came after the initial review. See the [review log](REVIEW.md) for its scope.
+
 ## Reproduction
 
 From the repository root use Python 3.10 or newer. No new training, downloads or third-party packages are required.
@@ -31,6 +36,7 @@ From the repository root use Python 3.10 or newer. No new training, downloads or
 ```sh
 python3 -B -m unittest discover -s notes/validation -p 'test_*.py' -v
 python3 -B notes/validation/replay.py pace/results
+python3 -B notes/validation/price_replay.py pace/results
 python3 -B notes/validation/minimal.py pace/results
 python3 -B notes/validation/toy_witness.py
 ```

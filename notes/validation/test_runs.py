@@ -187,3 +187,34 @@ class TestRuns(TestCase):
                 model.certify(bad)
         with self.assertRaises(ValueError):
             Support((0, 5), [None])
+
+    def test_blocks_with_adjacent_gaps(self):
+        """Claude's adversarial example. Directly sum isolated residuals on all 512 masks."""
+        model = Support(range(11), (2, 2, 4, 6, 6, 8, None), 1, 5)
+        cells = {(0, 4), (2, 6), (3, 8), (5, 10)}
+        check_case(model, cells)
+        for schedule in masks(model):
+            total = 0
+            used = set()
+            block = []
+            for t in model.s[1:-1]:
+                if t in schedule:
+                    continue
+                block.append(t)
+                # With at most one optional point per gap, each mask is canonical.
+                insertion = None
+                if t + 1 in schedule:
+                    insertion = t + 1
+                elif t + 2 not in schedule:
+                    continue
+                elif t + 3 in schedule:
+                    insertion = t + 3
+                single = set(model.s).difference(block)
+                if insertion is not None:
+                    self.assertNotIn(insertion, used)
+                    used.add(insertion)
+                    single.add(insertion)
+                total += gap(model, sorted(single), cells)
+                block = []
+            self.assertFalse(block)
+            self.assertGreaterEqual(gap(model, schedule, cells), total)

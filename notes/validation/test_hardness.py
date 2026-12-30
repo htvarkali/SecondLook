@@ -90,6 +90,12 @@ class TestHardness(unittest.TestCase):
                 with self.subTest(sets=sets, k=k):
                     self.check_instance(3, sets, k)
 
+    def test_two_singletons_with_one_slot(self):
+        """Negative case proposed by Claude. No single set covers both elements."""
+        p, negatives = reduction(2, (1, 2), 1, full_grid=True)
+        self.assertEqual(p.grid[-1], 177)
+        self.assertEqual(p.separate(negatives).gap, 0)
+
     def test_unit_grid_pruning(self):
         # Run separation, never full mask enumeration, on the 54-point grid.
         for sets in ((0,), (1,)):

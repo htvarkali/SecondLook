@@ -137,7 +137,7 @@ class ExactTests(TestCase):
         for w in range(1, 25):
             p = Problem([0, 1, 2], [1] * w + [2] * (w + 1), 1, 1)
             sole_miss = {(w - 1, 2)}
-            result = acquire(p, lambda i, t: (i, t) in sole_miss, setup=7)
+            result = acquire(p, lambda i, t, cells=sole_miss: (i, t) in cells, setup=7)
             self.assertTrue(result.certified)
             self.assertEqual((result.width, result.cost), (w, 9 * w))
             self.assertEqual(offline(p, sole_miss, setup=7)[0], 9)

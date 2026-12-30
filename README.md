@@ -10,6 +10,8 @@ In the [offline comparison](frontiers/results/probe-2/probe.csv), a simple rule 
 
 Can logs that stop at the first hit certify a schedule even if the target is later lost? We propose a [linear verification test](notes/validation/RUNS.md) when disclosures concern the next support time, a [hardness result](notes/validation/HARDNESS.md) for arbitrary later disclosures and an [exact solver](notes/validation/SEPARATION.md) for small instances. The [fitting-set replay](notes/validation/PREFIX.md) compares the modeled cost of finding evidence with a simple scan. Its outcome depends on the price of resuming a run. The earlier [randomized search formula](notes/validation/QUERIES.md) is a special case of a 2013 result.
 
+**Which validation prices does the certificate cover?** The [two-sided calculation](notes/validation/BOUNDARY.md) determines the full interval on each fitting log. It requires nine disclosed cells on Letter and nineteen on ISOLET. Five in each case are successes. These numbers concern an empirical model, with no timing or transfer guarantee.
+
 **Previous benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/curvature-research/issues/27)
 
 The [Wine study](frontiers/results/wine/REPORT.md) found that transferred rules bought measurements without changing their decisions. The subsequent study measured an exact shortcut against the unfiltered rule, waiting, a first-order control and uninterrupted training. Read the [research plan](PLAN.md) for the next experiments.
