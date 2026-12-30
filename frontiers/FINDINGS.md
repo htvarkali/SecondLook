@@ -101,3 +101,45 @@ The [break-even identity](../pace/THEORY.md) explains why fewer checks alone can
 The [update price](../pace/policy.py) uses the rounded median of (elapsed − validation time) / 80 over 64 fit paths per task. This spreads per-start setup across updates as if it scaled with run length. Fixed prices ignore timing variation and exclude development and fitting costs. Evidence covers two tasks with fixed panels, one model and training setup, and one timing machine.
 
 Searching and scoring the same paths bounds only static masks in hindsight. The cap ignores delay length and secondary accuracy. Under exchangeability the [95% first-hit guarantee](../pace/THEORY.md) averages over calibration and a new Dense success for each prespecified family separately. It does not cover the hindsight winner or a particular fitted rule. A practical claim needs fresh timing against Tail and rate-matched Dense with schedules fixed in advance.
+
+## Round 3: does the saving survive cheaper validation?
+
+**Not in all four settings.** The [probe](results/probe-3/NOTE.md) reprices recorded validation time at one quarter. Multi (the three-look screen) must cost at least 5% less per solve than the cheaper dense control, chosen start by start, with matching stops and scores. It passes in 2 of 4 cells, the two residual networks, as the [point prediction](NEXT.md) said. That forecast used previously seen totals. The [original joint rule](../trial/results/REPORT.md) had already failed, and stays failed.
+
+| Data and network | Hits / 16 | Saved, full price | Saved, quarter price | Saved, free | Lowest price share with 5% saved | Expected first-hit misses |
+|---|---:|---:|---:|---:|---:|---:|
+| CIFAR-10 plain | 16 | 25.62% | 4.78% | −16.48% | 0.254 | 0.027 |
+| CIFAR-10 residual | 16 | 33.31% | 12.06% | −8.89% | 0.142 | 0.046 |
+| CIFAR-100 plain | 16 | 19.58% | −4.23% | −28.15% | 0.430 | 0.076 |
+| CIFAR-100 residual | 2 | 45.83% | 14.86% | −16.74% | 0.148 | 0.0097 |
+
+The price shares round the exact [intervals](results/probe-3/probe.csv). With free validation Multi costs more than the reference in every cell. These reference savings differ from the original ones, which used the mean control.
+
+After seeing all arms: one cached order (reuse) clears 5% at quarter price in all four cells (9.58% to 18.13%). This arm was outside the decision rule and establishes nothing confirmatory.
+
+This [repricing](../trial/TRANSFER.md) holds stops, paths and all other clocks fixed. It does not show transfer to a smaller panel, other batching or synchronization costs, or faster hardware. The miss sums apply to the recorded binary predictions under a fresh uniform order. They are not observed misses, say nothing about changed training paths or other tasks, and are vacuous for starts with no dense hit.
+
+### When simpler monitoring wins
+
+In the [same live trial](../trial/FINDINGS.md), a late start with full checks had lower observed cost per solve than Multi in all four cells: 422 against 509 ms, 1,000 against 1,056, 939 against 1,051 and 9,936 against 11,350. All four paired intervals include zero. It matched every dense stop, using historical start times supplied free. Pooled, it took 10.7% less total time than Multi. Periodic checking took less pooled time still (though not in every cell) but delayed 22 of 47 common successes and lost three more.
+
+The separate [late-start study](../late/results/REPORT.md), at low targets of 486 and 117 correct out of 6,000, is not part of probe 3.
+
+| Task | Screen saved vs mean late control, 97.5% interval | Screen / stride ms per solve | Delayed by stride | Restricted-rule image ceiling | Linear-price projection |
+|---|---:|---:|---:|---:|---:|
+| Noisy CIFAR-100 | 4.86% [−8.28, 16.60] | 653.6 / 640.4 | 10/16 | 20.71% | 4.50% |
+| Tiny ImageNet | 6.50% [0.48, 12.07] | 851.5 / 776.7 | 6/15 | 28.40% | 11.52% |
+
+Its joint test failed. Stride (checks half as often) lost no hit, but its intervals against the screen include zero ([−10.39, 5.96] and [−19.73, 1.17] percent saved by the screen). The two nominally identical controls differed by 2.85% and 1.81%. On Noisy CIFAR-100 the screen's recorded update time was 0.47 s below the control mean for equal updates, more than its 0.17 s validation saving, so clock variation may account for much of the point estimate. Against the first control alone the Tiny interval crosses zero. Charging calibration once per arm lowers savings to 2.30% and 3.31%.
+
+The [ceiling](../late/THEORY.md) is exploratory and covers a restricted class. Rules reject only at multiples of 512, decide from the correctness bits seen so far within that check (private coins allowed), and carry nothing between checkpoints. Fixed predictions are uniformly ordered, every claimed hit is fully verified, and premature rejection has probability at most 1% for every passing count. Without that risk limit, rejecting at once would exceed both ceilings. The percentages are expected images saved as a share of 6,000 times the original tail checks through first hit or horizon; recovery costs after a missed hit are omitted. The computation is floating point and the projection prices images linearly. Neither bounds measured speed, and no priority is claimed.
+
+The later [sync study](../syncstudy/FINDINGS.md) times changed code on fresh starts. Its results are not pooled with the post-hoc repricing above; its joint test also failed.
+
+### Ordering proofs
+
+The [chronological results](../trial/order/README.md) bound missed qualifying visits over arbitrary fixed correctness vectors. Reading the proofs of Results 1 and 2 found no error, and exact brute force agreed with Result 1 at 5 to 8 times and Result 2 at five small sizes. Other results and the cited external sources were not rechecked. At 16 times, three qualifying visits and a 1% screen, the tabulated gain is at most 0.000072 expected missed visits per run. This says nothing about elapsed time.
+
+### Next: price the extra decisions
+
+Before manuscript integration, run the separately reviewed [sparse-decision test](../late/SPARSE.md). Its matched baselines are the deployed single check at 3,584 images and the full late control with no intermediate decision, on the same starts, targets, paths and prices. The rule selected on development paths must project, on each task, savings strictly above both zero and the single check, or the case for more decisions fails. A many-look schedule needs this because, on synthetic inputs and one device, extra decisions cost 2.09 and 1.83 ms in the packed version, against model break-evens of 0.41 and 0.70 ms. A projected pass would only motivate a fresh timed comparison, with stride reported separately because it can delay hits.
