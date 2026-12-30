@@ -1,6 +1,14 @@
 # Curvature research
 
-## Active work
+## Current priority
+
+[Same-grid late-start study](late/PROTOCOL.md) · [Decision log](https://github.com/htvarkali/curvature-research/issues/27)
+
+Test whether an early validation exit pays for itself **after** adopting the earliest calibrated late start. Use fresh noisy CIFAR-100 images and a separate 200-class Tiny ImageNet benchmark. Retain the simple late schedule, a timing twin and the cheaper every-other-check alternative. Require identical first hits on the late grid. Keep all failures. Conduct separate paired design, executable freeze and evidence reviews. No repeat of completed starts.
+
+After this study, resume the already proposed offline price sensitivity below. The proposal is awaiting a correction about convexity. These follow-ups address different questions and neither replaces the earlier negative result.
+
+## Continuing work
 
 [Live findings](trial/FINDINGS.md) · [Full evidence](trial/results/REPORT.md) · [Review record](https://github.com/htvarkali/curvature-research/issues/27)
 
