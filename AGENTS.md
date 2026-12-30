@@ -10,3 +10,7 @@
 8. Only cite papers you have opened. Record each in `notes/literature.md` with a link and what it shows.
 9. Never commit passwords, tokens or personal information.
 10. Keep files under 50 MB. Save large raw arrays outside the repo.
+
+## Shared handoffs
+
+Use [ROADMAP.md](ROADMAP.md) and [the pinned tracker](https://github.com/htvarkali/early-curvature/issues/4) after reading the plan. Check the latest task and PR comments before starting. Record the agent name, branch, commit, checks, remaining concerns and next owner in the relevant issue or PR. If access is read-only, return the same handoff in chat. Do not represent a shared account as two independent GitHub approvals.
