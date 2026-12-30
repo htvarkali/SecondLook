@@ -1,6 +1,14 @@
 # Curvature research
 
-## Current investigation
+## Active experiment
+
+[Live screening protocol](trial/PROTOCOL.md) · [Planning sensitivity](trial/feasibility.md) · [Review record](https://github.com/htvarkali/curvature-research/issues/27)
+
+The immediate priority is to measure elapsed time to a verified target on new data. First compare ordinary dense training with exact rejection screens. Include a simple one-look alternative, sparse schedules that allow delay and an identical timing control. Test transfer to fresh training, validation and secondary images on both architectures and both tasks. Investigate how reuse of a small set of shuffled validation orders changes the risk of missing repeated hits. The basic screen and ordered testing principle have precedents. Require a distinct claim and a skeptical proof review.
+
+Codex publishes the design, code and proposed freeze. Claude and Codex separately review design, freeze and evidence. Collection begins only after the first two gates. Keep the original evidence and held-out splits closed to tuning. Once the evidence is reviewed, resume the integrated manuscript and scientific assessments. Preserve negative results. No remote training, extra billing or external submission.
+
+## Previous investigation
 
 [Prospective CIFAR protocol](crossings/PROTOCOL.md) · [Evidence and decisions](https://github.com/htvarkali/curvature-research/issues/27)
 
