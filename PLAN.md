@@ -6,6 +6,13 @@
 
 The [two reviews](crossings/README.md) preceded the [implementation freeze](https://github.com/htvarkali/curvature-research/commit/45c0c8e3c69f56058c65106b67383bc0e3982607). Codex collected the image trajectories locally. Claude and Codex independently audit the records before release. Keep the [cross-panel transfer analysis](crossings/REPRODUCE.md) exploratory. The immediate question is whether real validation reversals coincide with falling empirical training loss, replicate on a second panel and change the schedule decision. A paired live deployment trial remains separate.
 
+### After the first image study
+
+1. Preserve the [negative frequency verdict](crossings/results/REPORT.md) and [exploratory transfer comparison](crossings/results/TRANSFER.md). The observed reversals are local, and the strongest held-seed difference depends on one detection. A simple periodic schedule remains competitive.
+2. Audit the exact target and price map independently on the same logs. Compare every positive accuracy count on A and B. Check the strict endpoints, infinity and one finite counterexample by hand. Treat the scan as exploratory. No repeat for significance.
+3. Incorporate the evidence and strongest objections into the manuscript, then reassess scientific merit with two independent reviews. Do not call the work ready merely because the code and proof pass. Prefer new falsifiable research to cosmetic rounds.
+4. The main practical question is whether a schedule survives a change of validation images. A future prospective study should vary validation sample size, separate policy fitting from evaluation starts, and retain the same images across times within a trajectory. Include simple periodic and late-start controls, accuracy retention and live costs including setup, state capture, restores, search, validation, failed starts and fallbacks. Compare against ordinary training and a same-policy timing control. Require a separate locked design and both approvals before new collection. Do not use the official CIFAR test sets to tune these choices.
+
 ## Incremental measurements and actual training time
 
 [Live handoff](https://github.com/htvarkali/curvature-research/issues/27) · [Current experiment](pace/README.md) · [Decision rules](pace/PROTOCOL.md) · [Novelty review](pace/LITERATURE.md)
