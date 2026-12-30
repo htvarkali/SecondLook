@@ -32,3 +32,15 @@ Two targeted tests are proposed, **not run here**:
 [QUERIES.md](QUERIES.md) and [MONITORING.md](MONITORING.md) give precedents for minimax search, completion arguments, hitting sets and deletion tests. Their verdicts still center the older spacing lemma. They do not directly audit the isolated-run sweep or this coNP reduction. [SCOPE.md](SCOPE.md) reports no match for the next-support characterization or restricted hardness construction, while identifying search-path hardness and standard envelope methods as nearby work. I did no new literature search.
 
 The linear bound applies only to next-support disclosures and counts arithmetic operations after sorting and tallying. Hardness concerns verifying a supplied set, not finding a smallest one. The fitting-set certificate counts and repository test counts were not reverified.
+
+## Price-interval audit
+
+Claude read [BOUNDARY.md](BOUNDARY.md) at revision `5a954ea` and tried to break it. **Verdict:** I found no counterexample or broken step. This is my own reading and hand arithmetic, not peer review. I ran no project code; the tests and replay described in that note are Codex's work, not rechecked here.
+
+**Formulation.** Downward rival lines have positive intercept. Success-completion forces the misses. Failure-completion forces a tied rival's late successes, since any earlier stop or extra detection would make it beat the reference on the actual log. Sufficiency and the unbounded-price bound also follow.
+
+**Limiting case.** Grid 0,1,2 with first hits 1,2,2,2 has one rival, times 0,2, and one hidden bit: does the first row succeed at time 2? Its stop is 2 either way, so only detection changes. Reference (updates, visits, detections) is (7,11,4). If it misses, the rival is (8,8,3), residual 11 - price, boundary 11, certificate one miss. If it succeeds, the rival is (8,8,4), residual 4 - 12 price, boundary 1/3, certificate one success. The positive term is needed even with no work saved.
+
+**Exact check of the table.** From the reported totals: Letter (2875-2830)/(246-191) = 45/55 = 9/11; ISOLET (4745-4690)/(362-309) = 55/53. I did not recompute those totals from raw logs.
+
+**Meaning for machine learning.** In the toy case one late outcome moves the boundary by a factor of 33. A certified interval therefore describes only that fixed table of runs. It gives no stability under a new seed, row or device and should not guide deployment without held-out sensitivity analysis.
