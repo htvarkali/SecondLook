@@ -210,6 +210,10 @@ def main(path):
         all_groups.extend(groups)
         passed.append(report(groups, cell, i))
     report(all_groups)
+    seconds = {a: sum(g[a]["update_ns"] for g in all_groups) / 1e9
+               for a in ("multi", "dense", "twin")}
+    dense = (seconds["dense"] + seconds["twin"]) / 2
+    print(f"Pooled update times in seconds. Multi {seconds['multi']:.2f}, dense mean {dense:.2f}")
     integrity = not summary["integrity"]["conflicts"]
     verify(summary["integrity"]["passed"], integrity, "reported integrity")
     verify(summary["passed"], all(passed), "joint timing gate")

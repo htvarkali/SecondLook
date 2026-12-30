@@ -1,6 +1,6 @@
 # How much protection can a historical start time buy?
 
-**Proposed extension for review.** The [live experiment](FINDINGS.md) gave a simple late start a real advantage. It never encountered a success earlier than the first historical hit in its setting. No future run is guaranteed to behave that way. Can we use cheap early screens to protect against unexpectedly fast starts while keeping most of the savings?
+**Proposed extension for review.** In the [live experiment](FINDINGS.md), the late start had lower observed cost than the three-look screen in all four settings. Every paired interval for that comparison included zero. It never encountered a success earlier than the first historical hit in its setting. No future run is guaranteed to behave that way. Can we use cheap early screens to protect against unexpectedly fast starts while keeping most of the savings?
 
 [Exact solver](rank_risk.py) · [Small-game checks](test_rank_risk.py) · [Other known results](RELATED.md)
 
@@ -41,7 +41,7 @@ over reachable predecessors, with the increment defined as zero when $s=a$. The 
 
 For sensitivity, condition on the unordered paths and allow the held-out label to have any probability vector with each coordinate at most $b=\Gamma/n$, $1\le\Gamma\le n$. The selection is independent of screen randomness given the paths. This models selection of a disproportionately difficult test path among the available paths. It gives no protection for arbitrary changes in data, code or hardware.
 
-For a fixed multiset, sort the individual losses. Transferring weight to a larger loss weakly improves the adversary until $\lfloor1/b\rfloor$ labels have mass $b$ and, if needed, one label has the remainder $e=1-b\lfloor1/b\rfloor$. Equivalently maximize over all choices of those labels. Combine this maximization with the histogram recursion. Include the never block as a final zero-risk time and require all $n$ labels to be placed. Track cumulative labels, labels given mass $b$, and whether the remainder has been assigned. In a block of size $s-a$, using $d$ new capped labels and $u$ remainder labels adds
+For a fixed multiset, the adversary computes an upper-tail average of losses with a fractional final observation when necessary. Sort the individual losses. Transferring weight to a larger loss weakly improves the adversary until $\lfloor1/b\rfloor$ labels have mass $b$ and, if needed, one label has the remainder $e=1-b\lfloor1/b\rfloor$. Equivalently maximize over all choices of those labels. Combine this maximization with the histogram recursion. Include the never block as a final zero-risk time and require all $n$ labels to be placed. Track cumulative labels, labels given mass $b$, and whether the remainder has been assigned. In a block of size $s-a$, using $d$ new capped labels and $u$ remainder labels adds
 
 $$
 (db+ue)p_{t,s},\qquad 0\le d+u\le s-a,\qquad u\in\{0,1\}.
@@ -53,7 +53,7 @@ For independent mixtures of a fixed screen menu, every edge increment is linear 
 
 ## Why this might matter in practice
 
-With 16 calibration paths, skipping every check strictly before the first calibration hit has worst marginal risk $1/17$ under exchangeability, assuming at least two possible first-hit times. Only the unique first path can be missed. This bound is attainable. It exceeds a 1% target. Consider instead a screen with risk 9% at rank one and 0.5% at all subsequent ranks. At most one path can face rank one. A unique early hit and 16 later hits attain the following worst-case bounds if the listed risks are exact.
+With at least two scheduled checkpoints and 16 calibration paths, skipping every check strictly before the first calibration hit has worst marginal risk $1/17$ under exchangeability, assuming at least two possible first-hit times. Only the unique first path can be missed. This bound is attainable. It exceeds a 1% target. Consider instead a screen with risk 9% at rank one and 0.5% at all subsequent ranks. At most one path can face rank one. A unique early hit and 16 later hits attain the following worst-case bounds if the listed risks are exact.
 
 | Maximum weight multiplier | Worst first-hit miss probability |
 |---:|---:|
@@ -62,4 +62,4 @@ With 16 calibration paths, skipping every check strictly before the first calibr
 | 2 | 1.50% |
 | 17 | 9.00% |
 
-These are hypothetical risk menus. They were never applied to the completed live trial. The old and new trials used different validation panels and cannot simply be declared exchangeable. Code that fits the table to the same calibration paths needs a separate argument. A meaningful prospective comparison would price independent calibration, lock a risk menu, and measure the extra early work against the saved late evaluations. Include the historical late rule, one fixed screen, frequent full checks and faster-training conditions. A failure to beat the late rule under a matched requirement would be an important negative finding.
+The [internal review](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8216065198) found no mathematical counterexample and requested the timing qualification above. Literature priority remains open. These are hypothetical risk menus. They were never applied to the completed live trial. The old and new trials used different validation panels and cannot simply be declared exchangeable. Code that fits the table to the same calibration paths needs a separate argument. A meaningful prospective comparison would price independent calibration, lock a risk menu, and measure the extra early work against the saved late evaluations. Include the historical late rule, one fixed screen, frequent full checks and faster-training conditions. A failure to beat the late rule under a matched requirement would be an important negative finding.

@@ -45,4 +45,4 @@ The [screening rule](RELATED.md) and [count update](BOUNDARY_PRIOR.md) have clos
 
 ## Verification
 
-From the repository root, run the [complete replay](README.md) first. Then run `python -B trial/independent.py trial/results` for a separate standard-library recomputation of primary intervals, timing gates and pooled comparisons. It reads the archived integrity result and leaves the prediction-bit audit to the full replay. [Chart instructions](graphics/USAGE.md) and [proposed sensitivity test](TRANSFER.md) are separate.
+From the repository root, run the [complete replay](README.md) first. Then run `python -B trial/independent.py trial/results` for a separate standard-library recomputation of primary intervals, timing gates and pooled comparisons. The last group prints the one-look win count and total update times from the raw receipts. It reads the archived integrity result and leaves the prediction-bit audit to the full replay. [Chart instructions](graphics/USAGE.md) and [proposed sensitivity test](TRANSFER.md) are separate.
