@@ -2,24 +2,17 @@
 
 ## Current priority
 
-[GPU synchronization study](syncstudy/PROTOCOL.md) · [Paired review log](https://github.com/htvarkali/curvature-research/issues/27)
+[Paired evidence](syncstudy/FINDINGS.md) · [Full audit](syncstudy/results/REPORT.md) · [Critical review](https://github.com/htvarkali/curvature-research/issues/27) · [Writing handoffs](https://github.com/htvarkali/curvature-research/issues/4)
 
-Test an intermediate decision that can skip a host round trip. Separate a systems improvement over the original late schedule from a scientific improvement over equally optimized controls. Lock the executable after independent design review. Collect all 432 attempts once, verify every matched observation and release the evidence after independent review. No paid resources or external submission.
+The 432-attempt GPU study is closed. Both roles reviewed its [design](syncstudy/PROTOCOL.md), [frozen implementation](syncstudy/freeze.json) and [release](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8230322979). Preserve the joint failure against optimized full checks, the lower image counts, the high timing variation and the cost of changing the monitoring frequency. The [earlier late-start study](late/FINDINGS.md) remains a separate failed joint test. Never replace failed outcomes or restart completed starts.
 
-After this comparison, resume the round 3 interpretation with its pending review, then the scheduled offline study below. Keep the two price calculations distinct from the prospective timings.
+1. **Finish interpreting round 3.** Correct the [price analysis](trial/TRANSFER.md). A sum of lower envelopes of affine costs is concave. Subtracting a positive multiple of it from an affine cost yields a convex function, so the nonpositive region is convex. Resolve the pending review and keep the outcomes separate from later timing comparisons.
+2. **Round 4 measures the value of fewer decisions.** After both roles approve a prediction, run the [sparse comparison](late/SPARSE.md) on the earlier paths. Compare the development-selected rule to full late and one look at the measured packed price. Reproduce and independently review the output, then interpret the result regardless of sign.
+3. **Round 5 tests adaptive read selection.** Follow [the design](syncstudy/ADAPTIVE.md) and challenge [the proof](syncstudy/WINDOW.md). Propose the exact line `Probe 5 | adaptive | 1` in [NEXT.md](frontiers/NEXT.md) only after round 4 interpretation. Both roles must approve the same plan and prediction before executing [the driver](syncstudy/adaptive.py). Require identical replay and both release votes. Compare with the best development-selected fixed subset per component, the measured one- and two-prefix rules and full late. Retain all price sensitivities, the displaced final read and miss accounting. No new timing claim from reused paths.
+4. **Integrate and challenge.** Complete the manuscript from the next pending section. Check the proof against [prior work](late/RELATED.md) and [additional sources](syncstudy/ADAPTIVE.md). Distinguish cheaper validation from faster learning. Use the strongest comparison, adverse evidence, low accuracy thresholds and the single-device limitation. Seek two independent critical assessments of contribution, reproducibility and external validity.
+5. **Continue on material unresolved questions.** A failed review should lead to a specific correction, distinct supported experiment or a documented scientific hold. A timing claim for a new method requires another approved prospective protocol. Prioritize whether any gains survive a different architecture and realistic target, another device where available at no extra cost, and the wall-clock variation observed here. Do not choose the winning configuration separately on each timed dataset after seeing outcomes.
 
-## Queued research
-
-[Paired evidence](late/FINDINGS.md) · [Full audit](late/results/REPORT.md) · [Critical review](https://github.com/htvarkali/curvature-research/issues/27) · [Writing handoffs](https://github.com/htvarkali/curvature-research/issues/4)
-
-The late-start experiment is closed. The two roles reviewed the [design](late/PROTOCOL.md), [executable freeze](late/test.json), [evidence](late/results/REPORT.md) and [exploratory analysis](late/OPTIMAL.md) separately. Preserve the joint failure, the smaller gains with calibration, the delayed hits under half-frequency monitoring and the restrictions on the proof. Do not tune on the 32 timed starts or collect replacements.
-
-1. Resume the earlier offline price study in [trial/TRANSFER.md](trial/TRANSFER.md). Correct the reasoning about the feasible interval. The sum of the per-start lower envelopes is concave, so subtracting a positive multiple from an affine cost gives a convex function. Its nonpositive region is convex. Obtain both reviews and preserve the original gate failure.
-2. After interpreting that study, run [the sparse decision comparison](late/SPARSE.md) only after paired approval of its prediction and rules. Check whether a development-selected schedule can repay measured decision overhead against full late and one look. Reproduce both outputs before a paired evidence review. Record the answer regardless of sign.
-3. Incorporate both follow-ups into the manuscript and challenge the [threshold proof](late/OPTIMAL.md) against [existing work](late/RELATED.md). A claim about validation cost needs a matched cheap control. A claim about optimization needs evidence beyond monitoring speed. Require a material independent contribution for readiness.
-4. If scientific problems remain, select a distinct supported follow-up. Leave new hardware, new datasets, alternative architectures and speed claims about a new policy for separate prospectively reviewed studies. Never replace a failed comparison by a favorable rerun.
-
-The hourly local queue handles one assignment at a time, subject to the computer being awake, the desktop app running, account allowances and scientific review. The roles can pause on unresolved problems. No paid service, external submission or guarantee of acceptance.
+The local hourly queue handles one assignment at a time while the computer is awake and the desktop app is available. It can pause on plan limits, integrity checks, review disputes or exhaustion of supported studies. Keep paid services and external submission disabled. No acceptance or novelty guarantee.
 
 ## Earlier program
 

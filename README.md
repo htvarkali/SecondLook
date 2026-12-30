@@ -1,6 +1,16 @@
 # When do training diagnostics save time?
 
-[Full results](late/results/REPORT.md) · [Evidence and interpretation](late/FINDINGS.md) · [Sequential decision proof](late/OPTIMAL.md) · [Reproduce](late/README.md) · [Plan](PLAN.md)
+[Current findings](syncstudy/FINDINGS.md) · [432 timed attempts](syncstudy/results/REPORT.md) · [Reproduce](syncstudy/README.md) · [Decision boundaries](syncstudy/WINDOW.md) · [Research plan](PLAN.md)
+
+**Fewer validation images did not reliably save time on both datasets.** With the same GPU optimizations in both arms, a conditional screen was 1.65% slower on noisy CIFAR-100 and 8.59% faster on downsampled Tiny ImageNet. Both paired uncertainty intervals contain zero. The screen preserved every observed first hit. It processed 14.86% and 21.73% fewer validation images but required 116 and 180 extra GPU reads.
+
+![Paired changes in wall time per verified hit on the Apple M1](syncstudy/timing.png)
+
+The [full evidence](syncstudy/results/REPORT.md) separates the effects of cheaper full checks, early exits and less frequent monitoring. The [next comparison](syncstudy/ADAPTIVE.md) tests whether choosing the distance to the next check can improve a cost model over every fixed subset of the same grid. It reuses measured paths and cannot establish a live speedup. This is an AI-assisted practice project.
+
+## First late-start comparison
+
+[Earlier late results](late/results/REPORT.md) · [Evidence and interpretation](late/FINDINGS.md) · [Sequential decision proof](late/OPTIMAL.md) · [Reproduce](late/README.md) · [Plan](PLAN.md)
 
 **Screening after a late start passed on one of two tasks.** A calibrated early exit saved 6.50% of wall time per verified hit on downsampled Tiny ImageNet and 4.86% on noisy CIFAR-100. The prespecified joint claim failed. Both late controls and the screen agreed on all stopping steps. Checking half as often cost less and delayed 16 of 31 hits. These are short runs on a single small network and device. Calibration reduces the gains further.
 
