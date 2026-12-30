@@ -2,6 +2,14 @@
 
 ## Current priority
 
+[GPU synchronization study](syncstudy/PROTOCOL.md) · [Paired review log](https://github.com/htvarkali/curvature-research/issues/27)
+
+Test an intermediate decision that can skip a host round trip. Separate a systems improvement over the original late schedule from a scientific improvement over equally optimized controls. Lock the executable after independent design review. Collect all 432 attempts once, verify every matched observation and release the evidence after independent review. No paid resources or external submission.
+
+After this comparison, resume the round 3 interpretation with its pending review, then the scheduled offline study below. Keep the two price calculations distinct from the prospective timings.
+
+## Queued research
+
 [Paired evidence](late/FINDINGS.md) · [Full audit](late/results/REPORT.md) · [Critical review](https://github.com/htvarkali/curvature-research/issues/27) · [Writing handoffs](https://github.com/htvarkali/curvature-research/issues/4)
 
 The late-start experiment is closed. The two roles reviewed the [design](late/PROTOCOL.md), [executable freeze](late/test.json), [evidence](late/results/REPORT.md) and [exploratory analysis](late/OPTIMAL.md) separately. Preserve the joint failure, the smaller gains with calibration, the delayed hits under half-frequency monitoring and the restrictions on the proof. Do not tune on the 32 timed starts or collect replacements.
