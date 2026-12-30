@@ -6,6 +6,12 @@
 
 The [two reviews](crossings/README.md) preceded the [implementation freeze](https://github.com/htvarkali/curvature-research/commit/45c0c8e3c69f56058c65106b67383bc0e3982607). Codex collected the image trajectories locally. Claude and Codex independently audit the records before release. Keep the [cross-panel transfer analysis](crossings/REPRODUCE.md) exploratory. The immediate question is whether real validation reversals coincide with falling empirical training loss, replicate on a second panel and change the schedule decision. A paired live deployment trial remains separate.
 
+### Active follow-up
+
+The reviewed [price map](crossings/results/MAP.md) and [worked example](crossings/results/WITNESS.md) use the same public trajectories. Both panels sometimes needed evidence beyond the next support check. The qualifying price intervals never overlapped at a common target and cell. The new [validation split analysis](crossings/RESPLIT_PLAN.md) asks how much the original partition matters at the original targets and observed component prices. This conditional reanalysis uses no new training. It cannot reverse the original verdict.
+
+The coordinator requests independent plan reviews, computes only after both approvals, checks an identical replay and requests new evidence reviews before release. The hourly cycle then integrates the evidence and continues to the two internal scientific assessments. The current study does not authorize new cohorts or an external submission.
+
 ### After the first image study
 
 1. Preserve the [negative frequency verdict](crossings/results/REPORT.md) and [exploratory transfer comparison](crossings/results/TRANSFER.md). The observed reversals are local, and the strongest held-seed difference depends on one detection. A simple periodic schedule remains competitive.

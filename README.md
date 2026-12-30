@@ -1,6 +1,6 @@
 # When does an early Hessian pay for itself?
 
-**Latest evidence** · [CIFAR results](crossings/results/REPORT.md) · [Held-seed comparison](crossings/results/TRANSFER.md) · [Rebuild the analyses](crossings/REPRODUCE.md) · [3,072 timed attempts](pace/results/REPORT.md) · [Schedule comparison](frontiers/results/probe-2/NOTE.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/curvature-research/issues/27)
+**Latest evidence** · [CIFAR results](crossings/results/REPORT.md) · [Held-seed comparison](crossings/results/TRANSFER.md) · [Target and price map](crossings/results/MAP.md) · [Worked case](crossings/results/WITNESS.md) · [Next study](crossings/RESPLIT_PLAN.md) · [Rebuild the analyses](crossings/REPRODUCE.md) · [3,072 timed attempts](pace/results/REPORT.md) · [Schedule comparison](frontiers/results/probe-2/NOTE.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/curvature-research/issues/27)
 
 **Can validation accuracy fall while training loss improves?** In [64 short CIFAR runs](crossings/results/REPORT.md), 37 starts had a qualifying drop on one panel. Four repeated across the same chosen threshold on a disjoint panel. All four were on CIFAR-10 and recovered on both panels. No cell met the prespecified frequency threshold. These records show local reversals. They provide no evidence of a consistent live speed gain. The [schedule verification results](notes/validation/INDEX.md) concern a separate worst-case question.
 
