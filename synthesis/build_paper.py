@@ -15,7 +15,7 @@ import tempfile
 from urllib.parse import urljoin, urlsplit
 
 
-ROOT = "https://github.com/htvarkali/curvature-research/blob/main/synthesis/"
+ROOT = "https://github.com/htvarkali/second-look/blob/main/synthesis/"
 PROOFS = ("SPENDING.md", "LINEAR.md", "GROWING.md", "THEORY.md")
 ESCAPE = {c: "\\" + c for c in "#%&_{}$"}
 ESCAPE.update({"~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
