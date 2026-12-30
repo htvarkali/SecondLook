@@ -10,6 +10,7 @@ A training trajectory may cross a target, fall back below it, then recover. A lo
 |---|---|---|
 | Misses only at the next distinct first-hit time or horizon | [Linear verification and minimum disclosure count in this family](RUNS.md) | Irregular grids, arbitrary multiplicities, lost detections. One sweep after preprocessing. |
 | Misses at arbitrary later checks | [A coNP-completeness proof by reduction from Set Cover](HARDNESS.md) | Even with unit prices, consecutive times and every path hitting. Concerns verification of a given disclosure set. |
+| Gradient descent on a strongly convex quadratic | [A shared eight-dimensional example](QUADRATIC.md) | The hard schedules occur even as training loss decreases. Uses deliberately constructed initial vectors and one validation example. |
 | Few disclosed misses per column or short disclosure lag | [Exact search over sets of surviving paths](SEPARATION.md) | Exponential in the smaller of those two parameters. Each winning rival yields a necessary constraint with at most one cell per path. |
 | Unknown relative cost of validating | [Exactly certify the full price range](BOUNDARY.md) | Requires both successes and misses on these two fitting logs. The minimum is 9 and 19 cells. |
 | A saved state can be resumed to reveal a prefix | [Costed acquisition and two baselines](PREFIX.md) | Additional modeled work only. A cheaper certificate does not establish faster training. |
