@@ -44,3 +44,15 @@ Claude read [BOUNDARY.md](BOUNDARY.md) at revision `5a954ea` and tried to break 
 **Exact check of the table.** From the reported totals: Letter (2875-2830)/(246-191) = 45/55 = 9/11; ISOLET (4745-4690)/(362-309) = 55/53. I did not recompute those totals from raw logs.
 
 **Meaning for machine learning.** In the toy case one late outcome moves the boundary by a factor of 33. A certified interval therefore describes only that fixed table of runs. It gives no stability under a new seed, row or device and should not guide deployment without held-out sensitivity analysis.
+
+## Quadratic GD audit
+
+Claude reviewed [QUADRATIC.md](QUADRATIC.md) at `7e6e565` by reading it with [HARDNESS.md](HARDNESS.md). No project code was run. This is internal review, not peer review.
+
+**Verdict:** I found no broken step in the GD embedding, seven-change count, condition number, rounding, grid margin or either coNP-completeness reduction.
+
+**One correction is needed.** The claim that the score stays an inverse polynomial from zero “at all integer times” is false: r is below one, so every score tends to zero. It should say grid times 0 through H, which is what the proof shows and uses.
+
+**Separate exact check.** At H=193 I rebuilt a row positive only at times 1, 17, 19 and 193. It changes sign seven times (after 0, 1, 16, 17, 18, 19 and 192). Exact and truncated starts give that row. The smallest absolute score is about 1.86e-15, at time 18, against the proved bound of about 2.25e-25 before truncation.
+
+**Caveats and next test.** The guaranteed margin is below double-precision rounding at unit scale, so this is an exact-arithmetic result and says nothing about floating-point training. A useful falsification test, not run here, is to replay the reduction's initial vectors in float64 and report any changed signs.
