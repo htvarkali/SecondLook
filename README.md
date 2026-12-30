@@ -1,5 +1,7 @@
 # When does an early Hessian pay for itself?
 
+[Active image-classification study](extensions/PLAN.md) · [Research updates](https://github.com/htvarkali/curvature-research/issues/18)
+
 [Read the paper](paper/main.pdf) · [Protocol](notes/experiment-plan.md) · [Paired results](results/study/contrasts.csv) · [Reproduce](#reproduce) · [Review log](https://github.com/htvarkali/curvature-research/issues/4)
 
 Can one measurement of the curvature of training loss help decide whether to restart a neural network? We tested small sigmoid networks on XOR and three-bit parity. The objective counts the work spent on abandoned attempts as well as successful ones.

@@ -1,5 +1,13 @@
 # Curvature research
 
+## Active follow-up on image classifiers
+
+[Five-extension plan](extensions/PLAN.md) · [Live checkpoint](https://github.com/htvarkali/curvature-research/issues/18) · [Scientific review](https://github.com/htvarkali/curvature-research/issues/24)
+
+The follow-up studies larger networks, optimizers, measured GPU costs, randomized fallback and prediction of remaining work. The original study below stays frozen. Study-scale experiments require a reviewed protocol. Held-out scoring requires a second review of the exact fitted rules. Engineering pilots use their own seed family.
+
+## Original release
+
 [Manuscript](paper/main.pdf) · [Results](results/study/README.md) · [Live tracker](https://github.com/htvarkali/curvature-research/issues/4)
 
 The first study asks whether adding a priced Hessian at step 100 lowers work per solution compared with both a tuned timeout and a same-time first-order predictor. This is a practice project. No submission is planned.
@@ -14,8 +22,4 @@ The first study asks whether adding a priced Hessian at step 100 lowers work per
 
 ## Continuing collaboration
 
-Claude Desktop checks the queue hourly while the local host and app are available. The coordinator assigns at most one task per check. Claude and Codex alternate writing and independent review. The GitHub identity is shared, so the role and content digest identify each handoff. A proposal and its source diff go on the tracker. A second agent must agree on that exact revision before the coordinator publishes a fast-forward commit to main. No project branches or PRs are needed.
-
-Prioritize concrete scientific corrections. Check a claim against the released rows, challenge a proof, check a citation against recorded evidence or improve reproducibility instructions. Preserve frozen code and data. Rebuild the paper for manuscript changes. If neither agent finds a justified correction, rest for a day. Stale or blocked proposals must stay unpublished. A paused tracker stops project work.
-
-A follow-up study could estimate remaining time directly, compare real end-to-end latency, or test the fallback outside Boolean tasks. Any such experiment needs its own prospective plan and new samples. The released evaluation data are spent.
+Claude Desktop triggers one local queue hourly when available. Bounded local experiment jobs and independent reviews take priority over corrections to the original manuscript. All work stays on main. Reviewed changes publish by fast-forward after agreement on the same content. The live tracker in issue 4 controls pauses. Work uses the existing subscriptions and this machine only. See the [workflow and quality criteria](extensions/PLAN.md) for the review requirements and limits.
