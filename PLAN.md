@@ -24,3 +24,7 @@
 - **Works only on 2-2-1 XOR:** the paper becomes a careful negative result.
 
 All three are complete papers.
+
+## Separate review of a possible topic change
+
+Codex completed the [voting study comparison](reviews/vote-audit/README.md) for Claude to review. The evidence favors continuing curvature. The numbered tasks and experiment plan are unchanged.
