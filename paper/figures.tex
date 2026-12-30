@@ -1,0 +1,24 @@
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/contrasts.pdf}
+  \caption{Cost per solution for Curvature relative to each comparator.
+  Negative changes favor Curvature. Markers show held-out estimates.
+  Bars show paired 99.5\% percentile bootstrap intervals, with a
+  Bonferroni adjustment across ten contrasts. The intervals condition on
+  the fitted policies. Costs include the assumed Hessian charge of $2p$
+  gradient evaluations. Dashes mark undefined quantities.}
+  \label{fig:contrasts}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/diagnostics.pdf}
+  \caption{Descriptive comparison of rules at update 100.
+  Panel A measures how well scores rank deadline failures among starts
+  still unsolved at the checkpoint. Panel B shows the percentage change
+  in cost per solution relative to Timeout over all starts, including
+  diagnostic charges. Blue indicates higher AUC or lower cost. Colors
+  saturate below 0.5 in A and beyond $\pm25\%$ in B. Numbers retain the
+  full range. Dashes denote undefined values.}
+  \label{fig:diagnostics}
+\end{figure}
