@@ -1,6 +1,10 @@
 # When does an early Hessian pay for itself?
 
-**Active study** · [When can a diagnostic repay its cost?](diagnostics/README.md) · [Prospective protocol](diagnostics/PROTOCOL.md) · [Five-part review](https://github.com/htvarkali/curvature-research/issues/26) · [Working manuscript](diagnostics/manuscript/README.md)
+**Active research** · [Transfer, cost-matched controls and statistical novelty](frontiers/README.md) · [Queue and reviews](https://github.com/htvarkali/curvature-research/issues/27) · [Scientific findings](frontiers/FINDINGS.md)
+
+The [reviewed image evidence](diagnostics/results/wave-2/REPORT.md) ruled out the six-setting savings promise at the stipulated price. The current project tests whether that interpretation survives stronger alternatives and new tasks. It continues into reviewed computational questions after the manuscript.
+
+**Paired image study** · [When can a diagnostic repay its cost?](diagnostics/README.md) · [Prospective protocol](diagnostics/PROTOCOL.md) · [Five-part review](https://github.com/htvarkali/curvature-research/issues/26) · [Working manuscript](diagnostics/manuscript/README.md)
 
 The follow-up tests whether an early diagnostic could save 15% even with perfect information, then compares paying for curvature against training to the next monitor. It separates an uncertainty calculation, a timing argument, two policy comparisons and an external data audit. The links below preserve the earlier studies.
 

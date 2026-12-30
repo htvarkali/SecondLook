@@ -1,6 +1,12 @@
 # Curvature research
 
-## Active study on the cost of information
+## Active research after the image study
+
+[Three challenges](frontiers/README.md) · [Protocol](frontiers/PROTOCOL.md) · [Live decisions](https://github.com/htvarkali/curvature-research/issues/27)
+
+The paired image study has been released. Its testing authority has ended. The next design compares a refit against two transfers on Wine, contrasts first-order probes with curvature, tests random purchase and waiting controls and studies which event counts can detect infeasibility. No prior test may be repeated for significance. The research queue continues after the integrated manuscript through prereviewed questions, executable sensitivity studies, paired audits and additional proof work within the published scope.
+
+## Paired study on the cost of information
 
 [Full plan](diagnostics/README.md) · [Review and decisions](https://github.com/htvarkali/curvature-research/issues/26) · [Exact protocol](diagnostics/PROTOCOL.md) · [Working manuscript](diagnostics/manuscript/README.md)
 
