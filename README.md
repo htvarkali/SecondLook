@@ -1,6 +1,6 @@
 # When does an early Hessian pay for itself?
 
-**Latest evidence** · [3,072 timed attempts](pace/results/REPORT.md) · [Schedule comparison](frontiers/results/probe-2/NOTE.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/curvature-research/issues/27)
+**Latest evidence** · [CIFAR validation study](crossings/README.md) · [3,072 timed attempts](pace/results/REPORT.md) · [Schedule comparison](frontiers/results/probe-2/NOTE.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/curvature-research/issues/27)
 
 [Acquiring one curvature direction at a time](frontiers/results/probe-1/NOTE.md) reduced extra gradient calls while preserving all 60 decisions. Some of those decisions discarded successful runs. The [next experiment](pace/PROTOCOL.md) changed when progress is checked during ordinary training. Across 192 paired seeds per task, the primary schedule saved an estimated 7.68% on Letter and 3.31% on ISOLET relative to training with the same tuned rate. Both intervals included zero. **The joint speed criterion failed.** Four schedules made exactly the same observed checks, yet their recorded times differed. See the [independent audit](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8213413035).
 

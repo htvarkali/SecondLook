@@ -4,7 +4,7 @@
 
 [Prospective CIFAR protocol](crossings/PROTOCOL.md) · [Evidence and decisions](https://github.com/htvarkali/curvature-research/issues/27)
 
-Obtain two separate protocol reviews before collecting any starts. Codex runs the frozen image experiment locally. Claude and Codex audit the completed records independently before publication. The immediate question is whether real validation reversals coincide with falling empirical training loss, replicate on a second panel and change the schedule decision. A paired live deployment trial remains separate.
+The [two reviews](crossings/README.md) preceded the [implementation freeze](https://github.com/htvarkali/curvature-research/commit/45c0c8e3c69f56058c65106b67383bc0e3982607). Codex collected the image trajectories locally. Claude and Codex independently audit the records before release. Keep the [cross-panel transfer analysis](crossings/REPRODUCE.md) exploratory. The immediate question is whether real validation reversals coincide with falling empirical training loss, replicate on a second panel and change the schedule decision. A paired live deployment trial remains separate.
 
 ## Incremental measurements and actual training time
 
