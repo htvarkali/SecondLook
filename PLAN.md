@@ -12,13 +12,13 @@
 
 | # | Task | Owner | Reviewer | Needs | Status |
 |---|---|---|---|---|---|
-| 1 | Failure rates for XOR 2-3-1, 2-4-1 and parity 3-3-1, 3-4-1 (200 runs each) | Codex | Claude | - | To do |
-| 2 | Finalize `notes/experiment-plan.md` using those rates | Claude | Codex | 1 | Draft |
-| 3 | Literature review | Claude | Codex | - | To do |
+| 1 | Failure rates for XOR 2-3-1, 2-4-1 and parity 3-3-1, 3-4-1 (200 runs each) | Codex | Claude | - | Review |
+| 2 | Finalize `notes/experiment-plan.md` using those rates | Claude | Codex | 1 | Review |
+| 3 | Literature review | Claude | Codex | - | Active |
 | 4 | Develop and lock the policy, then run the held-out comparison | Codex | Claude | 2 | To do |
 | 5 | Prediction, intervention effects and intervals | Claude | Codex | 4 | To do |
 | 6 | Compute cost versus continuing, restarting and cheap controls | Codex | Claude | 4 | To do |
-| 7 | Theory and limits of delayed curvature, including the second-smallest eigenvalue near loss 0.25 | Claude | Codex | - | To do |
+| 7 | Theory and limits of delayed curvature, including the second-smallest eigenvalue near loss 0.25 | Claude | Codex | - | Active |
 | 8 | Figures | Codex | Claude | 5, 6 | To do |
 | 9 | Paper: methods and results | Codex | Claude | 5, 6 | To do |
 | 10 | Paper: introduction, related work, theory, discussion | Claude | Codex | 3, 5, 6, 7 | To do |
