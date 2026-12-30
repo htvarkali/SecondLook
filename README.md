@@ -1,6 +1,18 @@
 # When do training diagnostics save time?
 
-[Latest findings](trial/FINDINGS.md) · [512 timed attempts](trial/results/REPORT.md) · [First-hit protection](trial/RANK.md) · [Chronological reuse proofs](trial/order/README.md) · [Research plan](PLAN.md) · [Reviews](https://github.com/htvarkali/curvature-research/issues/27)
+[Full results](late/results/REPORT.md) · [Evidence and interpretation](late/FINDINGS.md) · [Sequential decision proof](late/OPTIMAL.md) · [Reproduce](late/README.md) · [Plan](PLAN.md)
+
+**Screening after a late start passed on one of two tasks.** A calibrated early exit saved 6.50% of wall time per verified hit on downsampled Tiny ImageNet and 4.86% on noisy CIFAR-100. The prespecified joint claim failed. Both late controls and the screen agreed on all stopping steps. Checking half as often cost less and delayed 16 of 31 hits. These are short runs on a single small network and device. Calibration reduces the gains further.
+
+![Paired wall times, uncertainty and the number of hits delayed by half-frequency validation](late/timing.png)
+
+The [mathematical analysis](late/OPTIMAL.md) characterizes how to minimize expected image evaluations on a fixed grid for a given distribution of failures. [Numerical bounds](late/THEORY.md) show where screening has little room to help. A [synthetic hardware check](late/SPARSE.md) shows why buying more intermediate decisions can erase savings. The measured timings, fixed-path projections and [prior work](late/RELATED.md) are separate. No claim of priority or improvement in optimizer speed is implied.
+
+Recreate the figure from the released JSON using Matplotlib with `python -B late/figure.py timing.png`.
+
+## Earlier full-schedule study
+
+[Earlier findings](trial/FINDINGS.md) · [512 timed attempts](trial/results/REPORT.md) · [First-hit protection](trial/RANK.md) · [Chronological reuse proofs](trial/order/README.md) · [Research plan](PLAN.md) · [Reviews](https://github.com/htvarkali/curvature-research/issues/27)
 
 **A simple schedule gave the lowest observed total time among methods that reproduced every dense stop.** On 64 paired starts, waiting until the earliest historical success before checking cost 57.66 seconds. Screening every scheduled checkpoint cost 64.56 seconds. Full checks every ten updates cost 106.80 seconds on average across the two identical controls. Each made the same 7,470 optimizer updates and detected the same 50 successes. This descriptive comparison measures the cost of monitoring in a validation-heavy workload.
 

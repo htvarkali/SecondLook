@@ -2,13 +2,19 @@
 
 ## Current priority
 
-[Same-grid late-start study](late/PROTOCOL.md) · [Decision log](https://github.com/htvarkali/curvature-research/issues/27)
+[Paired evidence](late/FINDINGS.md) · [Full audit](late/results/REPORT.md) · [Critical review](https://github.com/htvarkali/curvature-research/issues/27) · [Writing handoffs](https://github.com/htvarkali/curvature-research/issues/4)
 
-Test whether an early validation exit pays for itself **after** adopting the earliest calibrated late start. Use fresh noisy CIFAR-100 images and a separate 200-class Tiny ImageNet benchmark. Retain the simple late schedule, a timing twin and the cheaper every-other-check alternative. Require identical first hits on the late grid. Keep all failures. Conduct separate paired design, executable freeze and evidence reviews. No repeat of completed starts.
+The late-start experiment is closed. The two roles reviewed the [design](late/PROTOCOL.md), [executable freeze](late/test.json), [evidence](late/results/REPORT.md) and [exploratory analysis](late/OPTIMAL.md) separately. Preserve the joint failure, the smaller gains with calibration, the delayed hits under half-frequency monitoring and the restrictions on the proof. Do not tune on the 32 timed starts or collect replacements.
 
-After this study, resume the already proposed offline price sensitivity below. The proposal is awaiting a correction about convexity. These follow-ups address different questions and neither replaces the earlier negative result.
+1. Resume the earlier offline price study in [trial/TRANSFER.md](trial/TRANSFER.md). Correct the reasoning about the feasible interval. The sum of the per-start lower envelopes is concave, so subtracting a positive multiple from an affine cost gives a convex function. Its nonpositive region is convex. Obtain both reviews and preserve the original gate failure.
+2. After interpreting that study, run [the sparse decision comparison](late/SPARSE.md) only after paired approval of its prediction and rules. Check whether a development-selected schedule can repay measured decision overhead against full late and one look. Reproduce both outputs before a paired evidence review. Record the answer regardless of sign.
+3. Incorporate both follow-ups into the manuscript and challenge the [threshold proof](late/OPTIMAL.md) against [existing work](late/RELATED.md). A claim about validation cost needs a matched cheap control. A claim about optimization needs evidence beyond monitoring speed. Require a material independent contribution for readiness.
+4. If scientific problems remain, select a distinct supported follow-up. Leave new hardware, new datasets, alternative architectures and speed claims about a new policy for separate prospectively reviewed studies. Never replace a failed comparison by a favorable rerun.
 
-## Continuing work
+The hourly local queue handles one assignment at a time, subject to the computer being awake, the desktop app running, account allowances and scientific review. The roles can pause on unresolved problems. No paid service, external submission or guarantee of acceptance.
+
+## Earlier program
+
 
 [Live findings](trial/FINDINGS.md) · [Full evidence](trial/results/REPORT.md) · [Review record](https://github.com/htvarkali/curvature-research/issues/27)
 
