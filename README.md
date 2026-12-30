@@ -2,7 +2,13 @@
 
 [2,048 schedules](readcost/COMPARISON.md) · [Joint optimizer](readcost/README.md) · [Strict separation](readcost/SEPARATION.md) · [Risk bound](readcost/CAP.md) · [Live protocol](readcost/PROTOCOL.md) · [2026 papers](review2026/README.md)
 
-**Can early validation pay for its own GPU waits?** The [adaptive experiment](frontiers/results/probe-5/NOTE.md) compares all subsets of eleven validation prefixes using the same recorded checkpoints. The [new optimization](readcost/README.md) changes the rejection decisions too. Both analyses use a cost model. Our next test measures time through a verified hit, including failures, against full late validation on fresh starts.
+**An adaptive policy beat the fixed schedules in the cost model. The live two-dataset test failed.** In the [256-attempt trial](readcost/FINDINGS.md), joint read and rejection decisions saved 7.47% per verified hit on Tiny ImageNet and cost 14.52% more on noisy CIFAR-100 using a plain CNN. A development-selected fixed schedule had the lowest mean time on both plain tasks. The residual CNN showed 16.81% and 13.13% savings against full validation on noisy CIFAR-100 and Tiny ImageNet, respectively. Those two estimates come from eight starts each, only six successful. An independent replication is needed.
+
+[Timing report](readcost/results/REPORT.md) · [Analysis and limitations](readcost/FINDINGS.md) · [Reproduction](readcost/README.md) · [Plan](PLAN.md)
+
+![Paired time differences from 24 fresh plain CNN starts per task](readcost/clock.png)
+
+The [mathematical result](readcost/SEPARATION.md) gives an exact example for every panel size of at least eight where choosing the second prefix creates value. On the two development distributions we also bound all randomized fixed orders. The result depends on the assumed costs, checkpoint counts, sampling and available information. The timing evidence shows why this distinction matters.
 
 ## Earlier measured results
 
