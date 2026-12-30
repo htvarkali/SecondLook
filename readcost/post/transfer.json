@@ -1,0 +1,160 @@
+{
+  "noisy100": {
+    "arms": {
+      "adaptive": {
+        "expected_misses": 0.052389023452250834,
+        "extra_reads": 155.4058075629764,
+        "fee_break_even": 721.515968489499,
+        "net": 73276.31986194951,
+        "saved": 112442.10589340713
+      },
+      "fixed": {
+        "expected_misses": 0.028024070293427527,
+        "extra_reads": 158.0455148233621,
+        "fee_break_even": 563.7288619121383,
+        "net": 49583.43949585141,
+        "saved": 89262.96262345248
+      },
+      "joint": {
+        "expected_misses": 0.08502231332193869,
+        "extra_reads": 137.40070408366037,
+        "fee_break_even": 851.3036585735285,
+        "net": 82619.54605608374,
+        "saved": 117479.85595693046
+      }
+    },
+    "checks": 110,
+    "contrasts": {
+      "adaptive vs fixed": {
+        "interval": [
+          537.9994332228257,
+          778.2460763916848
+        ],
+        "losses": 0,
+        "mean_per_start": 658.1355657249479,
+        "ties": 0,
+        "wins": 36
+      },
+      "adaptive vs pair": {
+        "interval": [
+          -60.527422100266975,
+          34.73289059873561
+        ],
+        "losses": 21,
+        "mean_per_start": -12.31852340651992,
+        "ties": 0,
+        "wins": 15
+      },
+      "joint vs adaptive": {
+        "interval": [
+          197.6603342588283,
+          320.2418186124572
+        ],
+        "losses": 8,
+        "mean_per_start": 259.53406094817245,
+        "ties": 0,
+        "wins": 28
+      },
+      "joint vs fixed": {
+        "interval": [
+          740.2144792164572,
+          1093.745292823773
+        ],
+        "losses": 0,
+        "mean_per_start": 917.6696266731202,
+        "ties": 0,
+        "wins": 36
+      },
+      "joint vs pair": {
+        "interval": [
+          165.60657413969273,
+          330.0901671978987
+        ],
+        "losses": 12,
+        "mean_per_start": 247.21553754165248,
+        "ties": 0,
+        "wins": 24
+      }
+    },
+    "starts": 36
+  },
+  "tiny200": {
+    "arms": {
+      "adaptive": {
+        "expected_misses": 0.0668560724081815,
+        "extra_reads": 324.6340850745288,
+        "fee_break_even": 1031.271907287982,
+        "net": 253627.49081686616,
+        "saved": 335187.1485199474
+      },
+      "fixed": {
+        "expected_misses": 0.04133728988753297,
+        "extra_reads": 356.21469458410274,
+        "fee_break_even": 799.804674380374,
+        "net": 195848.50416531696,
+        "saved": 285150.2015506678
+      },
+      "joint": {
+        "expected_misses": 0.08749796047605897,
+        "extra_reads": 236.36707483391345,
+        "fee_break_even": 1415.8104747186012,
+        "net": 275559.2117199719,
+        "saved": 335175.9681913065
+      }
+    },
+    "checks": 220,
+    "contrasts": {
+      "adaptive vs fixed": {
+        "interval": [
+          1288.4923453176991,
+          1949.122220058973
+        ],
+        "losses": 0,
+        "mean_per_start": 1604.971851431923,
+        "ties": 0,
+        "wins": 36
+      },
+      "adaptive vs pair": {
+        "interval": [
+          57.794596124120375,
+          392.86479545132636
+        ],
+        "losses": 15,
+        "mean_per_start": 213.4242220817911,
+        "ties": 0,
+        "wins": 21
+      },
+      "joint vs adaptive": {
+        "interval": [
+          427.50530342637666,
+          797.2763088681222
+        ],
+        "losses": 2,
+        "mean_per_start": 609.2144695307132,
+        "ties": 0,
+        "wins": 34
+      },
+      "joint vs fixed": {
+        "interval": [
+          1808.267072700017,
+          2660.6910235911137
+        ],
+        "losses": 0,
+        "mean_per_start": 2214.1863209626363,
+        "ties": 0,
+        "wins": 36
+      },
+      "joint vs pair": {
+        "interval": [
+          611.5863876348435,
+          1061.6794983628215
+        ],
+        "losses": 4,
+        "mean_per_start": 822.6386916125043,
+        "ties": 0,
+        "wins": 32
+      }
+    },
+    "starts": 36
+  }
+}

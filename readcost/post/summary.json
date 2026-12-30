@@ -1,0 +1,131 @@
+{
+  "scope": "Post hoc fixed-path sensitivity only. No observed runtime or new training.",
+  "extra_read_price": 250,
+  "miss_price": 6000,
+  "units": "Net image equivalents per split, aggregated across all retained checks.",
+  "tolerance": 1e-06,
+  "component_order": [
+    "safe",
+    "other"
+  ],
+  "tasks": {
+    "noisy100": {
+      "development_checks": 18,
+      "control_checks": 110,
+      "other_probability": 0.26887923013418913,
+      "full_envelope_risk_at_target": 0.009999999999906336,
+      "components": {
+        "safe": {
+          "masks": 2048,
+          "distinct_active_masks": 2048,
+          "development_pick": 288,
+          "hindsight_pick": 288,
+          "first_adaptive_length": 2560,
+          "development_pick_control_net": 49583.439495839724,
+          "hindsight_pick_control_net": 49583.439495839724,
+          "adaptive_control_net": 73276.31986193825,
+          "adaptive_wins_distinct": 2048,
+          "adaptive_ties_distinct": 0,
+          "adaptive_losses_distinct": 0,
+          "max_fixed_forward_abs_error": 3.631618805677306e-08,
+          "max_adaptive_forward_abs_error": 1.1294537749506617e-08
+        },
+        "other": {
+          "masks": 2048,
+          "distinct_active_masks": 2048,
+          "development_pick": 288,
+          "hindsight_pick": 288,
+          "first_adaptive_length": 2560,
+          "development_pick_control_net": 49583.439495839724,
+          "hindsight_pick_control_net": 49583.439495839724,
+          "adaptive_control_net": 73276.31986193825,
+          "adaptive_wins_distinct": 2048,
+          "adaptive_ties_distinct": 0,
+          "adaptive_losses_distinct": 0,
+          "max_fixed_forward_abs_error": 3.541383475358373e-08,
+          "max_adaptive_forward_abs_error": 1.1294537749506617e-08
+        }
+      },
+      "mixture": {
+        "development_masks": [
+          288,
+          288
+        ],
+        "hindsight_masks": [
+          288,
+          288
+        ],
+        "development_choice_control_net": 49583.439495839724,
+        "hindsight_control_net": 49583.439495839724,
+        "adaptive_control_net": 73276.31986193825,
+        "adaptive_minus_development_choice": 23692.88036609852,
+        "adaptive_minus_hindsight": 23692.88036609852,
+        "best_shared_mask_hindsight": 288,
+        "best_shared_hindsight_control_net": 49583.439495839724,
+        "mask_pairs_including_duplicates": 4194304,
+        "adaptive_wins_pairs": 4194304,
+        "adaptive_ties_pairs": 0,
+        "adaptive_losses_pairs": 0
+      }
+    },
+    "tiny200": {
+      "development_checks": 37,
+      "control_checks": 220,
+      "other_probability": 0.3596422306727618,
+      "full_envelope_risk_at_target": 0.009999999999907382,
+      "components": {
+        "safe": {
+          "masks": 2048,
+          "distinct_active_masks": 1024,
+          "development_pick": 208,
+          "hindsight_pick": 656,
+          "first_adaptive_length": 2048,
+          "development_pick_control_net": 195848.50416537336,
+          "hindsight_pick_control_net": 201382.4928365189,
+          "adaptive_control_net": 253627.49081684236,
+          "adaptive_wins_distinct": 1024,
+          "adaptive_ties_distinct": 0,
+          "adaptive_losses_distinct": 0,
+          "max_fixed_forward_abs_error": 1.4479431398317644e-07,
+          "max_adaptive_forward_abs_error": 2.3908523827387285e-08
+        },
+        "other": {
+          "masks": 2048,
+          "distinct_active_masks": 1024,
+          "development_pick": 208,
+          "hindsight_pick": 656,
+          "first_adaptive_length": 2048,
+          "development_pick_control_net": 195848.50416537336,
+          "hindsight_pick_control_net": 201382.4928365189,
+          "adaptive_control_net": 253627.49081684236,
+          "adaptive_wins_distinct": 1024,
+          "adaptive_ties_distinct": 0,
+          "adaptive_losses_distinct": 0,
+          "max_fixed_forward_abs_error": 1.4479431398317644e-07,
+          "max_adaptive_forward_abs_error": 2.3908523827387285e-08
+        }
+      },
+      "mixture": {
+        "development_masks": [
+          208,
+          208
+        ],
+        "hindsight_masks": [
+          656,
+          656
+        ],
+        "development_choice_control_net": 195848.50416537336,
+        "hindsight_control_net": 201382.4928365189,
+        "adaptive_control_net": 253627.49081684236,
+        "adaptive_minus_development_choice": 57778.98665146899,
+        "adaptive_minus_hindsight": 52244.997980323446,
+        "best_shared_mask_hindsight": 656,
+        "best_shared_hindsight_control_net": 201382.4928365189,
+        "mask_pairs_including_duplicates": 4194304,
+        "adaptive_wins_pairs": 4194304,
+        "adaptive_ties_pairs": 0,
+        "adaptive_losses_pairs": 0
+      }
+    }
+  }
+}

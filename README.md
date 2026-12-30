@@ -1,12 +1,18 @@
 # When do training diagnostics save time?
 
-[Current findings](syncstudy/FINDINGS.md) · [432 timed attempts](syncstudy/results/REPORT.md) · [Reproduce](syncstudy/README.md) · [Decision boundaries](syncstudy/WINDOW.md) · [Research plan](PLAN.md)
+[2,048 schedules](readcost/COMPARISON.md) · [Joint optimizer](readcost/README.md) · [Strict separation](readcost/SEPARATION.md) · [Risk bound](readcost/CAP.md) · [Live protocol](readcost/PROTOCOL.md) · [2026 papers](review2026/README.md)
+
+**Can early validation pay for its own GPU waits?** The [adaptive experiment](frontiers/results/probe-5/NOTE.md) compares all subsets of eleven validation prefixes using the same recorded checkpoints. The [new optimization](readcost/README.md) changes the rejection decisions too. Both analyses use a cost model. Our next test measures time through a verified hit, including failures, against full late validation on fresh starts.
+
+## Earlier measured results
+
+[GPU findings](syncstudy/FINDINGS.md) · [432 timed attempts](syncstudy/results/REPORT.md) · [Reproduce](syncstudy/README.md) · [Decision boundaries](syncstudy/WINDOW.md) · [Research plan](PLAN.md)
 
 **Fewer validation images did not reliably save time on both datasets.** With the same GPU optimizations in both arms, a conditional screen was 1.65% slower on noisy CIFAR-100 and 8.59% faster on downsampled Tiny ImageNet. Both paired uncertainty intervals contain zero. The screen preserved every observed first hit. It processed 14.86% and 21.73% fewer validation images but required 116 and 180 extra GPU reads.
 
 ![Paired changes in wall time per verified hit on the Apple M1](syncstudy/timing.png)
 
-The [full evidence](syncstudy/results/REPORT.md) separates the effects of cheaper full checks, early exits and less frequent monitoring. The [next comparison](syncstudy/ADAPTIVE.md) tests whether choosing the distance to the next check can improve a cost model over every fixed subset of the same grid. It reuses measured paths and cannot establish a live speedup. This is an AI-assisted practice project.
+The [full evidence](syncstudy/results/REPORT.md) separates the effects of cheaper full checks, early exits and less frequent monitoring. The [path comparison](syncstudy/ADAPTIVE.md) tests whether choosing the distance to the next check can improve a cost model over every fixed subset of the same grid. It reuses measured paths and cannot establish a live speedup. This is an AI-assisted practice project.
 
 ## First late-start comparison
 

@@ -1,0 +1,59 @@
+{
+  "iclr": {
+    "matches": {
+      "evaluation": 11,
+      "monitoring": 23,
+      "testing": 3,
+      "union": 37
+    },
+    "records": 5576,
+    "sha256": "064c43404a720a56ae51831dd6db48bfb58ec79f300f29b8d7cc8f889fcf1aca",
+    "source": "https://iclr.cc/static/virtual/data/iclr-2026-orals-posters.json",
+    "unique_titles": 5353
+  },
+  "icml": {
+    "matches": {
+      "evaluation": 8,
+      "monitoring": 13,
+      "testing": 12,
+      "union": 33
+    },
+    "records": 6500,
+    "sha256": "b1711de4e583723b579090a6fba17c11fa70792b29c3193779adc1dfb775ebf5",
+    "source": "https://icml.cc/static/virtual/data/icml-2026-orals-posters.json",
+    "unique_titles": 6356
+  },
+  "jmlr": {
+    "matches": {
+      "monitoring": 1,
+      "union": 1
+    },
+    "records": 291,
+    "sha256": "dd9c3de4dd0b0befd4f5c9228cb53eedbdb2036f101cced4e66bbcb63dedb796",
+    "source": "https://jmlr.org/papers/v27/",
+    "unique_titles": 291
+  },
+  "neurips": {
+    "matches": {
+      "evaluation": 15,
+      "monitoring": 17,
+      "testing": 25,
+      "union": 56
+    },
+    "records": 8992,
+    "sha256": "64fd639a0009698624bde3845eb45521ec6f67d3c4d14047f8a200fb74e1e8d3",
+    "source": "https://neurips.cc/static/virtual/data/neurips-2026-orals-posters.json",
+    "unique_titles": 8864
+  },
+  "tmlr": {
+    "matches": {
+      "monitoring": 7,
+      "testing": 4,
+      "union": 11
+    },
+    "records": 2178,
+    "sha256": "ff66e6099b133ac25bb0e652bb31afad43e13abe1c557df205c522d3af554cb7",
+    "source": "https://jmlr.org/tmlr/papers/",
+    "unique_titles": 2178
+  }
+}
