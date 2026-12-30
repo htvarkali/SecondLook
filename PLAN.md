@@ -6,7 +6,7 @@
 
 | # | Task | Owner | Reviewer | Needs | Status |
 |---|---|---|---|---|---|
-| 1 | Failure rates for XOR 2-3-1, 2-4-1 and parity 3-3-1, 3-4-1 (200 runs each) | Codex | Claude | - | To do |
+| 1 | Failure rates for XOR 2-3-1, 2-4-1 and parity 3-3-1, 3-4-1 (200 runs each) | Codex | Claude | - | [Rates recorded](results/task1_failure_rates.csv) |
 | 2 | Finalize `notes/experiment-plan.md` using those rates | Claude | Codex | 1 | Draft |
 | 3 | Literature review | Claude | Codex | - | To do |
 | 4 | Generate training and test runs | Codex | Claude | 2 | To do |
