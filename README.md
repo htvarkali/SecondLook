@@ -1,12 +1,18 @@
 # When does an early Hessian pay for itself?
 
-**Current question** · [When should training pay for validation?](pace/README.md) · [Eight-arm protocol](pace/PROTOCOL.md) · [Mathematical analysis](pace/CENSORED.md) · [Active review](https://github.com/htvarkali/curvature-research/issues/27)
+**Latest evidence** · [3,072 timed attempts](pace/results/REPORT.md) · [Schedule comparison](frontiers/results/probe-2/NOTE.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/curvature-research/issues/27)
 
-[Measuring curvature one direction at a time](frontiers/results/probe-1/NOTE.md) saved extra gradient calls while preserving the paid decisions. The [timed benchmark](impact/results/REPORT.md) favored ordinary training over every diagnostic policy on both tasks. The next experiment asks whether selective progress checks can beat ordinary training after the same learning-rate search. It charges failed runs, measures delay and missed targets, and compares learned schedules with simple ones.
+[Acquiring one curvature direction at a time](frontiers/results/probe-1/NOTE.md) reduced extra gradient calls while preserving all 60 decisions. Some of those decisions discarded successful runs. The [next experiment](pace/PROTOCOL.md) changed when progress is checked during ordinary training. Across 192 paired seeds per task, the primary schedule saved an estimated 7.68% on Letter and 3.31% on ISOLET relative to training with the same tuned rate. Both intervals included zero. **The joint speed criterion failed.** Four schedules made exactly the same observed checks, yet their recorded times differed. See the [independent audit](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8213413035).
+
+In the [offline comparison](frontiers/results/probe-2/probe.csv), a simple rule that begins checking late tied the best constrained schedule on Letter. On ISOLET its modeled cost was 0.51% above the minimum. Adding one visit at update 50 closed that gap in hindsight. This comparison cannot establish a deployment speedup.
+
+**Theory proposal for review** · [How many post-hit observations certify optimality?](notes/validation/README.md) · [What does finding them cost?](notes/validation/SEARCH.md) · [Closest prior work](pace/LITERATURE.md)
+
+The new argument concerns a fixed cost model on fitting histories. It distinguishes a minimum witness from the cost of discovering it. It gives no measured wall-clock guarantee.
 
 **Previous benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/curvature-research/issues/27)
 
-The [Wine study](frontiers/results/wine/REPORT.md) found that transferred rules bought measurements without changing their decisions. The new study measures an exact shortcut against the unfiltered rule, waiting, a first-order control and uninterrupted training. Read the [research plan](PLAN.md) for the next experiments.
+The [Wine study](frontiers/results/wine/REPORT.md) found that transferred rules bought measurements without changing their decisions. The subsequent study measured an exact shortcut against the unfiltered rule, waiting, a first-order control and uninterrupted training. Read the [research plan](PLAN.md) for the next experiments.
 
 **Active research** · [Transfer, cost-matched controls and statistical novelty](frontiers/README.md) · [Queue and reviews](https://github.com/htvarkali/curvature-research/issues/27) · [Scientific findings](frontiers/FINDINGS.md)
 
