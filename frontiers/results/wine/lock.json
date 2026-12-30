@@ -1,0 +1,585 @@
+{
+  "choices": {
+    "digits_resmlp_adamw": {
+      "base": {
+        "choices": {
+          "Fixed": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": null
+          },
+          "MissCheap": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.10340104100352264
+          },
+          "MissRich": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.11167084478021973
+          },
+          "Progress": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.0
+          },
+          "TimeCheap": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": 1.0,
+            "threshold": null
+          },
+          "TimeRich": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": 1.0,
+            "threshold": null
+          }
+        },
+        "cutoffs": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "deadline": 80,
+        "fit_value": 68.00813008130082,
+        "forest_hashes": {
+          "MissCheap": "34466aa2df0fc9158c4996d5414cf1fa2bed8b0b4ed3cd26f2707532c9854551",
+          "MissRich": "cee3f8a87016b8b2fcf84d9c514116dbcaa7e8a9d74f89c750aaaf98195907c5",
+          "TimeCheap": "cddab8e5eaf78c86fc1021c838d352bfec8df13d30c4d043ecdb732703bced31",
+          "TimeRich": "9b76db6eab957264f25bd657c856b04fd4dde7131cd6ba2030e4156aa0c0c73b"
+        },
+        "h": 4.0,
+        "seed": 0,
+        "t": 10,
+        "trees": 128
+      },
+      "control": "3720abfd19414e9e82f8759430784ce2064a64dd6aec380c06ea920dcfcfb2b2",
+      "delay": "0174e8b4bf244d892a8c6b0e572ea028fb56f55aec4d07d8220cd7140f99b422",
+      "rate": [
+        15,
+        64
+      ],
+      "spec": {
+        "cell": "digits_resmlp_adamw",
+        "checkpoint": 10,
+        "cutoff": 80,
+        "delayed_forest": true,
+        "fee": 4,
+        "fit_value": 68.00813008130082,
+        "gate_floor": 4.0,
+        "multiplier": 1.0,
+        "price": 68.00813008130082,
+        "seed": 0,
+        "target": 0.928125,
+        "trees": 128,
+        "wait_until": 15
+      }
+    },
+    "digits_resmlp_sgd": {
+      "base": {
+        "choices": {
+          "Fixed": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": null
+          },
+          "MissCheap": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.5394570440410282
+          },
+          "MissRich": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.5385356764831476
+          },
+          "Progress": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.24375
+          },
+          "TimeCheap": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": 1.25,
+            "threshold": null
+          },
+          "TimeRich": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": 1.25,
+            "threshold": null
+          }
+        },
+        "cutoffs": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "deadline": 80,
+        "fit_value": 126.23376623376623,
+        "forest_hashes": {
+          "MissCheap": "57323b698c247188dd5bd5454ffb2947b2db6523dce60b1196d971d2afc07be8",
+          "MissRich": "2eab524f45e79f67a8ec3786dba9e04d7ce4445702022e04712c734f8734695c",
+          "TimeCheap": "3bd7291492f2fc6a7def235d848ade3e98bc6977bfc8a6dc2209c0a1c052bc17",
+          "TimeRich": "5dca4aee4ec99b67a0f11d010e0b2a5e86e7bd2efb8bf3c8f2ef9267b2dc42dd"
+        },
+        "h": 4.0,
+        "seed": 0,
+        "t": 10,
+        "trees": 128
+      },
+      "control": "81479b96965261a2bb4f5db058b8892af332c99a82b05cf6006cd5bdff29058f",
+      "delay": "702fb3ec2439c794f58118205b3d1d89e0be41f7cadefb9e37c5da2a9200aba1",
+      "rate": [
+        32,
+        64
+      ],
+      "spec": {
+        "cell": "digits_resmlp_sgd",
+        "checkpoint": 10,
+        "cutoff": 80,
+        "delayed_forest": true,
+        "fee": 4,
+        "fit_value": 126.23376623376623,
+        "gate_floor": 27.429082208896094,
+        "multiplier": 1.25,
+        "price": 157.7922077922078,
+        "seed": 0,
+        "target": 0.9375,
+        "trees": 128,
+        "wait_until": 15
+      }
+    },
+    "fashion_resmlp_adamw": {
+      "base": {
+        "choices": {
+          "Fixed": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": null
+          },
+          "MissCheap": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.47778650861951943
+          },
+          "MissRich": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.4460878290709974
+          },
+          "Progress": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.5875
+          },
+          "TimeCheap": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": 1.0,
+            "threshold": null
+          },
+          "TimeRich": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": 1.0,
+            "threshold": null
+          }
+        },
+        "cutoffs": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "deadline": 80,
+        "fit_value": 120.0,
+        "forest_hashes": {
+          "MissCheap": "c2b116e9fb302f75bd44e1bfeb0ea866df43f7eb1d792f2dbc19bb237cb184e2",
+          "MissRich": "feaf762ed407f687c41a0e070dee45181c37b161dbb84c92131fe64555bfcc47",
+          "TimeCheap": "6680d95c181af801fef9a06b6c4ad725f6285ba746ae300a961afef9a697935b",
+          "TimeRich": "7d583f18cdfb70347239275fa1eaa5450ff17a2f0c4145b102dad562538b2e81"
+        },
+        "h": 4.0,
+        "seed": 0,
+        "t": 10,
+        "trees": 128
+      },
+      "control": "53d74673c153d48d76cfb8bde12aced551f150ed44d0b2dc2251f669cffd2940",
+      "delay": "51ed322e86da2a4d3858dbcc5dcfd9151f9f45e72ddf6a70b068c24ae9be7e63",
+      "rate": [
+        32,
+        64
+      ],
+      "spec": {
+        "cell": "fashion_resmlp_adamw",
+        "checkpoint": 10,
+        "cutoff": 80,
+        "delayed_forest": true,
+        "fee": 4,
+        "fit_value": 120.0,
+        "gate_floor": 26.367833124927564,
+        "multiplier": 1.0,
+        "price": 120.0,
+        "seed": 0,
+        "target": 0.81875,
+        "trees": 128,
+        "wait_until": 15
+      }
+    },
+    "fashion_resmlp_sgd": {
+      "base": {
+        "choices": {
+          "Fixed": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": null
+          },
+          "MissCheap": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 2.0
+          },
+          "MissRich": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 2.0
+          },
+          "Progress": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.0
+          },
+          "TimeCheap": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": 1.25,
+            "threshold": null
+          },
+          "TimeRich": {
+            "cutoff": 80,
+            "fallback": false,
+            "multiplier": 1.25,
+            "threshold": null
+          }
+        },
+        "cutoffs": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "deadline": 80,
+        "fit_value": 66.9327731092437,
+        "forest_hashes": {
+          "MissCheap": "81d440eb2cf9c465c14a08da94754d8d6a96e222abe39271e6e2bc3df6e4cfca",
+          "MissRich": "059a3440a348896becbf097b95978da4d13d8c05f4396c22760ddaacd34b5849",
+          "TimeCheap": "a4ffde270e345eaa043fbff5bcc3ae846ec2d4a2232c94c15188fa4c3a606e24",
+          "TimeRich": "e0c071ed32db4186990f92d570e7fceb50625eba29368c4f2e968d6ecf9d2c5e"
+        },
+        "h": 4.0,
+        "seed": 0,
+        "t": 10,
+        "trees": 128
+      },
+      "control": "f7c3752299a67656c9dbade5926ffe0cb9623ca6f4ce6140e5976f193a0399d3",
+      "delay": "2983b4c832b37ee2974bc297ba912fcce926c67472a5dbe1493a179ec1dbf2c1",
+      "rate": [
+        32,
+        64
+      ],
+      "spec": {
+        "cell": "fashion_resmlp_sgd",
+        "checkpoint": 10,
+        "cutoff": 80,
+        "delayed_forest": true,
+        "fee": 4,
+        "fit_value": 66.9327731092437,
+        "gate_floor": 4.5601649582290715,
+        "multiplier": 1.25,
+        "price": 83.66596638655463,
+        "seed": 0,
+        "target": 0.775,
+        "trees": 128,
+        "wait_until": 15
+      }
+    },
+    "wine_mlp_adamw": {
+      "base": {
+        "choices": {
+          "Fixed": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": null
+          },
+          "MissCheap": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 2.0
+          },
+          "MissRich": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 2.0
+          },
+          "Progress": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.8611111111111112
+          },
+          "TimeCheap": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": 1.0,
+            "threshold": null
+          },
+          "TimeRich": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": 1.0,
+            "threshold": null
+          }
+        },
+        "cutoffs": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "deadline": 80,
+        "fit_value": 20.0,
+        "forest_hashes": {
+          "MissCheap": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7",
+          "MissRich": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7",
+          "TimeCheap": "79c8fc95b679e24d2f6b452fa9e7fded64ee501a6c712c344302ea735d7010a1",
+          "TimeRich": "44072a4d07d25e37b9a3ce97118eca16d4b43dc349bbdfe69d476d861f7016e9"
+        },
+        "h": 4.0,
+        "seed": 0,
+        "t": 10,
+        "trees": 128
+      },
+      "control": "8f5a8dcaebb015899c0b6ba08e2379cbad89fdbbae3dee6de588cb23af12bd5b",
+      "delay": "19a16805b0c95b4e852d4fdcabfcab861fbabf11092d1f529da2b2a4161e9d5a",
+      "rate": [
+        0,
+        44
+      ],
+      "spec": {
+        "cell": "wine_mlp_adamw",
+        "checkpoint": 10,
+        "cutoff": 35,
+        "delayed_forest": true,
+        "fee": 4,
+        "fit_value": 20.0,
+        "gate_floor": 4.0,
+        "multiplier": 1.0,
+        "price": 20.0,
+        "seed": 0,
+        "target": 0.9722222222222222,
+        "trees": 128,
+        "wait_until": 15
+      }
+    },
+    "wine_mlp_sgd": {
+      "base": {
+        "choices": {
+          "Fixed": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": null
+          },
+          "MissCheap": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 2.0
+          },
+          "MissRich": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 2.0
+          },
+          "Progress": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": null,
+            "threshold": 0.0
+          },
+          "TimeCheap": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": 0.75,
+            "threshold": null
+          },
+          "TimeRich": {
+            "cutoff": 35,
+            "fallback": false,
+            "multiplier": 0.75,
+            "threshold": null
+          }
+        },
+        "cutoffs": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "deadline": 80,
+        "fit_value": 17.8515625,
+        "forest_hashes": {
+          "MissCheap": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7",
+          "MissRich": "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7",
+          "TimeCheap": "189c81b98deb335146182352565f5352db2c25a6910f3e142321e6e6c3813136",
+          "TimeRich": "29ef2d1045153016fd2da534c086de04170365d25f90df4ab9138cf0d1f31f5c"
+        },
+        "h": 4.0,
+        "seed": 0,
+        "t": 10,
+        "trees": 128
+      },
+      "control": "f66123ead87061b229ba9a215e90b5c0b93bc87799fa5c3bce1bf585d2466a22",
+      "delay": "fc9636f41c0dfaa5df8f92f825283c6481730517fff3270c5b25fef2b44ecfaa",
+      "rate": [
+        0,
+        56
+      ],
+      "spec": {
+        "cell": "wine_mlp_sgd",
+        "checkpoint": 10,
+        "cutoff": 35,
+        "delayed_forest": true,
+        "fee": 4,
+        "fit_value": 17.8515625,
+        "gate_floor": 4.0,
+        "multiplier": 0.75,
+        "price": 13.388671875,
+        "seed": 0,
+        "target": 0.9722222222222222,
+        "trees": 128,
+        "wait_until": 15
+      }
+    }
+  },
+  "development": "63c81d7125fe621308616d7da0e4ab8fb6d5cfaf7db418997fe10fe760f7648c",
+  "files": {
+    "diagnostics/policies/__init__.py": "ed0c146d1264cb18c5605487836fdb87541e966f5c1ab8ef3c5778faf8a86f5e",
+    "diagnostics/policies/policy.py": "cb6b1517e26e6690ef748bc14b683139d8504e4e9cc43a60ea61a2a6e0c55f84",
+    "frontiers/PROTOCOL.md": "58574f8a1c2e3fb3ca4dd598633d1abb958ad197dfa1551bfcb6533a4f04c9c5",
+    "frontiers/__init__.py": "f07f64c128c3718bb45c55eb4f05f53ec4f83a46777f23015700879f4dc4653b",
+    "frontiers/comparisons/__init__.py": "a4494963f488e3e6dab443ef60d1a189c108079ce1b25a8f780a476308d1543f",
+    "frontiers/comparisons/__main__.py": "d64f4225b0f07d2a01456e06435aae23f0dcb13d37a71461afc4b01e6db16001",
+    "frontiers/comparisons/benchmark.py": "3f59c4728e54514f38b445a8c72af99fccd6fd8ce51d5d84ee65b89ac7510b2c",
+    "frontiers/comparisons/test_comparisons.py": "6a538ce514e8096ec696761447ccf3ca2cf0e44fdbac09244f946f6c4b5c76e9",
+    "frontiers/frozen_rate.py": "1e3c9a1d3096057efb1de56c420fe7d38a08318566ab537e1bd6355ba347059d",
+    "frontiers/probes.py": "dae37dea034b599a5047f36ff4535ba94ec34dd430e45080cf90ffa2a2f573b6",
+    "frontiers/study.py": "e6e8fdb3053e73825d655ffa7b4f5876fd75f80b6591d8fc5031b3dfb764300e",
+    "frontiers/test_frozen_rate.py": "238b433b1d26e1ad72b855095ad57cc53bb523edd032091deedbc0dc84a40e8b",
+    "frontiers/test_probes.py": "f1d21c1b9c5dbc200b5b2cb15aef655e3f0942203281fa9cc224429ee1b01005",
+    "frontiers/test_study.py": "77515c9273f0400c6ebd856479f7bcf07f71c9253e12f624e221e8697bab5c85",
+    "frontiers/theory/__init__.py": "7c45a97d144368cdcee9b6cd28ca60b476935ea47af1eca589f139145ccbab0b",
+    "frontiers/theory/events.py": "0a4ecabc0e75072de6319b899126d3f45001ea893ee670c5077f74dabf390a7a",
+    "frontiers/theory/test_events.py": "af02ee894d11504e33e68a1ec66551e6b7828e8836ce90796782d2f55c75d216",
+    "frontiers/theory/validate.py": "e04051a53ffd53ff7038c28900d36c9c031b1484af0fb27d1e4cf2a757a467cc",
+    "frontiers/theory/witness.py": "e14a022c04ecaa01866eff4ed34f452efdf81e7768b9790439733bf404f7fb15",
+    "frontiers/transfer/__init__.py": "8ff82ded4f9a20212eef1db8707101772ad42e9216bc7c3b3699cbc2e7b3b1c8",
+    "frontiers/transfer/experiment.py": "9f9f8e72ae48098c3d8b13b13859c9a6d557006894624dbe46824a0e0fd9c344",
+    "frontiers/transfer/targets.json": "ad8bf6e341a7d12c47cf4df1d4419289152f8d8a59e90d0cba27565d3d6274d4",
+    "frontiers/transfer/test_experiment.py": "b7f1b510263a2c86bdc961616e4349fd8bab29b039f0b66f8da10ff903e80343"
+  },
+  "fit": {
+    "fit": 128,
+    "tune": 64
+  },
+  "images": "3e02a724319f32ce55c3e37765ae271b1c6afc64967368be31656bb805e47ecc",
+  "scoring": {
+    "shift": 64,
+    "test": 256
+  }
+}
