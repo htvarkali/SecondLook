@@ -1,48 +1,39 @@
-# Next research question: can one direction make the other unnecessary?
+# Can simple validation schedules attain the constrained minimum?
 
-This pre-analysis proposal moves the incremental-measurement question in the [timing study](../impact/README.md) ahead of further drafting. The manuscript resumes later. It needs a separate review before any computation. The new ordered outcomes have not been computed for this proposal.
+Probe 2 | monitoring | 1
 
-Probe 1 | directions | 2
+This preregisters the [monitoring follow-up](../pace/README.md#beyond-the-first-timing-result) before manuscript integration. The comparison has not been run for this proposal. Independent review and publication of the design precede computation.
 
-## What is already known
+## Released evidence and prediction
 
-The [released report](../impact/results/REPORT.md) and [summary counts](../impact/results/summary.csv) show what the existing cheap-feature certificate did on 64 paired starts per task.
+The [original four-part test](../pace/PROTOCOL.md#primary-decision) of Repaired against Dense failed on both tasks. The [released counts](../pace/results/summary.csv) and [Tail versus Dense contrasts](../pace/results/REPORT.md) show why fewer checks alone cannot settle the new question. Each row covers 192 paired starts. Paired columns give Dense first and Tail second.
 
-| Task | Gated starts | Forced by certificate | Both directions still measured | Calls after certificate |
-|---|---:|---:|---:|---:|
-| Letter | 32 | 1 (keep) | 31 | 124 |
-| ISOLET | 28 | 22 (keep) | 6 | 24 |
+| Task | Hits | Updates | Checks | Tail misses | Tail delays |
+|---|---:|---:|---:|---:|---:|
+| Letter | 192 / 192 | 8390 / 8400 | 1870 / 720 | 0 | 1 |
+| ISOLET | 123 / 122 | 14085 / 14160 | 3009 / 1104 | 1 | 2 |
 
-A direction is a central difference costing two gradient calls. The [measurement code](../extensions/training.py) uses the current gradient on the fixed training batch ([call site](../impact/training.py)) or a seeded random vector. Each yields two forest inputs.
+I predict that on **each task** at least one of Tail and Dense attains the exact minimum modeled cost per hit under the disagreement cap. The winner may differ by task. Tail removes many early checks with few changed detections. A rival explanation is that first hits also cluster unevenly *within* the suffix. A mask with gaps could skip rarely useful checks and save more than the extra updates and lost hits cost.
 
-## Question and design
+## Fixed comparison
 
-After the certificate abstains, does measuring one direction determine the paid action, so that the other can be skipped? The [fixed offline runner](../impact/directions.py) replays the released reference records on Letter and ISOLET with the frozen forests and both orders:
+Use only the 384 complete [shadow paths](../pace/results/shadow.jsonl) at the [protocol](../pace/PROTOCOL.md) rates. Keep the [development lock](../pace/results/freeze.json) unchanged. The primary price p in updates per check is the exact check_ns / update_ns ratio from 64 fit paths per task.
 
-- gradient first, then noise if still needed;
-- noise first, then gradient if still needed.
+| Task | Learning rate | Tail checks | p |
+|---|---:|---|---:|
+| Letter | 0.012 | 0 and every 5 from 35 through 80 | 285984 / 512712 |
+| ISOLET | 0.003 | 0 and every 5 from 55 through 80 | 1249646 / 2264614 |
 
-It keeps the existing certificate first. It then bounds the paid margin with the other pair unknown, following both branches on unknown splits, under the same strict roundoff guard. Every gated decision, including fallbacks and stops, must exactly match the paid reference action. Before replaying, [verification](../impact/study.py) reconstructs the frozen policies by refitting their forests from the released development and tuning records and checks them against the lock. No evaluation record is used to fit or tune, no network is trained and no order is chosen per start.
+Follow [the enumeration](../pace/envelope.py) over all 32,768 static masks. Check at 0 and, if still running, 80. The 15 optional checks run from 5 to 75 in steps of 5. Dense includes all of them. Stop at the first observed target hit. Minimize (total updates + p × total visited checks) / detected hits, charging failures through 80.
 
-## Falsifiable criterion
+Count each Dense first hit detected later or missed entirely as one disagreement. Require 20 × disagreements ≤ Dense hits, allowing at most 9 of 192 on Letter and 6 of 123 on ISOLET. Report misses and delays separately.
 
-The comparison is with measuring both directions after the existing certificate. Additional calls saved are twice the number of second directions skipped.
+## Decision and scope
 
-The claim passes only if the **same order** skips the second direction on at least 25% of the remaining starts on **each** task:
+- A feasible simple schedule must tie the constrained minimum by exact rational comparison. The smallest mask only breaks display ties. Frontier membership alone is insufficient.
+- A strict gap for every feasible simple schedule on either task refutes the prediction, even if only Dense is feasible. No pooling. A zero-hit mask has undefined cost and cannot qualify. With no Dense hits the task is undefined and cannot support a pass. Report any defined refutation separately.
+- Repeat the comparison at 0.05, 0.25, 1, 4 and 16 updates per check for sensitivity only. Keep all frozen schedules fixed. Report every price, including infeasibility and constrained regret where defined. No grid result can change the primary verdict.
 
-| Task | Required second directions skipped | Required additional calls saved |
-|---|---:|---:|
-| Letter | at least 8 of 31 | at least 16 of 124 |
-| ISOLET | at least 2 of 6 | at least 4 of 24 |
+The [offline runner](../pace/monitoring.py) must verify the release and freeze before analysis and reproduce both probe files byte for byte on replay. Hold on verification failure. No new starts, timing runs or tuning.
 
-It is rejected if neither order meets both thresholds. Success on one task, by different orders on the two tasks, or only after pooling counts as rejection. Any action disagreement aborts the run and counts against the procedure; do not relax the guard or drop the start. If the remaining counts differ from 31 and 6, hold the result as inconsistent with the released record. Report all counts for both orders, including zeros and forced keeps and stops.
-
-The 25% threshold is a judgment about a worthwhile reduction in calls. It is not derived from any measured cost.
-
-## Rival explanations
-
-A skip need not mean that one direction carries the information in the other. The frozen paid forest may simply split rarely on the omitted pair along the relevant paths, or its margin may already be far from zero on cheap features. The existing bound also lets different trees pick incompatible completions, so a tighter cheap-only check might settle the same starts with no measurement. An advantage for one order could reflect how this fitted forest uses its inputs. This replay cannot separate these explanations.
-
-## Limitations
-
-This is exploratory reuse of outcomes after ordinary timings and certificate counts were viewed, not fresh confirmation. ISOLET leaves only 6 starts, so one start can change its verdict. There are two tasks, one split and one fitted policy per task. Picking the better of two orders is selection after the fact and would need a new cohort to confirm. Call counts exclude training and prefix observations. They say nothing about training speed: extra tree traversal, random-vector generation and the cost of an ordered implementation are unmeasured. Earlier evidence stays unchanged and no cohort is opened.
+This exploratory comparison is conditional on previously viewed outcomes, fixed panels, rates and prices. Searching and scoring on the same paths measures hindsight headroom only. A gap may reflect sample variation. The empirical cap gives no future guarantee, ignores delay length and imposes no secondary accuracy constraint. Adaptive rules lie outside the search. Neither outcome establishes a deployable policy or an elapsed-time gain.
