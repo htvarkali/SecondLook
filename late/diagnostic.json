@@ -1,0 +1,148 @@
+{
+  "noisy100": {
+    "checks": 50,
+    "hits": 16,
+    "tail_images": 300000,
+    "fitted_expected_images_saved_on_failures": 36978.525878990586,
+    "fitted_expected_images_saved_through_first_hits": 37024.91228126656,
+    "np_upper_images": 72843.8813524094,
+    "dp_upper_images": 62135.79635657038,
+    "dp_upper_pct": 20.711932118856794,
+    "rule": {
+      "grid": [
+        512,
+        1024,
+        1536,
+        2048,
+        2560,
+        3072,
+        3584,
+        4096,
+        4608,
+        5120,
+        5632
+      ],
+      "safe": [
+        18,
+        58,
+        97,
+        137,
+        178,
+        219,
+        260,
+        302,
+        345,
+        389,
+        435
+      ],
+      "other": [
+        18,
+        58,
+        98,
+        137,
+        178,
+        219,
+        260,
+        302,
+        345,
+        389,
+        435
+      ],
+      "other_ticks": 1154827500,
+      "ticks": 4294967296,
+      "risk_at_target": 0.009999999999906336,
+      "development_images_saved_per_failure": 2287.3354026696234,
+      "numerical_upper_per_failure": 2287.335402672774
+    },
+    "replay": {
+      "expected_active_looks": 452.9549878591029,
+      "break_even_images_per_extra_look": 51.73080939539541,
+      "rejected_prefixes": 12,
+      "first_hit_misses": [],
+      "later_rejections_without_control": [],
+      "predicted_images_saved_only_failures": 57769.75830062115,
+      "predicted_images_saved_gross": 57870.099953129684,
+      "predicted_first_misses": 0.027699377262866996,
+      "single_predicted_first_misses": 0.01919966981621144
+    },
+    "linear_price_model": {
+      "validation_share": 0.21706160393047608,
+      "max_savings_pct": 4.495765206218199,
+      "equivalent_ns_per_image": 7953.091253333333,
+      "break_even_ms_per_extra_look": 0.41141984773037305
+    }
+  },
+  "tiny200": {
+    "checks": 110,
+    "hits": 15,
+    "tail_images": 660000,
+    "fitted_expected_images_saved_on_failures": 118176.3226927822,
+    "fitted_expected_images_saved_through_first_hits": 118251.25760777779,
+    "np_upper_images": 225456.49651283183,
+    "dp_upper_images": 187425.48506175022,
+    "dp_upper_pct": 28.39780076693185,
+    "rule": {
+      "grid": [
+        512,
+        1024,
+        1536,
+        2048,
+        2560,
+        3072,
+        3584,
+        4096,
+        4608,
+        5120,
+        5632
+      ],
+      "safe": [
+        -1,
+        8,
+        16,
+        26,
+        35,
+        44,
+        54,
+        64,
+        74,
+        86,
+        99
+      ],
+      "other": [
+        -1,
+        8,
+        17,
+        26,
+        35,
+        44,
+        54,
+        64,
+        74,
+        86,
+        99
+      ],
+      "other_ticks": 1544651619,
+      "ticks": 4294967296,
+      "risk_at_target": 0.009999999999907382,
+      "development_images_saved_per_failure": 1941.2970332346301,
+      "numerical_upper_per_failure": 1941.2970332373702
+    },
+    "replay": {
+      "expected_active_looks": 810.5326577325808,
+      "break_even_images_per_extra_look": 83.4045397196687,
+      "rejected_prefixes": 58,
+      "first_hit_misses": [],
+      "later_rejections_without_control": [],
+      "predicted_images_saved_only_failures": 176536.71141266395,
+      "predicted_images_saved_gross": 176678.86148455992,
+      "predicted_first_misses": 0.03866519309300499,
+      "single_predicted_first_misses": 0.03101610720016706
+    },
+    "linear_price_model": {
+      "validation_share": 0.4055887338877544,
+      "max_savings_pct": 11.51782805825659,
+      "equivalent_ns_per_image": 8394.43512651515,
+      "break_even_ms_per_extra_look": 0.7001339979336151
+    }
+  }
+}
