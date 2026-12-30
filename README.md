@@ -1,6 +1,10 @@
 # When does an early Hessian pay for itself?
 
-**Current benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/curvature-research/issues/27)
+**Current question** · [When should training pay for validation?](pace/README.md) · [Eight-arm protocol](pace/PROTOCOL.md) · [Mathematical analysis](pace/CENSORED.md) · [Active review](https://github.com/htvarkali/curvature-research/issues/27)
+
+[Measuring curvature one direction at a time](frontiers/results/probe-1/NOTE.md) saved extra gradient calls while preserving the paid decisions. The [timed benchmark](impact/results/REPORT.md) favored ordinary training over every diagnostic policy on both tasks. The next experiment asks whether selective progress checks can beat ordinary training after the same learning-rate search. It charges failed runs, measures delay and missed targets, and compares learned schedules with simple ones.
+
+**Previous benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/curvature-research/issues/27)
 
 The [Wine study](frontiers/results/wine/REPORT.md) found that transferred rules bought measurements without changing their decisions. The new study measures an exact shortcut against the unfiltered rule, waiting, a first-order control and uninterrupted training. Read the [research plan](PLAN.md) for the next experiments.
 

@@ -1,13 +1,16 @@
 # Curvature research
 
-## Practical impact and originality
+## Incremental measurements and actual training time
 
-[Plan and reproduction](impact/README.md) · [Timing design](impact/PROTOCOL.md) · [Prior-art audit](impact/RELATED.md) · [Decisions](https://github.com/htvarkali/curvature-research/issues/27)
+[Live handoff](https://github.com/htvarkali/curvature-research/issues/27) · [Current experiment](pace/README.md) · [Decision rules](pace/PROTOCOL.md) · [Novelty review](pace/LITERATURE.md)
 
-1. Preserve Wine and the image experiments. Review the Letter and ISOLET pilot, measurement design and code before collecting development data. Freeze policies by separate agreement before timing.
-2. Collect one fixed cohort of eight-arm real training runs. Require independent action replay and timing arithmetic. Publish adverse results on the same terms as gains. Compare elapsed time per solve including failed starts and discuss setup costs.
-3. Use the new evidence to address the [outstanding manuscript objections](https://github.com/htvarkali/curvature-research/issues/4#issuecomment-8211933723), including where prior methods outperform our proposal. Keep the statistical and software claims distinct.
-4. After the integrated manuscript, agree on a falsifiable test of ordering the two curvature directions before running the supported offline probe. Continue with a reviewed interpretation and new research questions where needed. The hourly coordinator uses the local Mac and existing plan allowances. No submission or paid service.
+1. **Completed.** The [earlier timing result](impact/results/REPORT.md) favored ordinary training over the curvature policies. We moved the prespecified [two-direction replay](frontiers/results/probe-1/NOTE.md) ahead of drafting. Both fixed orders passed the call-count rule. No claim of faster training follows. [Historical thresholds](pace/CEILING.md) quantify how much a policy change could save in update units.
+2. **Review the validation study.** Compare a [minimax schedule](pace/CENSORED.md) from truncated logs with a complete-path optimizer, a calibrated repair, an adaptive measurement and ordinary baselines. Agree on design before any new paths. Freeze all choices by independent review after 64 fitting paths and 128 calibration starts per task.
+3. **Time and audit.** Measure 192 new paired starts per task under eight policies, then replay against complete shadow paths. Publish adverse outcomes. Report rates, delay, failures, secondary quality, setup amortization and the precise baseline responsible for any advantage.
+4. **Challenge a stronger claim.** After releasing measurements, agree on the [monitoring sensitivity question](pace/README.md#beyond-the-first-timing-result) and check it against the evidence on both tasks. Keep retrospective comparisons separate from prospective timing.
+5. **Integrate and reassess.** Resolve the [earlier manuscript objections](https://github.com/htvarkali/curvature-research/issues/4#issuecomment-8211933723). Two independent assessments must address prior work, proof gaps, practical benefit or the significance of a negative result and generality. Continue with falsifiable research when tractable. A completed manuscript or two successful checks cannot predict venue acceptance.
+
+The hourly coordinator uses the local Mac and existing subscription allowances. No submission, paid services or repeated tests for significance.
 
 ## Earlier transfer and theory work
 

@@ -21,9 +21,11 @@ The [initial Claude review](https://github.com/htvarkali/curvature-research/issu
 
 ### Supported research designs
 
-The current question contains a single unindented ASCII control line. N is the next positive integer. Use exactly one space on each side of the pipe.
+The [updated plan](../PLAN.md) moves two research probes before manuscript integration. The current question contains a single unindented ASCII control line. N is the next positive integer. Use exactly one space on each side of the pipe.
 
 - **Synthetic challenge.** Format `Probe N | law | hit,cost,success,weight ...`. Use two to eight distinct admissible states and positive integer weights from 1 to 1000. A hit is a multiple of five from 0 to 80, with 85 for a miss. Cost and success must be feasible at some reference limit from 10 to 80 in increments of five. Include a reference success and positive work. The runner computes the exact population ratio and compares the refined paired and axes-only tests on 512 matched multinomial samples of 256 starts. Seed 913051. This measures Monte Carlo behavior for that law only.
+- **Incremental curvature.** The first probe used `Probe 1 | directions | 2` with the frozen [impact records](../impact/results/REPORT.md).
+- **Validation cost.** The second question uses `Probe 2 | monitoring | 1` after release of the [scheduled validation study](../pace/README.md). Compare the simple schedules with the exact constrained optimum on both tasks. After approval use `python -B -m pace.monitoring run` in the design checkout and `python -B -m pace.monitoring replay` to verify the counts before the next question replaces NEXT.md.
 - **Gate sensitivity.** Format `Probe N | budget | B`, for a cap B from 5 to 95 percent of tuning survivors. Hold the fee floor and reject ties at the threshold. Check whether apparent gate benefits persist on the previously released Wine records.
 - **Fitting sensitivity.** Format `Probe N | trees | K` for multiples of 16 between 16 and 256 except the 128-tree baseline. Refit and retune using only the published development sample. Changing capacity can move both cutoff and policy. The outcome data are already spent.
 
