@@ -1,10 +1,14 @@
 # When do training diagnostics save time?
 
-**The residual CNN saved time on both datasets, but missed the prespecified two-task criterion.** The [432-attempt replication](replicate/FINDINGS.md) showed 15.125% lower time per verified hit on noisy CIFAR-100 and 21.785% lower on Tiny ImageNet versus optimized late-start. Tiny had 17 hits with an 18-hit minimum. The added value of adaptive lengths over strong fixed orders remains unresolved.
+**Faster full validation reduced time per verified hit on both plain CNN tasks.** On noisy CIFAR-100, packing AdamW and using a larger validation batch saved **4.48%** versus the earlier optimized late start. On Tiny ImageNet it saved **6.03%**. The target was at least 5% on each. Revisiting previously correct images improved rejection power but added no clear speed advantage over equally optimized full checks.
 
-[Residual timings](replicate/results/REPORT.md) · [Block checks](replicate/BLOCKS.md) · [New plain CNN protocol](plaincheck/PROTOCOL.md) · [Conditional rejection proof](plaincheck/THEORY.md)
+[Plain findings](plaincheck/FINDINGS.md) · [Residual findings](replicate/FINDINGS.md) · [Plain timings](plaincheck/results/REPORT.md) · [Residual timings](replicate/results/REPORT.md) · [Next steps](PLAN.md)
 
-The next experiment separates cheaper AdamW updates from the incremental value of revisiting previously correct validation examples. Both questions use the same target and detection grid as the earlier plain experiment.
+![Wall time savings and paired intervals on noisy CIFAR-100 and Tiny ImageNet](plaincheck/compare.png)
+
+Both sessions used six policies and 36 paired starts per task, with separate designs and no replacement attempts. The residual CNN saved **15.13%** and **21.78%** using joint screening versus full late validation. Tiny produced 17/36 qualifying starts, one below the minimum. The added advantage over the strongest fixed-order controls remains unresolved. All 864 attempts, including 138 failures, are available for replay.
+
+The [history condition](plaincheck/THEORY.md) characterizes when a screen rejects for every sampling order. A separate [conditional upper bound](plaincheck/ENVELOPE.md) estimates how much one uniform prefix can save even with advance knowledge. Both are narrower than a general claim of faster learning. The measurements use one Apple M1, fixed panels and early thresholds.
 
 ## Earlier adaptive study
 
