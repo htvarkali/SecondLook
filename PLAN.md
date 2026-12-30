@@ -1,12 +1,17 @@
 # Curvature research
 
-## Active experiment
+## Active work
 
-[Live screening protocol](trial/PROTOCOL.md) · [Planning sensitivity](trial/feasibility.md) · [Review record](https://github.com/htvarkali/curvature-research/issues/27)
+[Live findings](trial/FINDINGS.md) · [Full evidence](trial/results/REPORT.md) · [Review record](https://github.com/htvarkali/curvature-research/issues/27)
 
-The immediate priority is to measure elapsed time to a verified target on new data. First compare ordinary dense training with exact rejection screens. Include a simple one-look alternative, sparse schedules that allow delay and an identical timing control. Test transfer to fresh training, validation and secondary images on both architectures and both tasks. Investigate how reuse of a small set of shuffled validation orders changes the risk of missing repeated hits. The basic screen and ordered testing principle have precedents. Require a distinct claim and a skeptical proof review.
+Claude and Codex approved the design and revised implementation separately before the single live cohort. The two independent evidence assessments govern that release. Preserve all 512 attempts, the previous timing failure and the repeated-panel sensitivity results. The official CIFAR test sets stay sealed.
 
-Codex publishes the design, code and proposed freeze. Claude and Codex separately review design, freeze and evidence. Collection begins only after the first two gates. Keep the original evidence and held-out splits closed to tuning. Once the evidence is reviewed, resume the integrated manuscript and scientific assessments. Preserve negative results. No remote training, extra billing or external submission.
+1. **Originality.** Challenge the [chronological reuse proofs](trial/order/README.md). Verify the lower bounds, compare the exact special cases with [robust optimization](trial/order/ORDER_PRIOR.md) and check the limited size of the effect. Separate these from the screen itself, which has [close precedents](trial/RELATED.md).
+2. **Practical impact.** Before calculating the [price sensitivity](trial/TRANSFER.md), write and review a short proposal in [NEXT](frontiers/NEXT.md). Then the local runner can compute and replay the interval of validation prices retaining a 5% advantage over the faster of the two controls on every start. Check the predicted miss counts by exact enumeration of rejection paths on the observed first hits. This is exploratory reuse of the measured runs. Release only after both reviewers agree and append the interpretation to [FINDINGS](frontiers/FINDINGS.md).
+3. **Generalization.** [Rank-based screening](trial/RANK.md) proposes a way to guard against earlier successes. Audit its exchangeability, shift model and calibration cost before using it. A stronger test would train with a smaller validation burden on an unrelated task. Require independently held-out tasks, training starts, stronger monitoring and optimizer baselines, longer horizons and another device before making a broad claim. Compare equal time, first-hit fidelity and independently scored quality. New training needs its own design and executable freeze. No repeat of a completed cohort for significance.
+4. **Manuscript.** Resume the integrated draft and resolve the earlier split-count objection. Require specific support for practical significance, originality, generalization and reproducibility from both reviewers. Unresolved questions go back to research within the supported study scope. A hard blocker pauses the queue.
+
+The hourly local scheduler handles one assignment at a time when available. Allowance limits, a paused tracker or a blocked review can interrupt it. No remote training, extra billing or external submission.
 
 ## Previous investigation
 

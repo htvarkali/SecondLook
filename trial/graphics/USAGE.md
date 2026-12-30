@@ -1,0 +1,3 @@
+From this directory run `python compare.py --output compare.png` with Matplotlib 3.6 or newer. The script reads `results/analysis.json` in the trial directory and recreates the [comparison figure](compare.png). Use `--input FILE --output PNG` to change paths.
+
+Each marker shows multi’s savings relative to a named reference, including failed starts. Diamonds use the per-start average of dense and twin. The other rows use one, tail and period separately. Left arrows and counts preserve invalid resamples. The Lost and Later columns list counts for multi first and the reference second. Dense stop counts use the first control, with any differences for the second reported below the chart. These descriptive comparisons leave the timing and integrity gates unchanged.

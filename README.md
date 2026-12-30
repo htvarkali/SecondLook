@@ -1,6 +1,14 @@
-# When does an early Hessian pay for itself?
+# When do training diagnostics save time?
 
-**Latest evidence** · [64 CIFAR runs and findings](crossings/FINDINGS.md) · [Validation split sensitivity](crossings/results/RESPLIT.md) · [3,072 timed attempts](pace/results/REPORT.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/curvature-research/issues/27)
+[Latest findings](trial/FINDINGS.md) · [512 timed attempts](trial/results/REPORT.md) · [First-hit protection](trial/RANK.md) · [Chronological reuse proofs](trial/order/README.md) · [Research plan](PLAN.md) · [Reviews](https://github.com/htvarkali/curvature-research/issues/27)
+
+**A simple schedule gave the lowest observed total time among methods that reproduced every dense stop.** On 64 paired starts, waiting until the earliest historical success before checking cost 57.66 seconds. Screening every scheduled checkpoint cost 64.56 seconds. Full checks every ten updates cost 106.80 seconds on average across the two identical controls. Each made the same 7,470 optimizer updates and detected the same 50 successes. This descriptive comparison measures the cost of monitoring in a validation-heavy workload.
+
+**The primary joint test failed.** The three-look screen met the criterion in three of four settings. Only two starts succeeded with the residual network on CIFAR-100. Cheap periodic checks also lost three detections on CIFAR-100 with the plain network. [Inspect the raw evidence and uncertainty](trial/results/REPORT.md) before generalizing. The [next price test](trial/TRANSFER.md) uses the existing records and cannot replace fresh training.
+
+## Earlier research
+
+**Earlier experiments** · [64 CIFAR runs and findings](crossings/FINDINGS.md) · [Validation split sensitivity](crossings/results/RESPLIT.md) · [3,072 timed attempts](pace/results/REPORT.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/curvature-research/issues/27)
 
 **Can validation accuracy fall while training loss improves?** In [64 short CIFAR runs](crossings/results/REPORT.md), 37 starts had a qualifying drop on one panel. Four repeated across the same chosen threshold on a disjoint panel. All four were on CIFAR-10 and recovered on both panels. No cell met the prespecified frequency threshold. These records show local reversals. They provide no evidence of a consistent live speed gain. The [schedule verification results](notes/validation/INDEX.md) concern a separate worst-case question.
 
