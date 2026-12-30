@@ -1,5 +1,11 @@
 # Curvature research
 
+## Current investigation
+
+[Prospective CIFAR protocol](crossings/PROTOCOL.md) · [Evidence and decisions](https://github.com/htvarkali/curvature-research/issues/27)
+
+Obtain two separate protocol reviews before collecting any starts. Codex runs the frozen image experiment locally. Claude and Codex audit the completed records independently before publication. The immediate question is whether real validation reversals coincide with falling empirical training loss, replicate on a second panel and change the schedule decision. A paired live deployment trial remains separate.
+
 ## Incremental measurements and actual training time
 
 [Live handoff](https://github.com/htvarkali/curvature-research/issues/27) · [Current experiment](pace/README.md) · [Decision rules](pace/PROTOCOL.md) · [Novelty review](pace/LITERATURE.md)
