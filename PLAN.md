@@ -2,6 +2,16 @@
 
 ## Current priority
 
+We are testing whether a small validation sample can save meaningful **time per verified hit**, given an efficient full baseline. The target for independent critical review is 90/100 for each of NeurIPS, ICML and ICLR. These are informal research assessments. Neither a score nor a draft authorizes submission.
+
+1. **Originality.** Try to disprove the [screening bound](synthesis/THEORY.md), especially the two sharpness constructions and arbitrary continuation after a miss. Check for stronger precedents before claiming priority. The hull construction alone is familiar.
+2. **Practical effect.** Reproduce [all price scenarios](synthesis/BOUNDS.md). Evaluate deferred gathers against direct, eager, blind and sparse alternatives. Preserve time per start, per hit, misses, device costs and implementation parity. Only a new locked live comparison can establish an improvement.
+3. **Scale.** Review the [55% CIFAR-10 design](transferlab/PROTOCOL.md) independently before any development data. Use the predeclared stop rule. A failure ends this variant. No weakening the target or changing the panel to rescue it.
+4. **Independent transfer.** Test reproducibility from a clean checkout. Keep a different panel reserved. Cross-backend checks on the same machine cannot establish independent hardware transfer. Require a separate protocol for a second device and a new dataset, using available resources only.
+5. **Manuscript.** Tie the five live experiments, implementation controls, mathematical limits and later-target evidence to one question. Record unresolved challenges, exact calculations, prior art and all null results. Reviewers should score originality, impact, generality, independent evidence and clarity out of 20 each, justify deductions by venue, and identify the next decisive test. No score averaging across venues or assessors. Require both reviews to clear each target and resolve material objections. Otherwise prioritize the lowest-supported claim. Do not rerun closed tests or rewrite without new evidence.
+
+## Earlier studies and continuing guardrails
+
 [Paired evidence](syncstudy/FINDINGS.md) · [Full audit](syncstudy/results/REPORT.md) · [Critical review](https://github.com/htvarkali/curvature-research/issues/27) · [Writing handoffs](https://github.com/htvarkali/curvature-research/issues/4)
 
 The 432-attempt GPU study is closed. Both roles reviewed its [design](syncstudy/PROTOCOL.md), [frozen implementation](syncstudy/freeze.json) and [release](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8230322979). Preserve the joint failure against optimized full checks, the lower image counts, the high timing variation and the cost of changing the monitoring frequency. The [earlier late-start study](late/FINDINGS.md) remains a separate failed joint test. Never replace failed outcomes or restart completed starts.
