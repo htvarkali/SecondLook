@@ -84,7 +84,7 @@ Indeed the recursion maximizes reward minus $\lambda Q_{Td}$. Independent random
 
 ## A ceiling for paid jumps
 
-Let $F$ be the direct full cost. Suppose **every** completion costs at least $m\in[0,F]$ and every rejection ending at $n_i$ costs at least $r_i\ge0$ in total, including all previous reads. These bounds must hold along each route, or for conditional means given the decision history and endpoint. Set
+Let $F$ be the direct full cost. Suppose **every** completion costs at least $m\in[0,F]$ and every rejection ending at $n_i$ costs at least $r_i\ge0$ in total, including all previous reads. For each fixed panel total these bounds must hold along every route, or for conditional means given the decision history and endpoint. Set
 $$
 \rho_i=\min\{m,r_i,r_{i+1},\ldots,r_d\},\qquad g_i=m-\rho_i.
 $$
@@ -112,6 +112,8 @@ $$
 Conditioning on no skip gives the residual risk budget, and an independent coin attains the mixture. Since the value is nondecreasing in risk and at most $m$, adding this option improves the optimum by at most $\alpha(m-H_k^{\rm free}(\alpha))$. A blind skip alone saves at most $\alpha m$ against that completion. Spending the full budget blindly and again on the observed branch would generally violate the constraint.
 
 ## How much can extra free looks buy?
+
+The numerical factor is a [bounded prophet inequality](FACTOR.md). We include an elementary proof to isolate which inequalities must be tight. The screening question is whether one finite-panel procedure can approach equality at all deadlines simultaneously. See also [the analysis of image-linear prices](LINEAR.md).
 
 Fix $0<\alpha<1$ and a distribution $w$ supported on failing counts, possibly a point mass. Use **one common policy** for that distribution, with nonincreasing rewards $g_1\ge\cdots\ge g_d\ge g_{d+1}=0$ independent of the count. Work in the free model, with no zero-read rejection or completion surcharge. Let $H$ be its sequential optimum. Let
 $$

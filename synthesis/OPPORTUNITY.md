@@ -12,9 +12,9 @@ $$
 
 This diagnostic also gives an expected time per hit ceiling after misses if U remains a cost floor, detections cannot increase, and confirmations still cost at least m. Inspecting all integer targets requires no threshold tuning. The first-hit vectors are constant between adjacent observed counts. We enumerate every target in each such interval by its upper endpoint.
 
-| Grid | Targets with hits | Max vs original | Max vs compressed | Witness interval for compressed max | Hits | Scheduled steps | Checks charged |
-|---|---:|---:|---:|---|---:|---|---:|
-| Dense | 1–4559 | 9.373% | 3.102% | 3755–3776 | 3/3 | 300, 400, 500 | 6 |
-| Sparse | 1–4373 | 4.701% | 2.017% | 3648–3653 | 3/3 | 400, 600, 800 | 6 |
+| Grid | Targets with hits | Max vs original | Original interval | Original hits | Max vs compressed | Compressed interval | Compressed hits | Scheduled steps | Checks charged |
+|---|---:|---:|---|---:|---:|---|---:|---|---:|
+| Dense | 1–4559 | 9.373% | 4374–4559 | 1/3 | 3.102% | 3755–3776 | 3/3 | 300, 400, 500 | 6 |
+| Sparse | 1–4373 | 4.701% | 4359–4373 | 1/3 | 2.017% | 3648–3653 | 3/3 | 400, 600, 800 | 6 |
 
 The comparison uses F = 680.253 ms and m = 673.827 ms. For each column the maximum can occur at a different target. These are ceilings conditional on three paths, unchanged training intervals and supplied price floors. The compressed comparator cannot be chosen this way before training. It can overfit severely with only three starts. A deployment test must learn the full schedule on separate starts and then keep it fixed. This exercise characterizes retrospective opportunity only. It selects no new target or method.

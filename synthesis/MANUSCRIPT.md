@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A training run can skip part of a validation check when the model appears unlikely to reach its target at the current step. Each intermediate decision can also make the host wait for the accelerator. We measured this trade-off in five experiments on noisy CIFAR-100 and downsampled Tiny ImageNet, with 1,680 timed attempts across 312 paired starts. All 165 unsuccessful attempts count toward elapsed time per verified hit. On a plain convolutional network, revisiting previously correct images reduced the number of images scored by 13.70% and 18.23%. Against equally optimized full checks, time per hit fell 0.11% on CIFAR and rose 0.22% on Tiny. On a residual network, jointly choosing when to read results and when to reject a checkpoint saved 15.13% and 21.78% against full checks. A simple two-look rule captured most of those gains. Only 17 of 36 residual starts reached the Tiny ImageNet target, below the required 18. No experiment met its primary criterion on both tasks. A separate 55% CIFAR-10 development test had no failed checks before the first hit on either schedule. We bound time per verified hit even when missing the first opportunity changes subsequent training. We also characterize how much a sequence of costless intermediate decisions can improve on one decision, and why stronger statistical screening can yield little time savings.
+A partial validation check can rule out a training checkpoint early, but each intermediate decision can force the host to wait for an accelerator. How much can more decisions save? For a uniformly sampled validation panel, we show that a single sequential rule can approach a classical bound on the value of extra observations when the benefits of early exits are flexible. With cost proportional to images processed, the two-look bound remains sharp. With three or more looks, every fixed grid size and risk level has a strictly smaller supremum. These results assume free intermediate decisions and concern savings on failing checks. We then measure the costs that the idealization removes. Five paired experiments on one Apple M1 cover 1,680 attempts, including 165 failures. On a plain CNN, history-based screening cut images scored by 13.70% and 18.23% while time per verified hit changed by less than 0.23% on either task. Larger residual gains were largely captured by a simple two-look rule. No experiment passed its primary test on both tasks. In a separate 55% CIFAR-10 development study, every start passed on the first scheduled check, leaving no failed check to shorten.
 
 ## 1. The cost of finding the first hit
 
@@ -16,7 +16,9 @@ We ask how much time screening saves **at a fixed monitoring frequency and with 
 
 Sequential evaluation can filter weak models or certify a benchmark score against a threshold. [Arviv et al.](https://arxiv.org/pdf/2607.08522#page=8) study early termination in model evaluation. [Vossler, Xia and Feng](https://proceedings.mlr.press/v335/vossler26a.html) use stratified sampling for benchmark tier assignment. [Zhuang and Zuccon](https://arxiv.org/abs/2202.12510) address checkpoint costs by overlapping validation with training. Here one device executes both workloads, and each decision to continue training must wait for its validation result.
 
-[Bartroff](https://arxiv.org/abs/0712.0721) studies variable stage sizes with separate observation and stage costs. [Silva, Kulldorff and Yih](https://doi.org/10.1111/rssb.12379) optimize sequential binomial tests by linear programming. In [Appendix B.4 of their audit study](https://arxiv.org/pdf/2604.06116#page=19), Kato and Nakagawa inspect selected items completely and sample the remaining population. These precedents motivate our controls and conditional test. Our contribution is a comparison of measured costs under matched stopping rules and a characterization of when the observed history forces rejection. We make no claim of priority for these methods.
+[Bartroff](https://arxiv.org/abs/0712.0721) studies variable stage sizes with separate observation and stage costs. [Silva, Kulldorff and Yih](https://doi.org/10.1111/rssb.12379) optimize sequential binomial tests by linear programming. In [Appendix B.4 of their audit study](https://arxiv.org/pdf/2604.06116#page=19), Kato and Nakagawa inspect selected items completely and sample the remaining population. These precedents motivate our controls and conditional test. The error-spending comparison also draws on [Tarima and Flournoy](https://arxiv.org/pdf/2101.11595#page=15), who study fixed interim levels for independent exponential-family observations. Here one latent order samples a finite panel without replacement. As the panel total changes, the possible observations change too.
+
+A [bounded prophet inequality](https://digitalcommons.calpoly.edu/rgp_rsr/57/) due to Hill and Kertz compares the expected maximum of bounded observations with the best expected return from stopping online. The same numerical factor occurs in our analysis. Our question concerns its attainability when the powers of every test must come from a common population, and when earlier exits must save exactly the fraction of images left. We give the [reduction and related pricing results](FACTOR.md) to make the distinction precise.
 
 ## 2. Experimental design
 
@@ -194,7 +196,25 @@ $$
 
 To see why, let $\pi_i$ denote the best single-look rejection probability at look $i$, and let $g_i$ denote its reward. Any cumulative rejection event by that deadline is itself a level-limited test, so its power is at most $\pi_i$. Since $g_i\pi_i\le G_1$, summing the reward drops times these powers amounts to bounding a staircase by the curve $\min(1,G_1/g)$. Bounding the area by an integral gives the logarithm. The geometric mean inequality sharpens it for a fixed grid size.
 
-The [matching construction](SPENDING.md) combines failure types that become distinguishable at different scales. A small early blind spend uses nearly the whole risk budget. Each later test recovers the newly distinguishable type with vanishing error. For suitable rewards the ratio approaches the first factor at any fixed limiting target prevalence strictly between zero and one. This sharpness uses flexible prices and a mixture of failing counts. For two looks, one failure count and linear prices suffice as in the one-look mixture construction. The sharp factor for three or more looks under either restriction remains unresolved here. The factor concerns savings on failing checks, so it cannot be read as a multiplier on overall training speed.
+The upper factor follows from Hill and Kertz by visiting the possible rewards in reverse order and letting them disappear at a random time determined by the single-look powers. The [matching construction](SPENDING.md) combines failure types that become distinguishable at different scales. A small early blind spend uses nearly the whole risk budget. Each later test recovers the newly distinguishable type with vanishing error. For suitable rewards the ratio approaches the first factor at any fixed limiting target prevalence strictly between zero and one. This sharpness uses flexible prices and a mixture of failing counts. The factor concerns savings on failing checks. Its limit does not multiply overall training speed.
+
+### What changes when each image costs the same?
+
+**Theorem.** Suppose $0<\alpha<1$ is fixed and an exit after $n_i$ of $N$ observations earns exactly $g_i=(N-n_i)/N$. For each fixed $d\ge3$ there exists a constant $\eta(\alpha,d)>0$ such that, for every population size, passing threshold, grid and mixture of failing counts,
+
+$$
+\frac{H_d}{G_1}\le 1+(d-1)(1-\alpha^{1/(d-1)})-\eta(\alpha,d).
+$$
+
+Two looks are different. With one failing count and direct image prices, free access to both looks can simulate the randomized one-look mixture by ignoring the unused prefix. The two-length example in the [one-look proof](THEORY.md) approaches $2-\alpha$, matching the upper bound.
+
+**Proof outline for three or more looks.** Near equality requires the remaining image fractions to fall in a geometric progression after normalization. In particular the second look sees a nonvanishing fraction of the panel, and the last leaves a nonvanishing fraction of the first look's remaining images. At the same time the first decision must spend nearly all the risk, the second look must still lack power for some failures and the final decision must catch almost every failure.
+
+Select a failure type with first-look power approaching the risk level, second-look power bounded away from one and final detection approaching one. Such a type exists because the first and last average shortfalls vanish while the middle shortfall stays positive. If the variance scale of the remaining count grows, the second-look condition limits the mean separation. On a set of typical passing observations at the last look, the failure likelihood ratio then stays bounded below. A valid rule must leave some of that mass undetected.
+
+If the variance scale stays bounded, the near-indistinguishability of the first observation forces its sample fraction to vanish. Both populations have only a bounded number of minority bits. A prefix containing only the majority bit retains positive probability through the last look under both totals. The first decision has already spent nearly all the allowed risk on that word. Later decisions cannot catch its remaining failure mass. Both cases contradict near equality. The [full proof](LINEAR.md) gives an existence result. It does not quantify the limiting gap.
+
+An [exact enumeration](LINEAR_CHECK.md) covered 11,502 combinations of small panels, grids, failing counts and risk levels. At 1% risk the largest ratio for three looks was 1.901, below the general bound of 2.8. These checks test the recursion. They cannot establish an asymptotic result.
 
 ## 6. A later target on a wider network
 
@@ -213,17 +233,27 @@ The rule required at least two hits and a modeled ceiling of at least 5% for def
 
 For a retrospective control, keep only the union of the first-hit times from all starts. This is the smallest common subset that preserves their exact stopping times. It also leaves unsuccessful starts unsuccessful. Against this control the maxima fell to 2.02% on the sparse grid and 3.10% on the dense grid. These two maxima occurred at different targets with all three starts hitting. This control uses future information from three starts. Its role is to isolate the cost of redundant checks. A usable schedule would have to be learned on independent starts.
 
-## 7. Implications and next tests
+## 7. From the first hit to a schedule
+
+A useful schedule would anticipate likely first hits using other starts. That changes the safety promise. The [prediction-set formulation](GRID.md) bounds the probability of skipping a first hit among exchangeable starts with a hit. It does not protect each fixed trajectory. The [closest statistical methods](GRID_PRIOR.md) already cover randomized frequency rules and histogram constraints.
+
+There is a second decision beyond how often to skip each checkpoint. Omissions can be correlated. For fixed skip probabilities and a worst case in which the first passing check is the only one, using a single uniform draw for the entire schedule minimizes expected cost per verified hit. If the first hit is skipped, a later retained check incurs work. The joint probability of these two events is at least the positive part of the earlier skip probability minus the later one. A shared uniform draw attains all these lower bounds at once. If targets persist, independent draws may instead give more chances for recovery.
+
+We use this observation to [optimize the ratio directly](COUPLED.md). An independent linear program over explicit schedules agreed in 80 small comparisons. A [descriptive replay](SCHEDULE.md) used 64 earlier starts for calibration and 144 later starts from the two replications. One schedule protected every time already seen in calibration and allocated the omission budget to earlier unseen times first. Under no recovery, expected checks per hit fell by 1.96% and 2.00% in the residual cells but rose by 0.44% and 0.45% in the plain cells. These are counts under a hypothetical continuation. They exclude training costs, and some empirical miss fractions exceeded 1%. The method needs an independent evaluation before deployment.
+
+## 8. Implications and next tests
 
 For the plain workload, packed full validation is a practical reference. For workloads with many below-target checks, a simple two-look policy deserves direct comparison before adopting a more elaborate adaptive rule. Fewer images alone gave an unreliable estimate of elapsed time.
 
 The same panels and twelve calibration trajectories informed successive studies. On the secondary panel, accuracy in the last plain experiment averaged only 7.97% and 1.88%. These experiments establish neither faster learning nor competitive accuracy. They measure short runs on one device with resident inputs. The observed savings may not repay policy development, survive different memory limits or persist when validation is infrequent.
 
+The residual comparison also needs a stronger full control. A [synthetic factorial experiment](CONTROL.md) measured 30 updates and three full validations per attempt. Packing AdamW and evaluating the entire panel in one batch reduced that clock by 6.80% and 7.47% across the two head widths. A [separate check](BACKEND.md) found smaller validation gains on the CPU than on the integrated GPU. Neither experiment used real stopping decisions. Applying either percentage as a correction to historical timings would mix different workloads.
+
 The next comparison should identify a schedule from independent trajectories, retain equally fast full checks and use a second device. A screen needs enough failed checks to offset both synchronization and reordering. Any claim about missed hits must charge the cost of recovering or failing through the horizon. The [proposed next study](NEXT.md) separates these questions from the retired one-look variant.
 
 ## Reproducibility
 
-This AI-assisted research draft synthesizes five closed experiments. It has not undergone external peer review. The links below pair each design with the original attempt records and offline replay instructions.
+This AI-assisted research draft synthesizes five closed timing experiments. The later development series and synthetic diagnostics are separate. It has not undergone external peer review. The links below pair each design with the original attempt records and offline replay instructions.
 
 | Study | Attempts | Failed attempts | Evidence |
 |---|---:|---:|---|

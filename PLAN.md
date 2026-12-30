@@ -2,6 +2,8 @@
 
 ## Current priority
 
+Read the [current manuscript](synthesis/MANUSCRIPT.md), [review responses](synthesis/GRID-REVIEW.md) and [next tests](synthesis/NEXT.md). Preserve the new [linear-price gap](synthesis/LINEAR.md), its [scope at vanishing risk](synthesis/GROWING.md) and the [prior inequality](synthesis/FACTOR.md). The central open practical question is whether a screen can save elapsed time against an equally packed residual control and a separately calibrated two-look rule. The latest scheduling and systems studies are exploratory. Use fresh data only after separate approvals. A negative answer may remain important if the limits are general, sharp and useful.
+
 We are testing whether a small validation sample can save meaningful **time per verified hit**, given an efficient full baseline. The target for independent critical review is 90/100 for each of NeurIPS, ICML and ICLR. These are informal research assessments. Neither a score nor a draft authorizes submission.
 
 1. **Originality.** Try to disprove the [screening bound](synthesis/THEORY.md), especially the two sharpness constructions and arbitrary continuation after a miss. Check for stronger precedents before claiming priority. The hull construction alone is familiar.

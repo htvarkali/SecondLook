@@ -67,8 +67,8 @@ $$
 
 This diagnostic also gives an expected time per hit ceiling after misses if U remains a cost floor, detections cannot increase, and confirmations still cost at least m. Inspecting all integer targets requires no threshold tuning. The first-hit vectors are constant between adjacent observed counts. We enumerate every target in each such interval by its upper endpoint.
 
-| Grid | Targets with hits | Max vs original | Max vs compressed | Witness interval for compressed max | Hits | Scheduled steps | Checks charged |
-|---|---:|---:|---:|---|---:|---|---:|""")
+| Grid | Targets with hits | Max vs original | Original interval | Original hits | Max vs compressed | Compressed interval | Compressed hits | Scheduled steps | Checks charged |
+|---|---:|---:|---|---:|---:|---|---:|---|---:|""")
     for name, steps in (("Dense", grid), ("Sparse", grid[1::2])):
         breaks = sorted(
             {0, 6000} | {x["count"] for r in rows for x in r["checks"] if x["step"] in steps}
@@ -79,9 +79,9 @@ This diagnostic also gives an expected time per hit ceiling after misses if U re
             if z:
                 cases.append((a + 1, b, z))
         lo, hi, v = max(cases, key=lambda z: z[2][5])
-        top = max(z[2][6] for z in cases)
+        start, end, full = max(cases, key=lambda z: z[2][6])
         print(
-            f"| {name} | 1–{cases[-1][1]} | {float(top):.3f}% | {float(v[5]):.3f}% | {lo}–{hi} | {v[0]}/3 | {', '.join(map(str, v[3]))} | {v[1]} |"
+            f"| {name} | 1–{cases[-1][1]} | {float(full[6]):.3f}% | {start}–{end} | {full[0]}/3 | {float(v[5]):.3f}% | {lo}–{hi} | {v[0]}/3 | {', '.join(map(str, v[3]))} | {v[1]} |"
         )
     print(f"""
 The comparison uses F = {float(f / 1e6):.3f} ms and m = {float(m / 1e6):.3f} ms. For each column the maximum can occur at a different target. These are ceilings conditional on three paths, unchanged training intervals and supplied price floors. The compressed comparator cannot be chosen this way before training. It can overfit severely with only three starts. A deployment test must learn the full schedule on separate starts and then keep it fixed. This exercise characterizes retrospective opportunity only. It selects no new target or method.""")

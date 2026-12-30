@@ -4,11 +4,19 @@
 
 The [three wider CNN starts](../transferlab/results/REPORT.md) retired a 1,536-image uniform prefix at a 55% target. Keep that gate closed. The [all-target calculation](OPPORTUNITY.md) suggests that the room for improvement depends strongly on the check schedule. The union of realized first-hit times is useful only as a retrospective lower bound on the cost of a common full-check grid. We want to know how close a rule fixed **before a new run** can come to that benchmark.
 
-## Next falsifiable question
+## Scheduling hypothesis and what happened
 
 Can the times at which prior independent starts first passed determine which full checks can safely be omitted? Treat first hit as a prediction problem with one category per checkpoint plus failure. Measure how many earlier checks a rule can avoid while controlling the probability that the set omits the new first hit. A known candidate must include failure as a distinct outcome and distinguish a guarantee per start from a guarantee conditional on a hit. Compare against full, blindly omitted times at the same risk, frequency ranking with randomized ties and a prior-cost rule. Historical paths support descriptive evaluation through their first hit only. Never extrapolate a later discovery after a miss or convert checks to a live speedup.
 
 A prediction guarantee across exchangeable training starts is different from the uniform-without-replacement guarantee on a single validation panel. A small marginal error across all starts can hide losses on rare hits. Check conditional-on-hit risk first. Any use of the new study's observed answers for design is exploratory. No selection based on repeating one collection.
+
+The [new schedule analysis](GRID.md) found that joint randomization matters after a missed hit. A [small exact formulation](COUPLED.md) covers costs including recovery. The [archived replay](SCHEDULE.md) gave small residual improvements in expected checks per hit, but increased costs in the plain cells. None of these results justify a deployment claim. Hundreds of calibration runs are hard to amortize. With fewer than 99 calibration hits the 1% distribution-free conditional guarantee rules out omitting any time deterministically based on the hit histogram alone.
+
+## Questions for the next two independent reviews
+
+- Is the [uniform gap](LINEAR.md) valid at all prevalence limits? Seek a numerical gap or matching rate at three looks. Search for stronger bounded stopping results. The numerical upper factor already has a [direct precedent](FACTOR.md).
+- Compare the joint scheduling objective with prior sequential prediction sets and time-aware cost-sensitive prediction. Find a nontrivial instance where skipped work exceeds the cost of calibration and recovery. Study repeated successes because a single shared coin can hurt when a hit persists.
+- Test the new residual baseline on real frozen data only after design review. The [synthetic optimization](CONTROL.md) and [backend comparison](BACKEND.md) leave the original paired timing results untouched. A follow-up must include equally optimized implementations of full, two-look, flexible and adaptive checks. Measure the incremental difference against the best simpler policy.
 
 ## Before another live experiment
 
@@ -16,4 +24,4 @@ A prediction guarantee across exchangeable training starts is different from the
 2. Measure both the user cost of missing the first real hit and total wall time per verified hit. Follow every miss to the horizon. Report complete calibration and startup costs, failures, accuracy on a second panel, and the smallest number of future runs that can amortize calibration. Prespecify a practically meaningful margin and paired analysis.
 3. Obtain both design verdicts and a separate frozen implementation review before collecting new data. Use only hardware available without paid services. Check at least one additional physical device with a fresh panel before claiming systems transfer. Keep an unresolved limitation if that device is unavailable. Never count CPU and GPU on one computer as two replications.
 
-The [review plan](../PLAN.md) requires adversarial assessment of the mathematical result even if the systems claim fails. Candidate next proof targets are the three-look single-alternative case and the effect of physically constrained prices in the [sequential bound](SPENDING.md). A novel sharp example, a useful impossibility result and a deployable speed advantage are separate contributions.
+The [review plan](../PLAN.md) requires adversarial assessment of the mathematical result even if the systems claim fails. Quantifying the linear-price gap for three looks remains open here. A novel sharp example, a useful impossibility result and a deployable speed advantage are separate contributions.
