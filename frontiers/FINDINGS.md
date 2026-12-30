@@ -143,3 +143,43 @@ The [chronological results](../trial/order/README.md) bound missed qualifying vi
 ### Next: price the extra decisions
 
 Before manuscript integration, run the separately reviewed [sparse-decision test](../late/SPARSE.md). Its matched baselines are the deployed single check at 3,584 images and the full late control with no intermediate decision, on the same starts, targets, paths and prices. The rule selected on development paths must project, on each task, savings strictly above both zero and the single check, or the case for more decisions fails. A many-look schedule needs this because, on synthetic inputs and one device, extra decisions cost 2.09 and 1.83 ms in the packed version, against model break-evens of 0.41 and 0.70 ms. A projected pass would only motivate a fresh timed comparison, with stride reported separately because it can delay hits.
+
+## Round 4: do two intermediate decisions earn their cost?
+
+**The [full-price test](../late/SPARSE.md) failed.** On noisy CIFAR-100, two looks saved a projected 10.968 ms less than one across 16 starts. On Tiny ImageNet they saved 14.824 ms more. The selected rule had to beat both full late monitoring and one look strictly on each task. These results give no joint case for a live trial of extra fixed looks at the measured prices.
+
+The [forecast](NEXT.md) got the joint failure and Tiny selection right. It predicted one look at 3,584 images on noisy. In fact, thirds (2,048 and 4,096) won on both sets of six development paths. Its full-price projected savings there were 107.393 versus 104.487 ms on noisy and 298.601 versus 276.449 ms on Tiny. The rival predicted both selections correctly but expected both to beat one on the evaluation paths.
+
+### What the price changes
+
+The [results](results/probe-4/NOTE.md) reuse earlier evaluation paths and clocks. Each row shows [projected monitoring savings](results/probe-4/probe.csv) in total milliseconds relative to full late (zero) across 16 paths per task. Development selected among six rules separately at each fee. Only the full fee counts toward the decision.
+
+| Task | Packed fee share | Selected | Selected savings | One-look savings | Expected first hits missed by selection |
+|---|---:|---|---:|---:|---:|
+| Noisy CIFAR-100 | 100% | thirds | 178.544 | 189.512 | 0.02950 |
+| Tiny ImageNet | 100% | thirds | 806.053 | 791.230 | 0.04134 |
+| Noisy CIFAR-100 | 50% | thirds | 275.344 | 241.803 | 0.02950 |
+| Tiny ImageNet | 50% | quarters | 1,006.725 | 891.626 | 0.04183 |
+| Noisy CIFAR-100 | 0% | many | 459.448 | 294.094 | 0.02770 |
+| Tiny ImageNet | 0% | many | 1,481.926 | 992.023 | 0.03867 |
+
+On noisy, thirds avoided 46,792.49 images against 36,978.53 for one, but required 92.56 expected decisions against 50. On Tiny those figures were 139,109.78 against 118,176.32 images and 198.15 against 110 decisions. At half price both selections beat one. Free decisions favor checking every active batch boundary (many). At full price that same rule saves −487.966 and 2.380 ms respectively. Neither sensitivity supplies fresh timing evidence.
+
+The [late schedule](../late/PROTOCOL.md) checks every ten updates from 140 or 100 through the first verified hit or update 240, including failed starts. Targets are 486 or 117 correct out of 6,000. The [common rule](../late/OPTIMAL.md) fits cutoffs for the three new grids on subthreshold development checks. Under uniform order independent of fixed predictions, the mixture targets at most 1% rejection at each passing count. Every claimed hit requires full verification. Misses in the table are expected counts summed over starts, averaging over order and randomization. One look gives 0.01920 and 0.03102. The risk limit applies per check and needs verification for any deployed numerical fit.
+
+The model credits only images avoided below target at the combined tail and twin rates of 7,953.09 and 8,394.44 ns per image. It charges every reached intermediate decision, including the first and those on hits, at 2.092 and 1.825 ms respectively before sensitivity adjustments. The [packed benchmark](../late/SPARSE.md) forced full passes on synthetic inputs. Its incremental fees bundle reductions, launches and transfers and may misprice early exits. The projection omits setup differences, fitting, terminal audit, recovery after misses and variation in training time.
+
+### What the live trials measured
+
+The [original one-look trial](../late/results/REPORT.md) still failed jointly. Savings per hit against the mean late controls were 4.864% on noisy and 6.496% on Tiny. Checking half as often delayed 10/16 and 6/15 shared hits.
+
+The separate [Metal trial](../syncstudy/PROTOCOL.md) timed a different, conditional rule. Its [development search](../syncstudy/README.md) fit thresholds at a nominal cost of 250 images per decision. Only counts of 182–201 on noisy or 38–44 on Tiny at 2,560 triggered a look at 4,096. The [measured costs](../syncstudy/results/REPORT.md) charge all attempts including failures and use the within-seed mean of optimized fast and twin full checks.
+
+| Task | Hits | Conditional ms/hit | Optimized ms/hit | Saved, nominal paired 97.5% interval |
+|---|---:|---:|---:|---:|
+| Noisy CIFAR-100 | 36/36 | 651.863 | 641.283 | −1.650% [−11.184, 6.731] |
+| Tiny ImageNet | 35/36 | 746.982 | 817.211 | 8.594% [−2.038, 17.493] |
+
+The conditional rule matched stops and secondary counts and used 14.86% and 21.73% fewer validation images. Neither task cleared both 5% savings and a positive lower endpoint. Even against one optimized look, savings were only 1.293% and 1.220%, with both intervals spanning zero. Half-frequency checks changed the schedule, delaying 14/36 and 17/34 shared hits and losing one additional Tiny hit.
+
+These [measurements](../syncstudy/FINDINGS.md) cover a small CNN, low targets, fixed panels and one Apple M1. Cheaper decisions would make the comparison worth revisiting if measured on the intended workload. A speed claim would require a separately frozen rule and fresh paired timings against optimized full and single-look controls.
