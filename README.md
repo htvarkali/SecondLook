@@ -1,4 +1,12 @@
-# When do training diagnostics save time?
+# When does validation screening actually save time?
+
+**[Paper · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/curvature-research/issues/27)
+
+The current paper brings together 1,680 timed attempts, a later-target development study and mathematical limits on what a screen can save. A [sequential comparison](synthesis/SPENDING.md) characterizes free intermediate observations. Charging for those observations can change which rule wins. None of the five live experiments passed its primary test on both datasets.
+
+In the [wider CIFAR-10 study](transferlab/results/REPORT.md), all three starts cleared the 55% target on the first scheduled check. This left no failed check for screening to shorten. The variant is closed. The [retrospective schedule calculation](synthesis/OPPORTUNITY.md) asks how much opportunity remains even if all failed checks are free. All timings come from a single device.
+
+## Earlier live results
 
 **Faster full validation reduced time per verified hit on both plain CNN tasks.** On noisy CIFAR-100, packing AdamW and using a larger validation batch saved **4.48%** versus the earlier optimized late start. On Tiny ImageNet it saved **6.03%**. The target was at least 5% on each. Revisiting previously correct images improved rejection power but added no clear speed advantage over equally optimized full checks.
 

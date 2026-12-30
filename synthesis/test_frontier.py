@@ -5,11 +5,12 @@ from fractions import Fraction
 from math import comb
 from random import Random
 
+from capped import bounded
 from frontier import ceiling, solve
 from scipy.optimize import linprog
 
 
-def brute(N, T, K, F, menu, budget):
+def brute(N, T, K, F, menu, budget, cap=None):
     # Variable u_n is length mass. v_nx is length mass * rejection chance at x.
     def prob(k, n, x):
         if x > k or n - x > N - k:
@@ -30,6 +31,15 @@ def brute(N, T, K, F, menu, budget):
     for k in range(T, N + 1):
         A.append([0 if x is None else prob(k, n, x) for n, x in cols])
         b.append(float(budget))
+        if cap is not None:
+            for j in menu:
+                A.append(
+                    [
+                        0 if j != n else (-float(cap) if x is None else prob(k, n, x))
+                        for n, x in cols
+                    ]
+                )
+                b.append(0)
     result = linprog(obj, A_ub=A, b_ub=b, method="highs")
     if not result.success:
         raise ArithmeticError(result.message)
@@ -40,6 +50,11 @@ class TestExact(unittest.TestCase):
     def test_witness(self):
         self.assertEqual(solve(16, 2, 0, 16, {13: (13, 16), 14: (14, 16)}), (2, Fraction(21, 10)))
         self.assertEqual(solve(4, 3, 2, 4, {1: (1, 6)}), (0, Fraction(3, 100)))
+
+    def test_joint_sharpness(self):
+        # a=(10-2)/10=4/5, alpha=1/10, G=2, D=3, F=38
+        menu = {1: (1, 41), 9: (36, 41)}
+        self.assertEqual(bounded(10, 2, 0, 38, menu, Fraction(1, 2), Fraction(1, 10)), 6)
 
     def test_unrestricted(self):
         rng = Random(9507)
@@ -55,7 +70,13 @@ class TestExact(unittest.TestCase):
             a = Fraction(1, (2, 7, 100)[i % 3])
             g, h = solve(N, T, K, F, menu, a)
             self.assertAlmostEqual(float(h), brute(N, T, K, F, menu, a), places=7)
+            cap = (1 + a) / 2
+            self.assertEqual(g, bounded(N, T, K, F, menu, a, a))
+            self.assertEqual(h, bounded(N, T, K, F, menu, 1, a))
+            clipped = bounded(N, T, K, F, menu, cap, a)
+            self.assertAlmostEqual(float(clipped), brute(N, T, K, F, menu, a, cap), places=7)
             D = max(0, max(c - F for r, c in menu.values()))
+            self.assertTrue(g <= clipped <= h and clipped <= (2 - a / cap) * g + (1 - a / cap) * D)
             self.assertTrue(0 <= g <= h <= (2 - a) * g + (1 - a) * D)
 
     def test_hits(self):
