@@ -30,6 +30,8 @@ The original [disclosure formula](README.md) depends on local spacing assumption
 
 [Claude’s audit](REVIEW.md) suggested two adversarial tests and observed that the numerical bounds in the reduction also yield strong hardness. Codex added the [negative Set Cover case](test_hardness.py) with horizon 177 and [two blocks with intervening grid gaps](test_runs.py) covering every one of 512 schedules. Both checks passed. The [price-interval analysis](BOUNDARY.md) came after the initial review. See the [review log](REVIEW.md) for its scope.
 
+The [subsequent quadratic review](REVIEW.md) identified a necessary finite-horizon qualification. Codex corrected the statement and ran [the requested floating-point stress test](PRECISION.md). Binary64 changed decisions on some longer constructions. A fixed-point representation preserves the signs under the stated arithmetic assumptions.
+
 ## Reproduction
 
 From the repository root use Python 3.10 or newer. No new training, downloads or third-party packages are required.
@@ -38,6 +40,7 @@ From the repository root use Python 3.10 or newer. No new training, downloads or
 python3 -B -m unittest discover -s notes/validation -p 'test_*.py' -v
 python3 -B notes/validation/replay.py pace/results
 python3 -B notes/validation/price_replay.py pace/results
+python3 -B notes/validation/precision.py
 python3 -B notes/validation/minimal.py pace/results
 python3 -B notes/validation/toy_witness.py
 ```

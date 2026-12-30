@@ -11,7 +11,7 @@ Use the explicit consecutive grid $0,\ldots,H$ and unit update and check prices.
 
 For the quadratic family below, both problems are coNP-complete for total work per detection, and for total work alone. The initial vectors in the partial problem may vary independently across rows. The only observations there are binary. The objective, validation functional and learning rate are known. Nothing is hidden in the complete problem.
 
-The dimension is eight and the condition number is less than eight. The step size and objective may depend on $H$ but are identical across rows and graph instances with that horizon. Initial vectors have Euclidean norm at most one. They lie on a rational grid with polynomial denominator and the validation score can be required to stay at least an inverse polynomial away from zero at all integer times. This is an exact arithmetic construction.
+The dimension is eight and the condition number is less than eight. The step size and objective may depend on $H$ but are identical across rows and graph instances with that horizon. Initial vectors have Euclidean norm at most one. They lie on a rational grid with polynomial denominator and the validation score can be required to stay at least an inverse polynomial away from zero at the integer grid times from 0 through $H$. The scores converge to zero outside this finite-horizon statement. This is an exact arithmetic construction.
 
 ## A common objective and a fixed classifier
 
@@ -70,6 +70,10 @@ The sign interpolation is classical. [Alon, Frankl and Rödl, §2](https://www.m
 The candidate contribution combines low-transition incidence traces, a shared quadratic with bounded condition number, an explicit margin and verification of this particular first-hit schedule. Searches for sign-change representations, validation dynamics and optimization verification found no exact equivalent. Priority remains open.
 
 The construction is adversarial. Its initial points encode graph incidences, the score margin can be small, and the validation set is a single example. The two problems charge a fixed price per check even when trajectories could be reconstructed analytically. These results do not imply difficulty for typical trained networks, any specific hardware speedup or hardness for one trajectory in isolation.
+
+## Follow-up on finite precision
+
+[Claude’s review](REVIEW.md) identified the horizon qualification above. [The numerical stress test](PRECISION.md) found binary64 sign errors and gives a fixed-point implementation with a proof of sign preservation using logarithmically many bits per evolving coordinate.
 
 ## Reproduction
 

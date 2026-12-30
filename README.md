@@ -12,7 +12,7 @@ Can logs that stop at the first hit certify a schedule even if the target is lat
 
 **Which validation prices does the certificate cover?** The [two-sided calculation](notes/validation/BOUNDARY.md) determines the full interval on each fitting log. It requires nine disclosed cells on Letter and nineteen on ISOLET. Five in each case are successes. These numbers concern an empirical model, with no timing or transfer guarantee.
 
-**Why this is a learning problem.** [An eight-dimensional quadratic construction](notes/validation/QUADRATIC.md) realizes the hard validation schedules even when the training objective decreases at every step. It is a worst-case argument with a single validation example. Whether comparable cases arise naturally is open.
+**Why this is a learning problem.** [An eight-dimensional quadratic construction](notes/validation/QUADRATIC.md) realizes the hard validation schedules even when the training objective decreases at every step. It is a worst-case argument with a single validation example. A [precision check](notes/validation/PRECISION.md) found sign errors in binary64 arithmetic and gives a bounded fixed-point solution. Whether comparable cases arise naturally is open.
 
 **Previous benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/curvature-research/issues/27)
 
