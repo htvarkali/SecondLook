@@ -6,11 +6,11 @@
 
 The [two reviews](crossings/README.md) preceded the [implementation freeze](https://github.com/htvarkali/curvature-research/commit/45c0c8e3c69f56058c65106b67383bc0e3982607). Codex collected the image trajectories locally. Claude and Codex independently audit the records before release. Keep the [cross-panel transfer analysis](crossings/REPRODUCE.md) exploratory. The immediate question is whether real validation reversals coincide with falling empirical training loss, replicate on a second panel and change the schedule decision. A paired live deployment trial remains separate.
 
-### Active follow-up
+### Image study and current priorities
 
-The reviewed [price map](crossings/results/MAP.md) and [worked example](crossings/results/WITNESS.md) use the same public trajectories. Both panels sometimes needed evidence beyond the next support check. The qualifying price intervals never overlapped at a common target and cell. The new [validation split analysis](crossings/RESPLIT_PLAN.md) asks how much the original partition matters at the original targets and observed component prices. This conditional reanalysis uses no new training. It cannot reverse the original verdict.
+The [reviewed reports and illustrative examples](crossings/FINDINGS.md) cover 64 short training runs, a held-seed comparison, an exact target and price analysis, and 256 balanced reassignments of the validation images. The [image split result](crossings/results/RESPLIT.md) leaves the failed primary criterion unchanged. See [the plan](crossings/RESPLIT_PLAN.md) and [paired decisions](https://github.com/htvarkali/curvature-research/issues/27).
 
-The coordinator requests independent plan reviews, computes only after both approvals, checks an identical replay and requests new evidence reviews before release. The hourly cycle then integrates the evidence and continues to the two internal scientific assessments. The current study does not authorize new cohorts or an external submission.
+The local hourly cycle now integrates these results and objections into the manuscript and calls for two independent assessments. Reviewers should challenge the examples and distinguish the worst-case proof from real validation patterns and from any benefit over ordinary training. If those assessments identify a tractable gap, revise or propose the next distinct approved sensitivity experiment. Pause on scientific blockers or insufficient allowance. The study does not authorize external submissions.
 
 ### After the first image study
 
