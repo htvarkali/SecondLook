@@ -1,4 +1,4 @@
-# When does validation screening actually save time?
+# Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
 **[Paper with four technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/curvature-research/issues/27)
 

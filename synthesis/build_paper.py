@@ -219,9 +219,10 @@ def render(source, proofs=()):
     title, subtitle, body = re.split(r"\n\s*\n", source.strip(), maxsplit=2)
     if not title.startswith("# ") or not re.fullmatch(r"\*[^*]+\*", subtitle):
         raise ValueError("Expected title and italic subtitle")
+    running_title = inline(title[2:].removeprefix("Statistical Limits and Computational Costs of "))
     title = inline(title[2:])
     yield PREAMBLE
-    yield rf"""\newcommand{{\runningtitle}}{{{title}}}
+    yield rf"""\newcommand{{\runningtitle}}{{{running_title}}}
 \hypersetup{{pdftitle={{{title}}},pdfsubject={{{escape(subtitle[1:-1])}}}}}
 \begin{{document}}
 \paperTitle{{{title}}}{{{inline(subtitle[1:-1])}}}"""

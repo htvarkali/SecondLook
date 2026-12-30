@@ -1,4 +1,4 @@
-# When does validation screening actually save time?
+# Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
 *Statistical limits and paired timing experiments on one Apple M1*
 
