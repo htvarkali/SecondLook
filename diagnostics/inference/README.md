@@ -79,7 +79,7 @@ This is pointwise consistency. There is no uniform power guarantee near the boun
 
 [Validation code](validate.py) evaluates single-setting tests at $\alpha=0.05$, $n=64,256,512$. Each row reports the probability of **excluding** feasibility. This is a false exclusion when the population ratio is at most 0.85, otherwise power. Population truth comes from enumerating all possible hit thresholds with rational costs. The same samples feed each method. All rows, including failures, are in [validation.csv](validation.csv).
 
-* **Binary laws.** In the counterexample vary $p$ over $0.02,54/61,0.90,0.95,0.99$. Enumerate all $n+1$ possible counts and sum exact integer binomial masses for the computed rejection sets. No random seeds are involved. When the two possible outcomes are known in advance, the null reduces to $p\le54/61$. The restricted binomial test uses the largest upper tail with boundary probability at most 0.05. This more informed benchmark is inapplicable to unrestricted logs.
+* **Binary laws.** In the counterexample vary $p$ over $0.02,54/61,0.90,0.95,0.99$. Enumerate all $n+1$ possible counts and sum exact integer binomial masses for the computed rejection sets. No random seeds are involved. When the two possible outcomes are known in advance, the null reduces to $p\le54/61$. The restricted binomial test uses the largest upper tail with boundary probability at most 0.05. The same count also gives a valid test on unrestricted logs, as shown after the table.
 * **Mixed laws.** Fix hits at 5, 55 and 70 with probabilities 0.10, 0.30 and 0.35, and misses with probability 0.25. The baseline retains all hits. It warns at 10 on none, 12/25 or all misses, otherwise charging 80 for a miss. Use 1,024 multinomial samples per law and size, NumPy PCG64 seed $720041+10n+j$ for $j=0,1,2$ in that order. The maximum Monte Carlo standard error of each proportion is 0.015625. A simulated zero does not imply zero risk.
 * **Ablations.** Compare the refined test with the fixed pilot, then remove intermediate directions or replace the pilot loss bound with the worst Cartesian combination of the two marginal minima. This last change leaves the observed sample paired. The larger loss bound weakly reduces bet sizes and can help when the fixed bets are too aggressive.
 * **Hoeffding comparator.** Put $\eta=\sqrt{\log(2/\alpha)/(2n)}$. Unless $\bar S>\eta$, abstain. Otherwise set $U=(\bar C+D\eta)/(\bar S-\eta)$. Write $f_i(r)$ for the minimum work-minus-credit at credit $\rho r$. Reject if $\bar f(U)>\eta(t+h+\rho U)$. At the true $R$, the means of $RS-C$ and $f(R)$ are nonpositive under feasibility and their ranges have widths at most $R+D$ and $t+h+\rho R$. Except on a union of probability at most $\alpha$, the two sample means are at most $\eta$ times these widths. The first implies $U\ge R$. Since $\bar f$ is nonincreasing, the second then precludes rejection. This comparator is conservative.
@@ -94,6 +94,23 @@ This is pointwise consistency. There is no uniform power guarantee near the boun
 | Mixed, warns on all misses | 64 | 1.082 | 0.753 | 0.782 | 0 | 0.0879 | 0 | — |
 
 The 256-start screen frequently misses a modest shortfall. In the separated binary law it detects about seven in ten shortfalls, versus almost ten in ten for the restricted benchmark. No tested variant dominates. These simulations check selected laws. The proof supplies size control. No synthetic result demonstrates savings on trained networks.
+
+### The same count without the binary restriction
+
+This corrects an earlier statement that the restricted binomial test cannot apply to unrestricted logs. Let $A=\{T\in\{20,25\},\ S=1\}$, a reference success first hitting at update 20 or 25, and let $p=\Pr(A)$. For this section take $t=10$, $h=4$ and $\rho=17/20$. **Every feasible law on the full support has $p\le54/61$, and no smaller bound holds.**
+
+*Proof.* Put $q=0.85R$. The least work minus credit on a path is $f(T)=\min(10,T-q)+4\,1\{T>10\}$, with $f(\infty)=14$. Theorem 1 shows that feasibility requires $\mathbb E f(T)\le0$. Suppose $p\ge54/61$. Paths in $A$ cost 20 or 25 and solve, and no attempt costs more than 80. Hence $20p\le R\le25+80(1-p)/p$, so $15<q<31$. Define $B=f(T)-0.85C+qS$. Since $\mathbb E B=\mathbb E f(T)$, it suffices to bound $B$ on each path.
+
+* On $A$ we have $C=T$, $S=1$ and $f=T-q+4$. Thus $B=4+0.15T\ge7$.
+* For a hit by update 10, $C=T$ and $S=1$, so $B=0.15T\ge0$.
+* For a miss, or a later hit with $T-q\ge10$, $f=14$. Since $C\le80$, $B\ge14-68=-54$.
+* For any other later hit, $f=T-q+4$. Since $C\le T$ and $S\ge0$, $B\ge4+0.15T-q>-27$.
+
+Therefore $\mathbb E f(T)\ge7p-54(1-p)=61p-54$, which is positive when $p>54/61$. For sharpness let $(T,C,S)$ be $(20,20,1)$ with probability $54/61$ and $(\infty,80,0)$ otherwise. This is the boundary law above, with ratio exactly 0.85. $\square$
+
+**The test.** Fix the event and $n$ in advance. Count how many of the $n$ independent starts fall in $A$. Under feasibility the count is binomial with success probability at most $54/61$. Rejecting on the largest upper tail that has probability at most $\alpha$ at $54/61$ therefore controls false exclusion. The same bound and test hold for the smaller event of a success first hitting at 20 alone, since the law used for sharpness lies in it. On the binary laws both counts equal the restricted benchmark's count, so its column gives their rejection probabilities. In the separated law at 256 starts these are 0.981151 for the count and 0.698531 for the refined test.
+
+**Limits.** This competitor covers one setting, one checkpoint, this fee and this threshold. It discards everything outside its event. In the three mixed laws the event never occurs, so the test never rejects, including where the refined test often does. It does not replace Theorem 1 or give general consistency. We identified the event after the synthetic results were known. Choosing an event from the outcomes being scored would require valid selection control. These are synthetic power comparisons only. They change neither the [protocol](../PROTOCOL.md), the scoring code nor any decision on evaluation data, and no count was applied to such data.
 
 ## Reproduction and numerical audit
 
