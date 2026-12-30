@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from analyze import analyze
-from live import EXPECTED, LOOKS, N, encode, orders, roster, schedule
+from live import EXPECTED, LOOKS, N, check_sources, encode, orders, roster, schedule
 
 HERE = Path(__file__).resolve().parent
 
@@ -76,6 +76,7 @@ def receipt(row, key):
 def audit(rows):
     require(len(rows) == 512, "Incomplete cohort")
     issues = []
+    terminal_misses = []
     compared = 0
     for pos in range(0, len(rows), 8):
         group = rows[pos : pos + 8]
@@ -89,8 +90,13 @@ def audit(rows):
             endpoint = (r["weights"], r["secondary"], r["final_bits"])
             if endpoint != terminal.setdefault(r["stop"], endpoint):
                 issues.append([*tag, "nonidentical endpoint"])
-            if (r["final_correct"] >= r["target"]) != r["solved"]:
-                issues.append([*tag, "canonical terminal disagreement"])
+            qualifies = r["final_correct"] >= r["target"]
+            if r["checks"][-1]["images"] == N:
+                if qualifies != r["solved"]:
+                    issues.append([*tag, "canonical terminal disagreement"])
+            elif qualifies:
+                # A true miss on the last look is a loss, even with identical predictions.
+                terminal_misses.append(tag)
             if r["arm"] == "twin" and (dense["solved"], dense["stop"]) != (r["solved"], r["stop"]):
                 issues.append([*tag, "twin changed outcome"])
             for step, ids, values in items:
@@ -104,7 +110,12 @@ def audit(rows):
                 if np.any(active & (seen[ids] != values)):
                     issues.append([*tag, step, "prediction mismatch"])
                 seen[ids] = values
-    return dict(passed=not issues, conflicts=issues, matched_positions_checked=compared)
+    return dict(
+        passed=not issues,
+        conflicts=issues,
+        terminal_screen_misses=terminal_misses,
+        matched_positions_checked=compared,
+    )
 
 
 def render(folder, dest):
@@ -114,13 +125,7 @@ def render(folder, dest):
     require(
         hashlib.sha256(raw).hexdigest() == end["sha256"] and end["count"] == 512, "Archive mismatch"
     )
-    for name, digest in meta["sources"].items():
-        root = HERE.parent / "crossings" if name in ("images.py", "training.py") else HERE
-        require(
-            (root / name).parent == root
-            and hashlib.sha256((root / name).read_bytes()).hexdigest() == digest,
-            "Source drift",
-        )
+    require(meta["sources"] == check_sources(), "Source drift")
     rows = [json.loads(x) for x in raw.splitlines()]
     result = audit(rows)
     summary, text = analyze(rows)
@@ -131,7 +136,7 @@ def render(folder, dest):
     text += f"""
 ## Integrity and scope
 
-**Overall gate {"passed" if summary["overall"] else "failed"}.** Across 512 attempts, the audit checked {result["matched_positions_checked"]:,} positions against other predictions or canonical terminal evaluations. It flagged {len(result["conflicts"])} discrepancies. See [the full summary](analysis.json). The audit includes equal-stop parameters and secondary counts. It cannot verify every unobserved prediction or reconstruct a physical clock.
+**Overall gate {"passed" if summary["overall"] else "failed"}.** Across 512 attempts, the audit checked {result["matched_positions_checked"]:,} positions against other predictions or canonical terminal evaluations. It flagged {len(result["conflicts"])} discrepancies. A screening prefix rejected a qualifying terminal checkpoint in {len(result["terminal_screen_misses"])} attempts. Those attempts remain charged failures. An early rejection with consistent predictions is a screen miss, distinct from an integrity conflict. See [the full summary](analysis.json). The audit includes equal-stop parameters and secondary counts. It cannot verify every unobserved prediction or reconstruct a physical clock.
 
 The run took {end["benchmark_ns"] / 1e9:.3f} s including data loading ({meta["load_ns"] / 1e9:.3f} s), synthetic warm-up ({meta["warm_ns"] / 1e9:.3f} s), timed attempts ({wall:.3f} s), separate endpoint audits ({extra:.3f} s) and recording overhead. The device was {meta["device"].upper()} on {meta["machine"]} with PyTorch {meta["torch"]}. This intentionally validation-heavy workload uses 8,000 validation images and 3,200 training images. Results do not imply that optimizer updates were faster or that a new workload will benefit.
 

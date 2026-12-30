@@ -151,6 +151,8 @@ def attempt(key, data, *, warm=False):
     indices = batches(seed, DEVICE)
     grid = schedule(task, model, arm)
     looks, cuts = rule(target, arm)
+    if warm:  # Exercise all validation batch shapes on synthetic images.
+        cuts = [-1] * len(looks)
     bank, assignment = orders(seed, arm)
     if bank is not None:
         bank = torch.from_numpy(bank).to(DEVICE)
@@ -222,13 +224,17 @@ def attempt(key, data, *, warm=False):
 
 def warmup():
     torch.manual_seed(1209)
-    data = tuple(
-        (torch.rand(n, 3, 32, 32).mul_(2).sub_(1).to(DEVICE), (torch.arange(n) % 100).to(DEVICE))
-        for n in (3200, N, 2000)
-    )
-    for model in ("plain", "residual"):
-        for arm in ("dense", "multi"):
-            attempt(("cifar100", model, 39, arm), data, warm=True)
+    for task, classes in TASKS.items():
+        data = tuple(
+            (
+                torch.rand(n, 3, 32, 32).mul_(2).sub_(1).to(DEVICE),
+                (torch.arange(n) % classes).to(DEVICE),
+            )
+            for n in (3200, N, 2000)
+        )
+        for model in ("plain", "residual"):
+            for arm in ("dense", "one", "multi"):
+                attempt((task, model, 39, arm), data, warm=True)
 
 
 def now():
@@ -239,7 +245,34 @@ def encode(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+FROZEN = (
+    "trial/PROTOCOL.md",
+    "trial/live.py",
+    "trial/screen.py",
+    "trial/analyze.py",
+    "trial/audit.py",
+    "crossings/training.py",
+    "crossings/images.py",
+)
+
+
+def check_sources(approved=None, root=Path(__file__).resolve().parents[1]):
+    """Check the reviewed manifest before loading and at every attempt boundary."""
+    path = root / "trial/SOURCES.json"
+    if path.is_symlink():
+        raise ValueError("Unexpected source manifest")
+    expected = json.loads(path.read_bytes())
+    if set(expected) != set(FROZEN) or (approved is not None and expected != approved):
+        raise ValueError("Freeze manifest changed")
+    for name in FROZEN:
+        source = root / name
+        if source.is_symlink() or hashlib.sha256(source.read_bytes()).hexdigest() != expected[name]:
+            raise ValueError("Frozen source changed " + name)
+    return expected
+
+
 def collect(folder, out):
+    approved = check_sources()
     if os.getenv("PYTORCH_ENABLE_MPS_FALLBACK") != "0" or not torch.backends.mps.is_available():
         raise RuntimeError("Requires Apple MPS with fallback disabled")
     out.mkdir(parents=True, exist_ok=True)
@@ -254,10 +287,7 @@ def collect(folder, out):
     t = clock()
     warmup()
     warm_ns = clock() - t
-    here = Path(__file__).parent
-    files = [here / p for p in ("PROTOCOL.md", "live.py", "screen.py")] + [
-        here.parent / "crossings" / p for p in ("training.py", "images.py")
-    ]
+    check_sources(approved)
     config = dict(
         utc=utc,
         load_ns=load_ns,
@@ -270,17 +300,19 @@ def collect(folder, out):
         machine=platform.machine(),
         system=platform.system(),
         splits={k: v[1] for k, v in inputs.items()},
-        sources={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+        sources=approved,
     )
     (out / "run.json").write_text(encode(config) + "\n")
     log = out / "attempts.jsonl"
     with log.open("x") as f:
         for index, key in enumerate(roster(), 1):
+            check_sources(approved)
             print("begin", index, *key, flush=True)
             row = attempt(key, inputs[key[0]][0])
             f.write(encode(row) + "\n")
             f.flush()
             os.fsync(f.fileno())
+            check_sources(approved)
             print("end", index, round(row["wall_ns"] / 1e9, 3), flush=True)
     finish = dict(
         utc=now(),

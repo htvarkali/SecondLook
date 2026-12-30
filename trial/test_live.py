@@ -1,6 +1,9 @@
 """Synthetic checks. No archive reads and no optimizer runs."""
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from collections import Counter
 
 import numpy as np
@@ -11,6 +14,24 @@ import live
 
 
 class Checks(unittest.TestCase):
+    def test_freeze(self):
+        expected = live.check_sources()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for name in live.FROZEN:
+                f = root / name
+                f.parent.mkdir(exist_ok=True)
+                f.write_bytes((Path(live.__file__).resolve().parents[1] / name).read_bytes())
+            manifest = root / "trial/SOURCES.json"
+            manifest.write_text(json.dumps(expected))
+            self.assertEqual(expected, live.check_sources(root=root))
+            (root / "trial/screen.py").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Frozen source changed"):
+                live.check_sources(expected, root)
+            manifest.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "manifest changed"):
+                live.check_sources(expected, root)
+
     def test_order(self):
         keys = list(live.roster())
         self.assertEqual(len(set(keys)), 512)
@@ -55,7 +76,7 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ArithmeticError):
             live.evaluate(lambda t: t * float("nan"), (x, y), None, [], [])
 
-    def test_receipts(self):
+    def fake_rows(self):
         rows = []
         for key in live.roster():
             task, model, seed, arm = key
@@ -93,6 +114,38 @@ class Checks(unittest.TestCase):
                 ],
             )
             rows.append(row)
+        return rows
+
+    def test_terminal_miss(self):
+        rows = self.fake_rows()
+        # All full checks qualify at the horizon, all prefixes miss the same hit.
+        group = rows[:8]
+        available = np.ones(live.N, dtype=bool)
+        for r in group:
+            bank, slot = live.orders(r["seed"], r["arm"])
+            if bank is not None:
+                available[bank[slot[-1]][: r["checks"][-1]["images"]]] = False
+        hits = np.zeros(live.N, dtype=np.uint8)
+        hits[np.flatnonzero(available)[:2400]] = 1
+        bits = np.packbits(hits).tobytes().hex()
+        for r in group:
+            r.update(final_bits=bits, final_correct=2400)
+            if r["arm"] not in live.BANKS:
+                r["solved"] = True
+                r["checks"][-1].update(bits=bits, count=2400, stages=[2400])
+        result = audit.audit(rows)
+        self.assertTrue(result["passed"])
+        self.assertEqual({name for _, name in result["terminal_screen_misses"]}, set(live.BANKS))
+        full = next(r for r in group if r["arm"] == "dense")
+        full.update(final_bits="00" * 1000, final_correct=0)
+        result = audit.audit(rows)
+        self.assertFalse(result["passed"])
+        self.assertIn(
+            [full["seed"], "dense", "canonical terminal disagreement"], result["conflicts"]
+        )
+
+    def test_receipts(self):
+        rows = self.fake_rows()
         self.assertTrue(audit.audit(rows)["passed"])
         rows[1]["weights"] = "1" * 64
         self.assertFalse(audit.audit(rows)["passed"])
