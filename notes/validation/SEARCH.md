@@ -1,5 +1,7 @@
 # From a small certificate to a search algorithm
 
+**Priority update.** The randomized search value below is a unit-price application of [Lidbetter (2013), Theorem 2.11](https://doi.org/10.1137/120893938). See the [reduction and prior work](QUERIES.md) and the [additional cost of resuming a path](PREFIX.md). The scheduling question is which disclosures suffice together against every rival.
+
 This is a proposed theoretical corollary of the [development-only disclosure argument](https://github.com/htvarkali/curvature-research/issues/27#issuecomment-8213070572). No change to the study, schedule, held-out analysis or timing criterion.
 
 ## The precise task

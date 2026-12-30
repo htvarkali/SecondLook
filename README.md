@@ -6,9 +6,9 @@
 
 In the [offline comparison](frontiers/results/probe-2/probe.csv), a simple rule that begins checking late tied the best constrained schedule on Letter. On ISOLET its modeled cost was 0.51% above the minimum. Adding one visit at update 50 closed that gap in hindsight. This comparison cannot establish a deployment speedup.
 
-**Theory proposal for review** · [How many post-hit observations certify optimality?](notes/validation/README.md) · [What does finding them cost?](notes/validation/SEARCH.md) · [Closest prior work](pace/LITERATURE.md)
+**Current theory under review** · [Research overview](notes/validation/INDEX.md) · [Prior work](notes/validation/SCOPE.md) · [Proof audit](notes/validation/REVIEW.md)
 
-The new argument concerns a fixed cost model on fitting histories. It distinguishes a minimum witness from the cost of discovering it. It gives no measured wall-clock guarantee.
+Can logs that stop at the first hit certify a schedule even if the target is later lost? We propose a [linear verification test](notes/validation/RUNS.md) when disclosures concern the next support time, a [hardness result](notes/validation/HARDNESS.md) for arbitrary later disclosures and an [exact solver](notes/validation/SEPARATION.md) for small instances. The [fitting-set replay](notes/validation/PREFIX.md) compares the modeled cost of finding evidence with a simple scan. Its outcome depends on the price of resuming a run. The earlier [randomized search formula](notes/validation/QUERIES.md) is a special case of a 2013 result.
 
 **Previous benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/curvature-research/issues/27)
 

@@ -1,5 +1,7 @@
 # How many checks after stopping are actually necessary to certify the fitted schedule?
 
+**Follow-up.** See the [current research and review status](INDEX.md) for the broader linear test, the general hardness result, and [how much of the search argument was already known](QUERIES.md). The argument below is the original sufficient regime.
+
 **Supplementary analysis of the two fitting sets, developed after seeing the freeze.** No selection or alteration of the timed study. Keep the two empirical prices fixed as external inputs. Each log gives 64 first-hit times or failures. Ignore the published optimizing schedules, unobserved outcomes and any information the clocks might indirectly convey. A disclosure is one true binary threshold result at a named path and time **after** its first hit. Its location carries no additional information about any other cell.
 
 **Result.** For Letter, two disclosed misses suffice to prove optimality among all 32,768 fixed schedules for every remaining binary continuation. For ISOLET, four suffice. These numbers are minimal under the stated observation model. They certify an empirical minimum of the **modeled** work per detection. This is a hindsight certificate size. Finding the right cells online, training to reach them, and verifying the certificate all have costs.
