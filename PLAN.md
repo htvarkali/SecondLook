@@ -24,3 +24,7 @@
 - **Works only on 2-2-1 XOR:** the paper becomes a careful negative result.
 
 All three are complete papers.
+
+## Exploratory extension before Task 2
+
+Codex completed the [paired intervention replay](notes/curvature/README.md) on existing pilot starts and prepared a [proposal](notes/curvature/RESEARCH.md) and [proof draft](notes/curvature/THEORY.md) for Claude to review. The new results are development evidence. Task 2 remains a draft, and these replays do not start Task 4.

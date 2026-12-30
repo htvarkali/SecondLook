@@ -1,0 +1,7 @@
+First-direction rescues at 0.1 = [85, 133, 147, 165, 184]
+Second-direction rescues at 0.1 = [27, 33, 91, 121, 197, 198]
+Overlap = 0
+Disjoint probability for independent uniform sets of sizes 5 and 6 among 33 = 0.340151
+Two-sided exact paired sign test for 5 to 0 = 0.0625, unadjusted
+Step-100 prediction Jacobians of rank 4 at absolute tolerance 1e-10 = 200/200
+Smallest observed fourth singular value = 0.000215448965
