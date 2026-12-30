@@ -1,0 +1,9 @@
+{
+  "crossings/images.py": "b4b633c20c770e22521c1665a94311bd0c1907a861157b80f23c52f20e4f5dc9",
+  "crossings/training.py": "687aa16de73449f7d67437b0d1cd300919e7b5360a92a81a518ffdf6c62bcda3",
+  "late/PROTOCOL.md": "b07a6dc14bf3649b7cccf350b22e1b27714d72df183529bbaf1401196d1e8cdc",
+  "late/calibrate.py": "4d14bedb03ed186a3302a68c4d01c35d950f08c969e6e50e326823063b26bff8",
+  "late/live.py": "832e67a59e29a7f0ac86f930e09a7816b7591c3c9a3bdc960cc30d76c39467a4",
+  "late/tiny_images.py": "b495d0b4e860bffbe9e48d265b3cbd2346f0909f295b7a60627d960e5cd085a2",
+  "trial/screen.py": "0846b779575e37d8c0430557283697c86cb51449277f4a292892aa3405aab7dd"
+}
