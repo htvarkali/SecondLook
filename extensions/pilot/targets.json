@@ -1,0 +1,10 @@
+{
+  "digits_resmlp_sgd": 0.9375,
+  "digits_resmlp_adamw": 0.928125,
+  "digits_conv_sgd": 0.365625,
+  "digits_conv_adamw": 0.875,
+  "fashion_resmlp_sgd": 0.775,
+  "fashion_resmlp_adamw": 0.81875,
+  "fashion_conv_sgd": 0.690625,
+  "fashion_conv_adamw": 0.778125
+}

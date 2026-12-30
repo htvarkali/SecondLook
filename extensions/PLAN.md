@@ -2,7 +2,7 @@
 
 [Live study and decisions](https://github.com/htvarkali/curvature-research/issues/18) · [Original study](../paper/main.pdf) · [Original release](https://github.com/htvarkali/curvature-research/commit/63f344a4a2bb838c38897da93ba51e3e88fd70b2)
 
-The original experiment used at most 21 parameters and found both gains and catastrophic failures. We now ask whether a learned decision about **remaining work** can use curvature efficiently on two real image datasets, with a hard limit on the risk of bad warnings under shift. Evidence against our idea is a publishable research outcome only if the finding is robust, informative and clearly differentiated from existing work.
+The original experiment used at most 21 parameters and found both gains and catastrophic failures. We now ask whether a learned decision about **remaining work** can use curvature efficiently on two real image datasets, with a bound on expected update-cost overhead relative to a solvable timeout under shift. Evidence against our idea is a publishable research outcome only if the finding is robust, informative and clearly differentiated from existing work.
 
 ## Five linked extensions
 
@@ -18,7 +18,7 @@ The original experiment used at most 21 parameters and found both gains and cata
 
 1. **Engineering pilot.** Verify inputs, derivatives, paired trajectories, seed isolation, synchronized execution, decision replay and pricing. Calibrate targets with disposable pilot seeds only. Keep the original study unchanged.
 2. **Protocol review.** Codex proposes code, a quantitative analysis plan and exact resource limits. Claude checks assumptions and leakage, including first-hit precedence, cost scope, statistical power and stopping. Both roles must agree before development.
-3. **Development.** Generate independent training and tuning attempts. Fit the five rules. Freeze data, transformations, cutoffs, predictors and analysis by digest. Check calibration, grid boundaries and any degeneracies. Review without opening evaluation outcomes.
+3. **Development.** Generate independent training and tuning attempts. Fit the seven rules. Freeze data, transformations, cutoffs, predictors and analysis by digest. Check calibration, grid boundaries and any degeneracies. Review without opening evaluation outcomes.
 4. **Evaluation.** Run unused attempts on all eight settings and separately under initialization shift. Preserve all failures and raw timings. Run the frozen paired analysis, decision replay, fallback audit and real application of the rules on GPU. Only predeclared comparisons are confirmatory.
 5. **Audit and paper.** Independently check the calculations, compare the work with the closest papers, and compile a reproducible follow-up. Examine sensitivity to fitting seeds, the cost model, sample size and shifts. Record what remains uncertain. Keep exploratory analyses separate.
 6. **Next round.** Two independent reviews evaluate the evidence. If a material gap remains, identify a falsifiable next experiment against the strongest alternative or repair a verified error. Use new seeds and a new reviewed plan for new claims. A failed hypothesis is never a reason to reroll a test. Publish the status on [the review thread](https://github.com/htvarkali/curvature-research/issues/24).
