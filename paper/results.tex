@@ -1,0 +1,140 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{The comparator determines the conclusion}
+All five Curvature comparisons with Timeout have negative upper
+endpoints (Figure~\ref{fig:contrasts}). Improvements range from 13.9\%
+on XOR with two hidden units to 52.5\% on parity with three. Adding
+the same-time Matched comparison changes the interpretation.
+Curvature saves 13.9\% on the smallest XOR network and 15.4\% on the
+smaller parity network, with both intervals excluding zero.
+On the former, Matched chose never to warn, making the two planned
+contrasts identical. The latter is the only case with evidence of
+incremental savings against a Matched rule that actually warns.
+
+On XOR with four hidden units, Curvature costs 16.7\% more than
+Matched (99.5\% interval $[6.8,27.5]$\%). The remaining two intervals
+against Matched include zero. All 5,000 replicates had defined ratios
+for every primary comparison. Under our prespecified decision rule
+the evidence for the increment is restricted to two settings.
+A shift from zero to positive cost is consequential here because the
+charge accrues on nearly every start, including those discarded.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Held-out work and decisions. The first three numbers per row
+are gradient equivalents per solution. The last three are counts for
+Curvature per 2,000 starts. Foregone counts warned attempts that would
+have hit by the original deadline, possibly after the chosen cutoff.}
+\label{tab:costs}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Work per solution}&\multicolumn{3}{c}{Curvature decisions}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Network & Timeout & Matched & Curvature & Hits & Warnings & Foregone\\
+\midrule
+\csname @@input\endcsname tables/costs.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+Curvature warns on 56.4--79.7\% of all starts
+(Table~\ref{tab:costs}). On three-unit parity, it keeps only 226 hits
+compared with Timeout's 458. It spends so much less on abandoned
+attempts that work per solution still falls from 8,050 to 3,823.
+Of 1,587 warnings, 931 would have succeeded given the full deadline.
+A restarter can improve the ratio while discarding runs that would
+eventually succeed. The distinction matters whenever each start
+has value beyond reaching a single solution.
+
+\input{figures}
+
+\subsection{A better ranking can buy little time}
+The area under the receiver operating characteristic curve (AUC)
+for predicting deadline misses is higher for Curvature than Matched
+in all five settings (Figure~\ref{fig:diagnostics}). The smallest XOR
+case has the largest change, from 0.557 to 0.852. On four-unit XOR,
+AUC improves from 0.761 to 0.785. The two policies there have the same
+cutoff and disagree on only 210 of 1,971 survivors.
+Stopping the 143 runs that only Matched continues saves 17.27 units per
+survivor after accounting for foregone hits at the Matched cost per
+solution. Continuing the 67 runs that only Curvature keeps loses 13.41.
+The difference, 3.86, is below both the proxy charge of 34 and the local
+timing ratio of 13.82. This post-evaluation accounting uses
+\eqref{eq:decomposed-price} without changing any decisions.
+
+\begin{table}[tbp]
+\centering\small
+\caption{What pays for a measurement? Signed contributions to the
+break-even price against Matched, in gradient equivalents per survivor.
+The first two terms cover attempts continued only by the named rule.
+Common covers differences in cutoff among shared continuations.
+Their sum before rounding gives the price limit. The final columns
+give the assumed charge and a local timing ratio.}
+\label{tab:prices}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Network & Curvature only & Matched only & Common & Limit & $2p$ & Timed\\
+\midrule
+\csname @@input\endcsname tables/purchase.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+At zero price, the frozen Curvature decisions have lower point costs
+than Matched in every setting (Table~\ref{tab:prices}). Both pricing
+choices reverse that ordering in the two wider XOR cases. On three-unit
+parity, in contrast, each disagreement term contributes positively
+and only 7.71 of 110.40 units come from common continuations.
+The price limits are sample estimates conditional on the rules.
+We did not optimize the policies again at alternative prices.
+
+\paragraph{Other observations.}
+History costs 2,112 units on two-unit XOR and 4,347 on three-unit
+parity, compared with 1,833 and 3,823 for Curvature. On four-unit XOR,
+History costs 1,350 and Matched costs 1,078. Late reaches AUC 0.950
+on the smallest network but waits until update 1,000, yielding cost
+1,886. Its survivor set can differ from that of earlier rules.
+Tangent pays for up to 100 Hessians and exceeds Timeout's point cost
+on every primary setting. Width duplicates a feature on two-unit XOR.
+It can still change which features a random forest considers in a
+split. These comparisons are descriptive.
+
+\subsection{Changing the initial distribution can eliminate all hits}
+The normalized transfer rule trained on two-unit XOR abandons
+94.3--98.8\% of attempts on the other settings
+(Table~\ref{tab:transport}). Its source Matched comparator transfers a
+fixed 2,600-update cutoff with no warnings. That comparator obtains
+534--1,505 hits per target, versus 16--59 for transferred Curvature.
+Rescaling the eigenvalues alone leaves the distribution of the cheap
+signals and the relation between scores and time to solution free to
+change.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Two distinct stress tests. Left, the source-trained Curvature
+rule on the 2,000 primary starts of each target. Right, target-specific
+rules applied to 500 new starts at radius one. Misses refer to
+uninterrupted training until the deadline. The other three entries
+are policy hits.}
+\label{tab:transport}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Transfer}&\multicolumn{4}{c}{Smaller radius}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Network & Warnings & Hits & Misses & Timeout & Matched & Curvature\\
+\midrule
+\csname @@input\endcsname tables/transport.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+The radius check is more severe. Just 11 of 2,000 uninterrupted
+attempts miss the deadline. On four-unit XOR and both parity settings,
+Matched and Curvature warn on all 500 starts each. Their empirical
+cost per solution is undefined. On four-unit parity, every start
+would have solved, so failure AUC is undefined as well. On three-unit
+XOR, Curvature obtains 38 hits, costing 4.2\% more per solution than
+Timeout and 102.7\% more than Matched. A learned threshold can make
+progress disappear even when training itself has become more reliable.
+Zero observed hits do not prove that the population probability is zero.

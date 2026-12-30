@@ -1,0 +1,88 @@
+\section{A prospective comparison on five training problems}
+\label{sec:design}
+
+\paragraph{Population.}
+Each attempt fits the full truth table of parity with $d$ binary inputs
+using the network of Section~\ref{sec:inertia}.
+The only randomness within a setting is the independent uniform draw
+of each of the $p=m(d+2)+1$ parameters on $[-a,a]$ with radius $a$.
+Full-batch gradient descent takes unit steps on mean squared error in
+double precision. A hit is the first loss strictly below $0.01$,
+including at initialization or at the deadline $D$. A miss is censored
+at $D$. We never need its later path because every cutoff is at most $D$.
+The target measures optimization of training loss. All examples take
+part in every update.
+
+A preliminary screen at $a=1$ gave only three misses in 800 starts across
+the four wider settings by 20,000 steps. We deliberately selected harder
+settings from pilots, and lengthened the parity deadline before drawing
+the new samples. Table~\ref{tab:design} lists these settings. They are
+not a random sample of learning problems. The small-radius check
+reinstates $a=1$ for the four wider models.
+
+\paragraph{Separation of development from evaluation.}
+For each setting, 1,200 starts fit predictors and 800 different starts
+select thresholds and cutoffs. We freeze the fitted procedure without
+refitting on the tuning set. The primary evaluation uses another 2,000
+starts per setting. The shift check uses 500 further starts for each
+wider model. A total of 22,000 new trajectories supports all comparisons.
+No pilot starts are reused. The same first-hit times serve every policy
+within a setting. A restart discards the current path, so a complete
+uninterrupted path suffices to score its first attempt. This coupling
+would be invalid for an action that changes subsequent updates.
+
+\paragraph{Signals.}
+The training label is a miss by $D$, even if a policy would stop sooner.
+Fit and predict only among starts still unsolved at the observation time.
+At step 100, Matched observes $\log L$ and
+$\log(\|\nabla L\|_2+10^{-12})$. Curvature adds
+$\lambda_1,\lambda_2,\lambda_p$ and $\operatorname{tr}H$ for the exact
+loss Hessian with eigenvalues in ascending order. Width also observes
+$\lambda_m$, a duplicate for $m=2$. History observes the cheap pair
+every ten updates from 0 to 100. Late observes it every hundred updates
+from 0 to 1,000 and acts at 1,000. Weights observes the entire parameter
+vector at step 100. Tangent observes the log singular values of
+$(I-H_{99})\cdots(I-H_0)$ divided by 100, flooring singular values
+at $10^{-15}$. Each predictor is a 256-tree random forest with minimum
+leaf size five, random state zero and otherwise default settings.
+One-class fits use a constant. Timeout uses no observations.
+
+\paragraph{Tuning.}
+Restart on a score at least as high as the chosen threshold. An earlier
+or simultaneous hit always takes precedence. For each predictor, cross
+40 equally spaced tuning-score quantiles from 0.20 to 0.98 with the
+cutoffs $1{,}000,1{,}100,\ldots,8{,}000,10{,}000,15{,}000,20{,}000,D$.
+Deduplicate cutoffs and include a final never-warn threshold.
+Timeout searches the same grid of cutoffs. Minimize total charged work
+divided by the number of hits, treating zero hits as infinite cost.
+Ties favor earlier thresholds in this list, then shorter cutoffs.
+A cutoff at the observation time skips the decision. These choices
+optimize the restart objective on tuning data, even though the
+predictor itself targets deadline failure.
+
+\paragraph{Cost.}
+Each update costs one gradient equivalent. Charge $2p$ per Hessian
+when measured, with up to 100 Hessians for Tangent. We charge a
+checkpoint diagnostic to every eligible survivor even if its fitted
+rule never warns. The proxy excludes model fitting, prediction,
+initialization, validation, spectral decompositions and matrix products.
+It represents a derivative budget. We separately time a vectorized
+analytic Hessian with eigenvalue computation against a gradient on 64
+development starts, using the ratio of medians of 11 warmed blocks of
+50 calls. Hardware, batching and implementation affect those prices.
+
+\paragraph{Inference and transport.}
+For each setting compare Curvature with Timeout and Matched using
+$100(\widehat R_{\rm Curvature}/\widehat R_{\rm ref}-1)$.
+Draw 5,000 paired resamples of starts, recomputing both ratios for each.
+Use percentile endpoints at 0.0025 and 0.9975, targeting approximate
+95\% family coverage across ten contrasts by Bonferroni.
+Intervals condition on these fitted policies. We require a negative
+upper endpoint against both comparators in the same setting.
+Four or five qualifying settings support a broad claim within this
+family, one to three a restricted claim, and zero neither.
+All other comparisons are descriptive. For transfer, freeze the first
+XOR setting's Matched rule and a second Curvature rule trained with all
+spectral features divided by $\max(10^{-12},\max_j|\lambda_j|)$.
+Apply these to the four other primary settings with target-specific
+charges. The radius check instead keeps each setting's own policies.

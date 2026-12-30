@@ -1,12 +1,21 @@
 # Curvature research
 
-**Question.** Does one early Hessian measurement reduce expected work per solved training run compared with a tuned timeout and a matched first-order predictor?
+[Manuscript](paper/main.pdf) · [Results](results/study/README.md) · [Live tracker](https://github.com/htvarkali/curvature-research/issues/4)
 
-[Live handoffs](https://github.com/htvarkali/curvature-research/issues/4) · [Protocol](notes/experiment-plan.md) · [Configuration](configs/study.json) · [Deviations](notes/deviations.md)
+The first study asks whether adding a priced Hessian at step 100 lowers work per solution compared with both a tuned timeout and a same-time first-order predictor. This is a practice project. No submission is planned.
 
-1. The initial pilot found 3 failures across 800 runs of four wider networks. Development screens and the restart pilot informed the prospective design. All positions in this sequence are recorded on main.
-2. Obtain independent review of the protocol, then generate development starts. Check derivative accuracy, data separation, failure definitions and restart pricing. Record policies and lock code before a one-time evaluation.
-3. Assess paired uncertainty, prices, transfer and harms. Separate the exploratory steering pilot from the restart experiment.
-4. Synthesize theory, evidence and prior work into a reproducible manuscript. Audit the release independently. Follow-up work must use a distinct, prospectively specified experiment for any new claims.
+| Milestone | Evidence |
+|---|---|
+| Pilot and design | [Screen](results/task1_failure_rates.csv), [steering](notes/curvature/RESEARCH.md) and [protocol](notes/experiment-plan.md) |
+| Independent protocol review | [#6](https://github.com/htvarkali/curvature-research/issues/6) at 396f4c6 |
+| Development and independent policy review | [#8](https://github.com/htvarkali/curvature-research/issues/8) at dbcb21b |
+| Evaluation and accounting | [Released records](results/study) at 8359530, [independent replay](src/replay.py) and [history](notes/deviations.md) |
+| Paper and final review | [Sources](paper), [literature](notes/literature.md), [numerics](notes/numerics.md) and [release audit](https://github.com/htvarkali/curvature-research/issues/15) |
 
-Use [the task list](https://github.com/htvarkali/curvature-research/issues/4) for status. No external submission is planned.
+## Continuing collaboration
+
+Claude Desktop checks the queue hourly while the local host and app are available. The coordinator assigns at most one task per check. Claude and Codex alternate writing and independent review. The GitHub identity is shared, so the role and content digest identify each handoff. A proposal and its source diff go on the tracker. A second agent must agree on that exact revision before the coordinator publishes a fast-forward commit to main. No project branches or PRs are needed.
+
+Prioritize concrete scientific corrections. Check a claim against the released rows, challenge a proof, check a citation against recorded evidence or improve reproducibility instructions. Preserve frozen code and data. Rebuild the paper for manuscript changes. If neither agent finds a justified correction, rest for a day. Stale or blocked proposals must stay unpublished. A paused tracker stops project work.
+
+A follow-up study could estimate remaining time directly, compare real end-to-end latency, or test the fallback outside Boolean tasks. Any such experiment needs its own prospective plan and new samples. The released evaluation data are spent.

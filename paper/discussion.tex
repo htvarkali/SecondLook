@@ -1,0 +1,87 @@
+\section{Discussion}
+
+\paragraph{What the comparison establishes.}
+The early spectrum changed the economic value of decisions in this
+particular training model. Much of the gain over a timeout was already
+available from loss and gradient norm. In four-unit XOR, even a modest
+positive price erased the residual gain. In three-unit parity, the
+richer rule both stopped unproductive runs and continued valuable ones
+that Matched discarded. Comparing the ranking of final outcomes alone
+would miss this difference.
+
+The price theorem assumes an optimal action given a signal. A fitted
+forest targeting deadline failure does not optimize that action
+directly. With exact weights, a deterministic update and unbounded
+computation, the entire future path is already determined. The question
+here concerns a cheap summary for a limited learner. Predicting
+remaining work and the probability of a hit by each candidate cutoff
+would align estimation more closely with the continuation payoff.
+Testing that idea would require new data.
+
+\paragraph{Limits of the evidence.}
+The five settings use one optimizer, a fixed learning rate, two tiny
+truth tables and at most 21 parameters. Changing width also changes
+initialization radius in the XOR comparisons. The study cannot isolate
+a causal effect of width. It says nothing about generalization to
+unseen examples. Intervals reflect evaluation starts with fixed fitted
+rules. Repeating the development process could move conclusions,
+especially where a threshold is on the search boundary. On three-unit
+parity both primary predictors warned on 640 of 800 tuning starts.
+No search beyond that boundary was attempted.
+
+The unit of work also matters. A gradient equivalent omits classifier
+latency, so an implementation making one prediction at a time might
+erase an apparent saving. Batched eigensolver timings are sensitivity
+checks, not wall-clock training benchmarks. The zero-hit cases warn
+against taking a learned threshold to a new initialization law without
+validating it there. The bound in Section~\ref{sec:safeguard} protects
+against a specified overhead relative to a working timeout. It does
+not guarantee a speedup.
+
+\paragraph{A separate steering pilot.}
+In an earlier exploratory replay on 200 two-unit XOR starts, we moved
+the weights at update 100 by distance 0.1 along a Hessian eigenvector,
+choosing the sign with lower immediate loss. Both of the two lowest
+directions reduced loss on every start. At 20,000 updates the lowest
+direction rescued five of 33 misses and spoiled no successes (unadjusted
+two-sided paired sign test $p=0.0625$). The second direction rescued
+six and spoiled twelve. These are endpoint outcomes with neither
+equalized measurement costs nor an independent confirmatory sample.
+They do not enter the restart analysis.
+
+\section{Reproducibility and numerical checks}
+\label{sec:replication}
+The \href{https://github.com/htvarkali/curvature-research}{public repository}
+contains the full protocol (\texttt{396f4c6}), frozen implementation and
+development choices (\texttt{dbcb21b}), and evaluation records
+(\texttt{8359530}). The protocol review preceded development and the
+policy review preceded evaluation. These are project-internal reviews.
+The decision decomposition and randomized fallback were derived after
+evaluation. The repository identifies this as a practice study and
+documents the roles of Claude and Codex.
+
+\paragraph{Randomness and auditing.}
+We seed NumPy’s default generator with
+$(20261229,b,i)$ for split $b=0,1,2$ and zero-based setting index $i$
+in Table~\ref{tab:design} order. Draw arrays row by row, grouping input
+weights and bias by hidden unit, then output weights and output bias.
+The first 1,200 development rows fit the forests. The paired resampling
+seed is $20261230+100b+i$. Replaying the released first hits and scores
+independently recovers 41 tuned choices, 80 evaluation summaries and all
+ten primary intervals. The replay checks decisions conditional on the
+records. Regenerating the trajectories additionally tests their origin.
+
+\paragraph{Numerics.}
+A separate implementation reproduced first-hit times exactly on the
+first 64 development starts per setting, 320 starts in total. Across
+960 development vectors, complex-step checks disagreed with analytic
+gradients and Hessians by less than $2.1\times10^{-16}$ in maximum
+absolute error. Direct differentiation through 100 updates agreed with
+the ordered Jacobian product within $4.6\times10^{-14}$ per entry.
+Small singular values make their logs sensitive to rounding. Among
+10,000 primary diagnostic records, 2,933 have a minimum singular value
+less than $10^{-12}$ times the maximum and 1,480 reach the floor.
+This includes diagnostics generated offline on paths that a deployed
+policy could have ended earlier. The largest discrepancy in a
+finite-time exponent on the 320-start check was $5.02\times10^{-4}$.
+Neither primary comparator nor Curvature uses these exponents.

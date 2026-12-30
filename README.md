@@ -1,7 +1,61 @@
-# Curvature research
+# When does an early Hessian pay for itself?
 
-Can an early Hessian measurement tell us when to restart neural network training, and does the information pay for its cost?
+[Read the paper](paper/main.pdf) · [Protocol](notes/experiment-plan.md) · [Paired results](results/study/contrasts.csv) · [Reproduce](#reproduce) · [Review log](https://github.com/htvarkali/curvature-research/issues/4)
 
-This public practice study tests fully connected networks on XOR and parity. [Protocol](notes/experiment-plan.md) · [Pilot counts](results/task1_failure_rates.csv) · [Research plan](PLAN.md) · [Live review](https://github.com/htvarkali/curvature-research/issues/4)
+Can one measurement of the curvature of training loss help decide whether to restart a neural network? We tested small sigmoid networks on XOR and three-bit parity. The objective counts the work spent on abandoned attempts as well as successful ones.
 
-The experiments and manuscript are in progress. Pilot outcomes are exploratory.
+**The comparison matters.** With one Hessian priced at twice the parameter count in gradient evaluations, the curvature rule saved work against a tuned timeout in all five settings. Against a predictor using just loss and gradient norm at the same checkpoint, the intervals supported savings in two settings and a higher cost in one.
+
+| Network | Change vs timeout | Change vs loss and gradient | 99.5% paired interval vs loss and gradient |
+|---|---:|---:|---:|
+| XOR 2–2–1 | −13.9% | −13.9% | [−18.4%, −9.4%] |
+| XOR 2–3–1 | −24.7% | +6.3% | [−0.5%, +13.2%] |
+| XOR 2–4–1 | −46.6% | +16.7% | [+6.8%, +27.5%] |
+| Parity 3–3–1 | −52.5% | −15.4% | [−25.0%, −5.4%] |
+| Parity 3–4–1 | −35.8% | −3.0% | [−9.5%, +3.7%] |
+
+Negative changes mean less estimated work per solution. On XOR 2–2–1, the cheap predictor selected the same rule as the timeout. The intervals use a Bonferroni adjustment across ten planned comparisons, conditional on the fitted policies. Computation is measured in gradient equivalents. End-to-end speed and test accuracy were outside the study.
+
+**A failure under shift.** At smaller initialization radii, the two learned rules abandoned all 500 starts in three of four settings. Those empirical cost ratios are undefined. The paper derives a randomized timeout fallback after this observation. Its guarantee is analytical. We did not test a new mixed policy on the evaluation data.
+
+## Evidence
+
+- [Protocol review](https://github.com/htvarkali/curvature-research/issues/6) and [policy review](https://github.com/htvarkali/curvature-research/issues/8) document what was fixed before development and evaluation. See the [study history](notes/deviations.md) and [frozen hashes](results/study/freeze.json).
+- [Development](results/study/development.csv) contains 10,000 starts. [Evaluation](results/study/evaluation.csv) contains 10,000 primary and 2,000 shifted starts. The [data dictionary](results/study/README.md) explains missing fields, counters and units.
+- [Policy choices](results/study/policy.json), [all 80 summaries](results/study/summary.csv), [timing](results/study/prices.csv) and [price decomposition](results/study/decomposition.csv) make the accounting auditable.
+- [Numerical validation](notes/numerics.md), [related research](notes/literature.md) and [theory](paper/theory.tex) document the assumptions. [Earlier pilots](src/README.md) and the [steering study](notes/curvature/README.md) are exploratory.
+
+## Reproduce
+
+Use Python 3.12, a C99 compiler for trajectory generation, and Tectonic for the paper. The reference environment used macOS arm64. Use a fresh checkout. From the repository root run
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export PYTHONPATH=src VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest discover -s tests -q
+python src/replay.py
+python src/decompose.py
+python src/tables.py
+python src/figures.py
+(cd paper && tectonic --untrusted main.tex)
+```
+
+The independent replay checks the decisions and inference from saved scores and first-hit times. To rebuild the trajectories and fit from seed as well, use
+
+```sh
+python src/trajectories.py development
+python src/policies.py fit
+python src/trajectories.py evaluation
+python src/policies.py evaluate
+python src/replay.py
+python src/check_paths.py
+python src/plateau_check.py
+```
+
+Rerun the table, figure and paper commands after regenerating results. Intermediate arrays and a compiled library live in the ignored .study directory. The fitting command writes new timings there and retains the original published prices. Reproduction requires byte-identical development scores and policy choices before scoring. A different BLAS, compiler or math library may change low-order bits and cause this strict check to stop. The direct CSV replay remains available. Never overwrite the published lock to make a reproduction pass.
+
+## Project status
+
+This is a public, AI-assisted practice manuscript. Codex and Claude use one GitHub identity and label their roles in [the tracker](https://github.com/htvarkali/curvature-research/issues/4). Main is the only published branch. [The project plan](PLAN.md) records the review process. The manuscript has not been submitted or externally peer reviewed.

@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17283D}
+\definecolor{accent}{HTML}{086187}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={When does an early Hessian pay for itself?},pdfauthor={Curvature research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}When does an early Hessian pay for itself?}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\bibsep}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.1}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.10}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}When does an early Hessian pay for itself?\par}
+\vspace{5pt}
+{\large Restart decisions in small sigmoid networks\par}
+\vspace{9pt}
+{\small Curvature research project \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+Should a training run be abandoned after 100 updates?
+We price a single Hessian measurement in a repeated-start problem
+and derive the maximum price justified by its effect on continuation
+decisions. We compare frozen policies on 10,000 held-out starts across
+five Boolean training settings. A rule using curvature ranks deadline
+failures better than a rule using only loss and gradient norm in all
+five. At a charge of twice the parameter count in gradient equivalents,
+it reduces estimated work per solution by 13.9--52.5\% against tuned
+timeouts. Against the cheaper predictor, simultaneous intervals support
+savings in two settings and higher cost in one. Under smaller
+initializations, both learned rules abandon all 500 attempts in three
+of four settings. We decompose the value of changed decisions and
+derive a worst-case guarantee for a randomized timeout fallback.
+These results concern training work on small fixed tasks.
+\end{abstract}
+
+\section{Introduction}
+A run can look likely to finish and still be a poor use of the next
+thousand updates. Conversely, a useful warning can be too expensive to
+compute. Consider our four-hidden-unit XOR setting. Two rules see the
+same training run at update 100. One receives loss and gradient norm.
+The other also receives spectral information. The richer rule gives
+better rankings of eventual failure. Yet when it pays for the Hessian
+it costs about 17\% more per solution. What changed between prediction
+and action?
+
+We study repeated independent attempts at solving a fixed optimization
+problem. A solution is a first hit of a training-loss threshold. The
+objective charges every abandoned attempt, including its diagnostic.
+A tuned fixed cutoff tests the value of adapting to a run. A second
+comparison, with an equally timed predictor, isolates the practical
+increment of adding curvature to that procedure. The policies may
+choose different cutoffs. We therefore account separately for decisions
+on which they disagree and for differences on runs both continue.
+
+Our theoretical analysis gives a conditional price for information,
+an example in which Hessian signs have no decision value, and a bound
+on the cost of retaining a fallback under distribution shift. The
+empirical comparison uses a public protocol and a separate policy
+freeze. It tests a specific finite-sample procedure. It cannot establish
+that these features improve every restart strategy or that results
+extend to large networks.
+
+\input{related}
+\input{theory}
+\input{methods}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Design and fitted cutoffs in updates. Each start draws its parameters within the
+listed radius. $p$ is the number of parameters and $D$ is the deadline.
+Misses count uninterrupted runs without a hit by $D$ among 2,000
+evaluation starts per row. The last three columns were fixed on
+development data.}
+\label{tab:design}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Network & Radius & $p$ & $D$ & Misses & Timeout & Matched & Curvature\\
+\midrule
+\csname @@input\endcsname tables/design.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{results}
+\input{safeguard}
+\input{discussion}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

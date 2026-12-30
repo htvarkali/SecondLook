@@ -1,0 +1,56 @@
+\section{A fallback when warnings prevent every solution}
+\label{sec:safeguard}
+
+We derived this safeguard after observing the failures under the change
+in initialization radius. It is an analytical extension. We did not
+evaluate a mixed policy in the experiment.
+
+On each fresh attempt, independently choose Timeout ($A$) with probability
+$1/(1+w)$ and the diagnostic rule ($B$) with probability $w/(1+w)$,
+where $0\le w<\infty$. The choice precedes initialization. Write $k_j$
+for work on one start, $K_j=\mathbb E k_j$ and $s_j$ for the probability
+of success under rule $j$.
+
+\begin{proposition}[Sharp bound for a randomized fallback]
+Assume integer update counts, $t\ge 1$, finite cutoffs $C_A,C_B>t$,
+$s_A>0$ and $\Pr(T=0)<1$. Rule $B$ pays $h\ge 1$ on every survivor at
+$t$, then either restarts or continues until a hit or $C_B$. Define
+\[
+ \Gamma=\max\left\{\frac{t+h}{t+1},\frac{C_B+h}{C_A}\right\}.
+\]
+Then $R_{\rm mix}/R_A\le 1+w\Gamma$, even if $s_B=0$. The bound is
+sharp over first-hit distributions and warning rules.
+\end{proposition}
+
+\begin{proof}
+Couple the two rules on the same uninterrupted trajectory. We claim
+\[
+ k_B\le \Gamma k_A+\mathbf 1\{T>0,\ B\text{ succeeds}\}.
+\]
+For $T\le t$ the costs agree and $\Gamma\ge1$. For $T>C_A$ the second
+term in the maximum suffices. Suppose $t<T\le C_A$, so $k_A=T$.
+A warning costs $t+h\le\Gamma T$. If $B$ continues and hits, then
+$T+h-\Gamma T\le(t+1)+h-\Gamma(t+1)\le1$. If it times out,
+$T\ge C_B+1$ and $(C_B+h)/(C_B+1)\le(t+h)/(t+1)$ since $h\ge1$.
+
+Let $z=\Pr(T=0)$. Both rules accept initialization hits and $K_A\ge1-z$.
+Taking expectations gives
+$K_B/K_A\le\Gamma+(s_B-z)/(1-z)\le\Gamma+s_B/s_A$.
+By \eqref{eq:renewal},
+\[
+ \frac{R_{\rm mix}}{R_A}
+ =\frac{1+w K_B/K_A}{1+w s_B/s_A}
+ \le 1+w\Gamma .
+\]
+For the first term of the maximum, take $T=t+1$ always and let $B$
+always warn. For the second, let $T=t+1$ with probability $p>0$ and
+$T=\infty$ otherwise. Allow the signal to distinguish the two cases
+and let $B$ warn only on the former. In both constructions $s_B=0$.
+The first attains $1+w(t+h)/(t+1)$ and the second approaches
+$1+w(C_B+h)/C_A$ as $p\downarrow0$.
+\end{proof}
+
+Thus $w\le\epsilon/\Gamma$ caps expected overhead relative to a solvable
+Timeout rule at a fraction $\epsilon\ge0$. If $s_B=0$, using $B$ with
+positive probability strictly increases cost. The fallback preserves
+a chance of success on every fresh attempt.
