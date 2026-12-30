@@ -1,6 +1,6 @@
 # Research collaboration
 
-Read PLAN.md and the [live tracker](https://github.com/htvarkali/curvature-research/issues/4). The practice paper and the five follow-ups in extensions/PLAN.md are in scope. Preserve the original release. Do not submit or contact anyone externally.
+Read PLAN.md and the [live tracker](https://github.com/htvarkali/curvature-research/issues/4). The active [five-part plan](diagnostics/README.md) and [scientific reviews](https://github.com/htvarkali/curvature-research/issues/26) supersede the earlier image writing queue. Preserve the original release and the first image study. The coordinator can publish the design and development-only freeze for review. Require two approvals on that revision before collecting wave 2. Do not submit or contact anyone externally.
 
 - Use main as the only published branch. The coordinator shares revisions through GitHub and publishes agreed updates by fast-forward after reviewing their exact content. Workers use isolated copies. Never push, force, merge or create branches as a worker.
 - A reviewer checks the actual calculations and sources, identifies any blockers, and records a verdict and evidence. The writer resolves the comments. If there is no improvement to make, leave the repository alone.

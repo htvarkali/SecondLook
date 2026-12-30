@@ -1,6 +1,10 @@
 # When does an early Hessian pay for itself?
 
-[Active image-classification study](extensions/PLAN.md) · [Research updates](https://github.com/htvarkali/curvature-research/issues/18)
+**Active study** · [When can a diagnostic repay its cost?](diagnostics/README.md) · [Prospective protocol](diagnostics/PROTOCOL.md) · [Five-part review](https://github.com/htvarkali/curvature-research/issues/26) · [Working manuscript](diagnostics/manuscript/README.md)
+
+The follow-up tests whether an early diagnostic could save 15% even with perfect information, then compares paying for curvature against training to the next monitor. It separates an uncertainty calculation, a timing argument, two policy comparisons and an external data audit. The links below preserve the earlier studies.
+
+[First image-classification study](extensions/PLAN.md) · [Research updates](https://github.com/htvarkali/curvature-research/issues/18)
 
 [Read the paper](paper/main.pdf) · [Protocol](notes/experiment-plan.md) · [Paired results](results/study/contrasts.csv) · [Reproduce](#reproduce) · [Review log](https://github.com/htvarkali/curvature-research/issues/4)
 

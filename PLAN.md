@@ -1,6 +1,12 @@
 # Curvature research
 
-## Active follow-up on image classifiers
+## Active study on the cost of information
+
+[Full plan](diagnostics/README.md) · [Review and decisions](https://github.com/htvarkali/curvature-research/issues/26) · [Exact protocol](diagnostics/PROTOCOL.md) · [Working manuscript](diagnostics/manuscript/README.md)
+
+The five investigations cover statistical feasibility with an uncertain baseline, timing, paying versus training, selective measurement and external transfer. The pre-evaluation design and fitted rules require two reviews of one revision. The plan authorizes only the fixed wave-2 evaluation after both approvals. Keep prior evidence immutable and treat its reuse as exploratory. Report disappointing comparisons, gaps in the public logs and limits of the cost model. This is a practice study with no submission step.
+
+## Earlier follow-up on image classifiers
 
 [Five-extension plan](extensions/PLAN.md) · [Live checkpoint](https://github.com/htvarkali/curvature-research/issues/18) · [Scientific review](https://github.com/htvarkali/curvature-research/issues/24)
 
