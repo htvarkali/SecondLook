@@ -1,0 +1,29 @@
+# Does the residual result survive strong fixed-order controls?
+
+**Status.** A prospective replication motivated by [eight exploratory starts per task](../readcost/FINDINGS.md). Those observations suggested a substantial gain over full validation. A development-selected fixed order may capture most of that gain. Keep this question separate from the earlier plain CNN failure. No reuse of timed seeds and no adaptation to incoming results. No starts until two reviewers approve this design and its frozen implementation.
+
+## Claims and rivals
+
+1. We predict at least a 5% reduction in wall time per verified hit against optimized full late on **both tasks**. For each task require at least 18/36 hits under full, no integrity conflict in either task, exactly matched success, first stopping update and secondary correct count on every paired full and joint start, at least 5% lower total time per hit, and a strictly positive lower interval endpoint. Any undefined comparison fails. A miss by joint cannot pass the matched-stopping rule. The rival is that the earlier gain reflected a small, unusually favorable sample.
+2. We predict that the stricter added-value criterion will fail. In addition to a primary pass, joint must have matched outcomes and a strictly positive lower endpoint against **each** of fixed, pair and flexible on each task. These form a single conjunction. Report failures of each contrast and keep all other comparisons descriptive. In particular adaptive versus flexible holds the rejection envelope fixed and helps isolate the choice of next length. A joint advantage alone does not isolate that mechanism.
+
+## Cohort
+
+Run one new 432-attempt session on the same Apple MPS device. Reuse [training and measurement](../readcost/PROTOCOL.md) without changing inputs, targets or starts. Only the residual architecture is timed. No gradient or optimizer changes. All six policies get identical initialization and batch indices within a seed, the same grid of monitoring steps and 6,000 validation examples. A full verification is required for success. Every failure pays through update 240. The clock includes training, permutation for screens, inference, reads, decisions and waits. Offline fitting, shared loading, warm-up, terminal audit and file access stay outside. Record them separately where available. Warm the same batch lengths and tails as the first study, using synthetic inputs only.
+
+* Full is the fused optimized late control.
+* Fixed, adaptive and joint are the [unchanged published policies](../readcost/policies.json). Fixed uses the original development winner on each task. The earlier 2,048-mask evaluation stays closed.
+* Pair implements the earlier two-look rule. At 2,560 images reject up to 181 or 37 correct on CIFAR or Tiny respectively. Buy a look at 4,096 only through 201 or 44. At that look reject up to 305 or 64. Finish otherwise. The full two-cutoff crossing event covers all rejections.
+* Flexible selects the best fixed order with optional stopping inside the original envelope. [Build](build_extra.py) from the same six development trajectories per task. The fee is 250 and penalty 6,000. The selected mask is 2000 in each component on each task. The [extra tables](extra.json) are frozen before review. Their crossing budgets and the prior [1% first-hit guarantee](../readcost/CAP.md) require uniform order independent of the latent predictions, including invariance to reordering. Check every observed overlap, matched terminal state and first hit. The guarantee is per policy on one first hit.
+
+For i from 0 to 35 alternate task d in {0,1} starting with i modulo two. Seed = 731000 + 1000d + i. Use PCG64(71100 + 100d + floor(i/6)), draw a permutation of arm indices in the order full, fixed, adaptive, joint, pair, flexible, then a permutation of shifts. Apply shift number i modulo six to (0,1,5,2,4,3) modulo six, then map to arms through the first permutation. Each arm occupies every position and each ordered within-start adjacency occurs once per six-start block. Use the prior per-seed streams for the screen permutation and component draw. Flush and hash every run. A partial session must be preserved and inspected, with no resets, replacements or additional draws.
+
+## Analysis
+
+Divide the total time across all starts by the number of hits separately for each arm. Define saving as 100 × (1 − candidate cost / reference cost). Resample the 36 ascending seeds as paired units with replacement 20,000 times using PCG64(72100 + d), sharing draws across contrasts. Use the 250th and 19,750th savings in ascending order for nominal pointwise 97.5% intervals. Count undefined draws as negative infinity. These intervals describe variation across starts conditional on this machine, image split and selected architecture. They cannot account for time drift, selection of this follow-up or variation across panels and hardware.
+
+Run [receipt replay](replay_residual.py) twice before two independent release reviews. Preserve all trials and report both criteria, outcome differences and rejected passing checks. Stop after this cohort. Do not enlarge the sample for significance. A new research question should address higher targets or transfer beyond this device.
+
+## Reproduction
+
+From the repository root with the [existing environment](../readcost/README.md), set `PYTHONPATH=replicate:readcost:syncstudy:late:trial:crossings` and the existing thread controls. Use `python -B -m unittest discover -s replicate -q` for synthetic tests. Rebuild the extra tables with `python -B replicate/build_extra.py . /tmp/extra-rebuilt.json` into a fresh path and compare with extra.json. The local coordinator runs [run_residual.py](run_residual.py) against the already available datasets after review. Once results are released, run `python -B replicate/replay_residual.py --out /tmp/residual-replay` into a new folder. Compare REPORT.md and analysis.json byte for byte.
