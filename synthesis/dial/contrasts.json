@@ -1,0 +1,46 @@
+{
+  "scope": "Descriptive post hoc. Ratios of total time with paired starts within streams.",
+  "whole_loop_adaptive_vs_single": {
+    "plain-noisy100": {
+      "percent": 0.6565027884624874,
+      "lower": -0.8229488714027583,
+      "upper": 2.323052705861631
+    },
+    "plain-tiny200": {
+      "percent": 1.6944975302981446,
+      "lower": 0.45963591874241067,
+      "upper": 2.8932605676832126
+    },
+    "residual-noisy100": {
+      "percent": 2.548495786454663,
+      "lower": 1.2879087064829708,
+      "upper": 3.7476044202796572
+    },
+    "residual-tiny200": {
+      "percent": 5.283520116041007,
+      "lower": 2.9128191870646094,
+      "upper": 7.047454224232766
+    }
+  },
+  "cells": 28,
+  "adaptive_faster_than_single": 22,
+  "percent_of_full": {
+    "single": 80.35535731577252,
+    "adaptive": 74.75580300557966,
+    "imageonly": 80.88460351450783
+  },
+  "passing_checks": 822,
+  "passing_checks_rejected_by_any_arm": 2,
+  "misses_by_arm": {
+    "single": 1,
+    "adaptive": 2,
+    "imageonly": 1
+  },
+  "median_absolute_points": {
+    "count_shift": 2.3558411066241063,
+    "price_error": 1.4450151068077755
+  },
+  "chunk_means_moving_over_ten_percent": 43,
+  "maximum_absolute_chunk_change": 0.698391913331218,
+  "settings_with_any_price_moving_over_ten_percent": 10
+}

@@ -1,0 +1,147 @@
+cell                               rho  sign    cautious  arm        predicted [95%]          measured [95%]           price  shift
+quarter|plain-noisy100            1.16  full    abstain   single       -2.2 [ -12.9,   8.1]   -11.2 [ -15.2,  -7.1]   -6.7   -2.3 DRIFT>10%
+quarter|plain-noisy100            1.16  full    abstain   adaptive     -2.0 [ -12.9,   8.2]   -11.4 [ -15.2,  -7.5]   -7.3   -2.1 DRIFT>10%
+quarter|plain-noisy100            1.16  full    abstain   imageonly    -6.9 [ -16.4,   2.1]   -10.5 [ -14.5,  -6.4]   -2.3   -1.3 DRIFT>10%
+quarter|plain-tiny200             0.95  screen  abstain   single        1.0 [  -6.0,   7.8]     0.5 [  -3.0,   3.9]   -1.4    1.0 DRIFT>10%
+quarter|plain-tiny200             0.95  screen  abstain   adaptive      0.4 [  -6.8,   7.2]    -0.2 [  -3.8,   3.4]   -2.1    1.5 DRIFT>10%
+quarter|plain-tiny200             0.95  screen  abstain   imageonly    -4.7 [ -15.3,   4.7]     0.8 [  -3.6,   5.3]    4.4    1.1 DRIFT>10%
+quarter|residual-noisy100         0.48  screen  screen    single       21.2 [   8.7,  32.9]    17.3 [  12.1,  22.4]   -0.1   -3.7 DRIFT>10%
+quarter|residual-noisy100         0.48  screen  screen    adaptive     24.0 [   6.2,  41.0]    13.0 [   6.8,  19.2]   -4.6   -6.3 DRIFT>10%
+quarter|residual-noisy100         0.48  screen  screen    imageonly    20.0 [   3.9,  34.3]    15.5 [   9.7,  21.2]    1.3   -5.8 DRIFT>10%
+quarter|residual-tiny200          0.56  screen  screen    single       16.1 [   5.8,  25.6]    20.2 [  15.3,  25.0]   -1.4    5.5 DRIFT>10%
+quarter|residual-tiny200          0.56  screen  screen    adaptive     16.8 [   6.3,  26.3]    22.6 [  17.6,  27.4]   -1.0    6.8 DRIFT>10%
+quarter|residual-tiny200          0.56  screen  screen    imageonly    16.1 [   5.9,  25.9]    20.6 [  15.4,  25.8]   -1.0    5.5 DRIFT>10%
+half|plain-noisy100               0.70  screen  abstain   single        3.7 [  -2.4,   9.7]     1.2 [  -2.9,   5.4]   -5.7    3.2 DRIFT>10%
+half|plain-noisy100               0.70  screen  abstain   adaptive      4.4 [  -2.1,  10.4]     1.0 [  -3.3,   5.4]   -6.3    2.9 DRIFT>10%
+half|plain-noisy100               0.70  screen  abstain   imageonly     3.7 [  -2.5,   9.7]     0.2 [  -4.0,   4.5]   -6.7    3.2 DRIFT>10%
+half|plain-tiny200                0.60  screen  screen    single        8.4 [   1.0,  14.6]     8.9 [   5.0,  12.7]   -0.5    1.0 DRIFT>10%
+half|plain-tiny200                0.60  screen  screen    adaptive      8.1 [   1.1,  14.2]     7.0 [   2.9,  11.1]   -1.3    0.3 DRIFT>10%
+half|plain-tiny200                0.60  screen  screen    imageonly     8.4 [   1.1,  14.7]     9.1 [   5.2,  12.9]   -0.3    1.0 DRIFT>10%
+half|residual-noisy100            0.24  screen  screen    single       27.1 [  18.4,  36.1]    23.1 [  18.8,  27.5]   -4.6    0.6 DRIFT>10%
+half|residual-noisy100            0.24  screen  screen    adaptive     33.5 [  17.2,  49.9]    25.8 [  19.6,  32.3]   -7.1   -0.6 DRIFT>10%
+half|residual-noisy100            0.24  screen  screen    imageonly    25.2 [  10.9,  39.5]    25.0 [  19.4,  30.7]    0.7   -0.9 DRIFT>10%
+half|residual-tiny200             0.40  screen  screen    single       21.3 [  11.7,  30.4]    22.1 [  17.2,  27.0]   -1.3    2.1 DRIFT>10%
+half|residual-tiny200             0.40  screen  screen    adaptive     25.6 [  15.6,  34.5]    23.7 [  18.3,  28.8]   -3.7    1.8 DRIFT>10%
+half|residual-tiny200             0.40  screen  screen    imageonly    21.3 [  11.8,  30.3]    22.7 [  17.7,  27.5]   -0.7    2.1 DRIFT>10%
+plain|plain-noisy100              0.33  screen  screen    single        7.3 [   1.5,  12.7]     4.0 [  -0.1,   8.3]   -5.9    2.7 DRIFT>10%
+plain|plain-noisy100              0.33  screen  screen    adaptive      9.0 [   3.2,  14.8]     6.2 [   2.1,  10.2]   -6.2    3.4 DRIFT>10%
+plain|plain-noisy100              0.33  screen  screen    imageonly     3.9 [  -1.9,   9.2]     3.8 [  -0.2,   7.8]   -3.1    3.0 DRIFT>10%
+plain|plain-tiny200               0.48  screen  screen    single       10.6 [   3.4,  16.7]    10.0 [   6.4,  13.6]    0.4   -1.1
+plain|plain-tiny200               0.48  screen  screen    adaptive     11.9 [   4.1,  18.7]     6.9 [   1.7,  11.7]   -2.6   -2.5
+plain|plain-tiny200               0.48  screen  screen    imageonly    10.6 [   3.3,  16.5]    10.5 [   6.9,  14.0]    0.9   -1.1
+plain|residual-noisy100           0.10  screen  screen    single       33.7 [  20.8,  46.3]    25.5 [  20.1,  30.9]   -4.5   -3.7 DRIFT>10%
+plain|residual-noisy100           0.10  screen  screen    adaptive     38.4 [  23.0,  53.3]    29.2 [  23.7,  34.7]   -5.2   -4.0 DRIFT>10%
+plain|residual-noisy100           0.10  screen  screen    imageonly    33.7 [  21.1,  46.4]    25.4 [  20.0,  30.8]   -4.7   -3.7 DRIFT>10%
+plain|residual-tiny200            0.37  screen  screen    single       22.7 [  12.4,  31.1]    28.7 [  24.0,  33.4]    2.4    3.7
+plain|residual-tiny200            0.37  screen  screen    adaptive     27.3 [  17.3,  36.7]    31.6 [  26.5,  36.7]    0.7    3.6
+plain|residual-tiny200            0.37  screen  screen    imageonly    22.7 [  12.4,  31.3]    28.2 [  23.1,  33.3]    1.9    3.7
+residual|plain-noisy100           0.59  screen  abstain   single        4.9 [  -0.4,  10.6]     7.9 [   4.3,  11.6]    0.6    2.4 DRIFT>10%
+residual|plain-noisy100           0.59  screen  abstain   adaptive      7.1 [   1.4,  13.4]    10.7 [   6.6,  14.9]   -0.5    4.1 DRIFT>10%
+residual|plain-noisy100           0.59  screen  abstain   imageonly     4.9 [  -0.4,  10.5]     8.3 [   4.8,  12.0]    1.1    2.4 DRIFT>10%
+residual|plain-tiny200            0.33  screen  screen    single       13.2 [   6.9,  18.9]    12.4 [   9.2,  15.9]   -0.1   -0.7 DRIFT>10%
+residual|plain-tiny200            0.33  screen  screen    adaptive     17.0 [   8.5,  24.7]    12.9 [   8.7,  17.4]   -1.4   -2.6 DRIFT>10%
+residual|plain-tiny200            0.33  screen  screen    imageonly    13.2 [   6.8,  18.9]    12.8 [   9.5,  16.3]    0.3   -0.7 DRIFT>10%
+residual|residual-noisy100        0.17  screen  screen    single       32.7 [  19.3,  45.2]    24.9 [  19.8,  30.2]    0.3   -8.1 DRIFT>10%
+residual|residual-noisy100        0.17  screen  screen    adaptive     41.4 [  25.8,  56.7]    31.0 [  25.4,  36.7]   -1.8   -8.7 DRIFT>10%
+residual|residual-noisy100        0.17  screen  screen    imageonly    32.7 [  19.6,  45.4]    24.5 [  19.3,  29.9]   -0.0   -8.1 DRIFT>10%
+residual|residual-tiny200         0.19  screen  screen    single       26.9 [  18.2,  35.1]    29.0 [  24.3,  33.6]   -0.3    2.3 DRIFT>10%
+residual|residual-tiny200         0.19  screen  screen    adaptive     33.8 [  23.9,  43.0]    33.5 [  28.4,  38.4]   -2.4    2.1 DRIFT>10%
+residual|residual-tiny200         0.19  screen  screen    imageonly    26.9 [  18.4,  35.2]    28.7 [  23.9,  33.3]   -0.6    2.3 DRIFT>10%
+wide|plain-noisy100               0.14  screen  screen    single        9.7 [   4.8,  14.6]    10.8 [   7.4,  14.3]   -0.3    1.4
+wide|plain-noisy100               0.14  screen  screen    adaptive     13.7 [   8.1,  19.2]    13.0 [   9.6,  16.5]   -2.0    1.3
+wide|plain-noisy100               0.14  screen  screen    imageonly     9.7 [   4.8,  14.6]    10.9 [   7.6,  14.4]   -0.1    1.4
+wide|plain-tiny200                0.09  screen  screen    single       16.5 [  10.6,  21.7]    16.7 [  13.4,  20.0]   -0.4    0.6
+wide|plain-tiny200                0.09  screen  screen    adaptive     22.2 [  13.4,  29.9]    22.0 [  17.3,  26.6]   -1.2    1.0
+wide|plain-tiny200                0.09  screen  screen    imageonly    16.5 [  10.5,  21.6]    16.7 [  13.4,  19.9]   -0.5    0.6
+wide|residual-noisy100            0.07  screen  screen    single       35.4 [  23.3,  48.3]    33.7 [  28.6,  38.7]    0.3   -2.0
+wide|residual-noisy100            0.07  screen  screen    adaptive     46.4 [  32.8,  60.6]    43.0 [  37.9,  48.2]   -1.5   -1.9
+wide|residual-noisy100            0.07  screen  screen    imageonly    35.4 [  23.0,  48.2]    33.6 [  28.5,  38.6]    0.2   -2.0
+wide|residual-tiny200             0.06  screen  screen    single       30.5 [  21.7,  38.1]    35.3 [  31.0,  39.5]   -0.0    4.8
+wide|residual-tiny200             0.06  screen  screen    adaptive     38.6 [  29.0,  46.9]    43.4 [  39.0,  47.6]   -0.6    5.4
+wide|residual-tiny200             0.06  screen  screen    imageonly    30.5 [  21.9,  37.9]    35.3 [  30.9,  39.4]   -0.1    4.8
+cpu-quarter|plain-noisy100       -0.13  screen  screen    single       12.4 [   1.5,  22.2]    18.1 [  13.3,  22.8]    3.5    2.2 DRIFT>10%
+cpu-quarter|plain-noisy100       -0.13  screen  screen    adaptive     13.7 [   2.9,  23.8]    21.8 [  17.7,  26.1]    4.7    3.4 DRIFT>10%
+cpu-quarter|plain-noisy100       -0.13  screen  screen    imageonly    12.4 [   1.6,  22.3]    18.7 [  14.5,  23.0]    4.1    2.2 DRIFT>10%
+cpu-quarter|plain-tiny200         0.05  screen  screen    single       15.2 [   3.6,  26.2]    21.0 [  17.4,  24.7]    5.6    0.3 DRIFT>10%
+cpu-quarter|plain-tiny200         0.05  screen  screen    adaptive     17.8 [   4.7,  29.0]    22.9 [  18.6,  27.2]    6.4   -1.4 DRIFT>10%
+cpu-quarter|plain-tiny200         0.05  screen  screen    imageonly    15.2 [   3.3,  26.0]    21.1 [  17.5,  24.8]    5.6    0.3 DRIFT>10%
+cpu-quarter|residual-noisy100    -0.05  screen  screen    single       33.1 [  21.5,  44.3]    36.0 [  32.2,  39.6]    1.1    1.7 DRIFT>10%
+cpu-quarter|residual-noisy100    -0.05  screen  screen    adaptive     44.3 [  26.0,  60.7]    46.1 [  39.6,  52.0]    2.5   -0.7 DRIFT>10%
+cpu-quarter|residual-noisy100    -0.05  screen  screen    imageonly    29.0 [  12.2,  44.3]    41.0 [  35.9,  46.0]   10.1    1.9 DRIFT>10%
+cpu-quarter|residual-tiny200      0.16  screen  screen    single       27.1 [  15.2,  37.5]    37.0 [  32.4,  41.5]    7.3    2.6 DRIFT>10%
+cpu-quarter|residual-tiny200      0.16  screen  screen    adaptive     33.9 [  21.0,  45.0]    43.3 [  38.6,  47.8]    5.5    3.8 DRIFT>10%
+cpu-quarter|residual-tiny200      0.16  screen  screen    imageonly    27.1 [  15.0,  37.7]    37.6 [  33.0,  42.1]    7.8    2.6 DRIFT>10%
+vit|plain-noisy100               -0.74  screen  screen    single       17.2 [  12.0,  22.5]    17.4 [  13.7,  21.2]    0.7   -0.5
+vit|plain-noisy100               -0.74  screen  screen    adaptive     38.5 [  34.2,  42.6]    42.6 [  40.1,  45.3]    2.2    1.9
+vit|plain-noisy100               -0.74  screen  screen    imageonly     7.9 [   3.1,  12.6]     9.8 [   6.3,  13.5]   -1.1    2.9
+vit|plain-tiny200                -0.69  screen  screen    single       23.9 [  17.7,  30.5]    19.2 [  15.4,  23.1]   -0.8   -3.9 DRIFT>10%
+vit|plain-tiny200                -0.69  screen  screen    adaptive     45.8 [  40.5,  50.9]    44.7 [  41.9,  47.5]    1.5   -2.6 DRIFT>10%
+vit|plain-tiny200                -0.69  screen  screen    imageonly    16.1 [   9.9,  22.1]    12.1 [   9.0,  15.3]   -1.4   -2.6 DRIFT>10%
+vit|residual-noisy100            -0.19  screen  screen    single       45.9 [  33.2,  58.4]    41.8 [  36.4,  47.2]    0.9   -5.0
+vit|residual-noisy100            -0.19  screen  screen    adaptive     62.2 [  51.8,  72.7]    60.5 [  57.1,  63.9]    1.3   -3.0
+vit|residual-noisy100            -0.19  screen  screen    imageonly    45.9 [  33.3,  58.4]    42.3 [  37.1,  47.5]    1.4   -5.0
+vit|residual-tiny200             -0.34  screen  screen    single       38.4 [  29.3,  47.1]    38.5 [  33.3,  43.8]   -0.4    0.5 DRIFT>10%
+vit|residual-tiny200             -0.34  screen  screen    adaptive     56.2 [  50.4,  61.8]    60.0 [  57.3,  62.8]    1.1    2.7 DRIFT>10%
+vit|residual-tiny200             -0.34  screen  screen    imageonly    30.0 [  21.4,  38.1]    30.6 [  25.9,  35.2]   -2.1    2.6 DRIFT>10%
+
+P1: {"pairs":49,"predicted_lose":0,"predicted_save":49,"agree":49,"informative":false,"met":true}
+P2: {"pairs":56,"slope":1.002636131196881,"median_abs_error":3.6913515988226115,"met":false}
+P3: {"sign_rule_percent_of_full":79.95551253186024,"cautious_rule_percent_of_full":80.29857704930234,"alternatives":{"always_single":80.35535731577254,"always_imageonly":80.88460351450783,"never":100.0},"met":true}
+L1: {"streams":2,"met":true}
+L2: {"streams":2,"met":true}
+
+replay plain-noisy100 (36 starts); saving against full, percent
+  full                         13.51 s     0.0 [   0.0,   0.0]  price transfer    0.0 [   0.0,   0.0]  misses 0
+  single                       13.20 s     2.3 [   0.4,   4.1]  price transfer    1.6 [   0.8,   2.5]  misses 0
+  adaptive                     13.11 s     3.0 [   1.7,   4.2]  price transfer    2.0 [   1.1,   3.0]  misses 0
+  late_hindsight               13.35 s     1.2 [   0.2,   2.3]  price transfer    0.0 [   0.0,   0.0]  misses 0
+  late_prior                   13.50 s     0.1 [  -1.2,   1.4]  price transfer    0.0 [   0.0,   0.0]  misses 0
+  late_hindsight_adaptive      13.07 s     3.3 [   1.8,   4.7]  price transfer    2.0 [   1.1,   3.0]  misses 0
+  skipped_check_us: null
+  adaptive_minus_late_hindsight: {"total_us":-233086.0,"interval":[-416421.925,-49700.450000000026]}
+  late_hindsight_adaptive_minus_late_hindsight: {"total_us":-278000.0,"interval":[-484722.15,-76319.95000000001]}
+  late_prior_assumed_starts: 0
+  late_prior_pessimistic_saving: 0.09785802453192716
+
+replay plain-tiny200 (36 starts); saving against full, percent
+  full                         16.85 s     0.0 [   0.0,   0.0]  price transfer    0.0 [   0.0,   0.0]  misses 0
+  single                       15.98 s     5.1 [   3.2,   7.1]  price transfer    3.0 [   1.7,   4.2]  misses 0
+  adaptive                     15.71 s     6.7 [   4.7,   8.6]  price transfer    3.3 [   1.9,   4.7]  misses 0
+  late_hindsight               16.99 s    -0.8 [  -2.7,   0.7]  price transfer    0.0 [   0.0,   0.0]  misses 0
+  late_prior                   15.78 s     6.3 [   5.0,   7.7]  price transfer    4.7 [   4.0,   5.5]  misses 0
+  late_hindsight_adaptive      15.78 s     6.3 [   4.4,   8.1]  price transfer    3.3 [   1.9,   4.7]  misses 0
+  skipped_check_us: null
+  adaptive_minus_late_hindsight: {"total_us":-1274621.0,"interval":[-1773261.925,-808255.8500000001]}
+  late_hindsight_adaptive_minus_late_hindsight: {"total_us":-1204735.0,"interval":[-1687367.125,-770313.2250000001]}
+  late_prior_assumed_starts: 2
+  late_prior_pessimistic_saving: -2.195731489482333
+
+replay residual-noisy100 (36 starts); saving against full, percent
+  full                         38.81 s     0.0 [   0.0,   0.0]  price transfer    0.0 [   0.0,   0.0]  misses 0
+  single                       33.51 s    13.7 [  11.5,  15.9]  price transfer    9.2 [   7.4,  11.2]  misses 0
+  adaptive                     32.66 s    15.9 [  13.2,  18.5]  price transfer   11.9 [   9.6,  14.2]  misses 0
+  late_hindsight               34.81 s    10.3 [   9.3,  11.5]  price transfer    8.3 [   7.7,   9.0]  misses 0
+  late_prior                   29.82 s    23.2 [  21.6,  24.7]  price transfer   18.1 [  16.3,  19.8]  misses 0
+  late_hindsight_adaptive      31.21 s    19.6 [  17.4,  21.9]  price transfer   15.3 [  13.4,  17.3]  misses 0
+  skipped_check_us: {"value":55665.40277777778,"interval":[50601.82013888889,60824.237499999996],"skipped_checks":72}
+  adaptive_minus_late_hindsight: {"total_us":-2148384.0,"interval":[-3447471.025,-896720.8750000006]}
+  late_hindsight_adaptive_minus_late_hindsight: {"total_us":-3594052.0,"interval":[-4801192.525,-2496893.5250000004]}
+  late_prior_assumed_starts: 7
+  late_prior_pessimistic_saving: 14.827014793933223
+  L1: true
+  L2: true
+
+replay residual-tiny200 (36 starts); saving against full, percent
+  full                         53.46 s     0.0 [   0.0,   0.0]  price transfer    0.0 [   0.0,   0.0]  misses 0
+  single                       44.39 s    17.0 [  14.6,  19.2]  price transfer   13.0 [  11.0,  14.9]  misses 0
+  adaptive                     42.05 s    21.3 [  18.5,  24.0]  price transfer   16.4 [  14.1,  18.7]  misses 0
+  late_hindsight               45.84 s    14.3 [  12.4,  15.8]  price transfer   12.1 [  11.3,  13.0]  misses 0
+  late_prior                   41.72 s    22.0 [  21.3,  22.7]  price transfer   17.4 [  16.5,  18.4]  misses 0
+  late_hindsight_adaptive      38.45 s    28.1 [  26.2,  30.2]  price transfer   21.8 [  19.8,  23.9]  misses 0
+  skipped_check_us: {"value":52928.23611111111,"interval":[44922.95121527778,58481.86649305556],"skipped_checks":144}
+  adaptive_minus_late_hindsight: {"total_us":-3791517.0,"interval":[-5251851.3,-2315913.6250000005]}
+  late_hindsight_adaptive_minus_late_hindsight: {"total_us":-7387878.0,"interval":[-8839013.85,-6013732.125]}
+  late_prior_assumed_starts: 3
+  late_prior_pessimistic_saving: 17.628885044622113
+  L1: true
+  L2: true
