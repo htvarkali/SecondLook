@@ -1,4 +1,5 @@
 {
+  "https://cs.stanford.edu/~deepakn/assets/papers/dawnbench-sigops19.pdf": "Coleman, C. et al.: Analysis of DAWNBench, a Time-to-Accuracy Machine Learning Performance Benchmark. ACM SIGOPS Operating Systems Review (2019)",
   "https://docs.pytest.org/en/6.2.x/_modules/_pytest/cacheprovider.html": "pytest development team: Cache provider implementation. pytest 6.2.x documentation",
   "https://docs.pytest.org/en/6.2.x/usage.html": "pytest development team: Usage and Invocations. pytest 6.2.x documentation",
   "https://proceedings.mlr.press/v162/gergatsouli22a.html": "Gergatsouli, E., Tzamos, C.: Online Learning for Min Sum Set Cover and Pandora’s Box. Proceedings of Machine Learning Research 162, 7382–7403 (2022)",
@@ -21,6 +22,7 @@
   "https://matthewhammer.org/adapton/adapton-pldi2014.pdf": "Hammer, M. A., Phang, K. Y., Hicks, M., Foster, J. S.: Adapton: Composable, Demand-Driven Incremental Computation. PLDI (2014)",
   "https://graphics.stanford.edu/~comba/papers/socg.pdf": "Basch, J., Comba, J., Guibas, L. J., Hershberger, J., Silverstein, C. D., Zhang, L.: Kinetic Data Structures: Animating Proofs Through Time",
   "https://cse.hkust.edu.hk/~dimitris/PAPERS/SIGMOD06-Topk.pdf": "Mouratidis, K., Bakiras, S., Papadias, D.: Continuous Monitoring of Top-k Queries over Sliding Windows. SIGMOD (2006)",
+  "https://arxiv.org/abs/cs/0504103": "Chrobak, M., Kenyon, C., Noga, J., Young, N.E.: Incremental Medians via Online Bidding (2005)",
   "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html": "TorchVision: ResNet-18 model and IMAGENET1K V1 weights",
   "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html": "TorchVision: ResNet-50 model and IMAGENET1K V2 weights",
   "https://www.cs.toronto.edu/~kriz/cifar.html": "Krizhevsky, A.: CIFAR-10 and CIFAR-100 datasets. University of Toronto",
@@ -28,6 +30,13 @@
   "https://arxiv.org/abs/1911.04623": "Wang, Y., Chao, W.-L., Weinberger, K. Q., van der Maaten, L.: SimpleShot: Revisiting Nearest-Neighbor Classification for Few-Shot Learning. arXiv:1911.04623 (2019)",
   "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones": "Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L., Parra, X.: Human Activity Recognition Using Smartphones. UCI Machine Learning Repository (2013). doi:10.24432/C54S4K",
   "https://archive.ics.uci.edu/dataset/54/isolet": "Cole, R., Fanty, M.: ISOLET. UCI Machine Learning Repository (1991). doi:10.24432/C51G69",
+  "https://proceedings.mlr.press/v162/irie22a.html": "Irie, K., Csordas, R., Schmidhuber, J.: The Dual Form of Neural Networks Revisited: Connecting Test Time Predictions to Training Patterns via Spotlights of Attention. Proceedings of Machine Learning Research 162, 9639–9659 (2022)",
+  "https://www.cs.ox.ac.uk/files/9131/sigmod2014-linview.pdf": "Nikolic, M., ElSeidy, M., Koch, C.: LINVIEW: Incremental View Maintenance for Complex Analytical Queries. ACM SIGMOD (2014)",
+  "https://arxiv.org/abs/2407.04620": "Sun, Y. et al.: Learning to (Learn at Test Time): RNNs with Expressive Hidden States. arXiv:2407.04620 (2024)",
+  "https://bmva-archive.org.uk/bmvc/2005/papers/224/paper.pdf": "Capel, D.: An Effective Bail-out Test for RANSAC Consensus Scoring. British Machine Vision Conference (2005)",
+  "https://www.cs.ubc.ca/labs/algorithms/Projects/ParamILS/papers/09-JAIR-ParamILS.pdf": "Hutter, F., Hoos, H.H., Leyton-Brown, K., Stutzle, T.: ParamILS: An Automatic Algorithm Configuration Framework. Journal of Artificial Intelligence Research 36, 267–306 (2009)",
+  "https://arxiv.org/abs/1503.01281": "Brandenberg, R., Huber, M., Silbernagl, M.: The Summed Start-up Costs in a Unit Commitment Problem. arXiv:1503.01281 (2015)",
+  "https://arxiv.org/abs/1902.05520": "Pinelis, I.: Generalized semimodularity: order statistics. arXiv:1902.05520 (2019)",
   "https://arxiv.org/pdf/2607.08522#page=8": "Arviv, O., Greenewald, K., Perlitz, Y., Mulian, H., Shmueli-Scheuer, M., Choshen, L.: Stop Guessing When to Stop Testing: Efficient Model Evaluation with Just Enough Data. arXiv:2607.08522 (2026)",
   "https://proceedings.mlr.press/v335/vossler26a.html": "Vossler, P., Xia, F., Feng, J.: STAVAT: Stratified Anytime-Valid Atom Sampling for LLM Tier Placement. Proceedings of Machine Learning Research 335, 515–526 (2026)",
   "https://arxiv.org/abs/2202.12510": "Zhuang, S., Zuccon, G.: Asyncval: A Toolkit for Asynchronously Validating Dense Retriever Checkpoints during Training. arXiv:2202.12510 (2022)",
@@ -75,5 +84,8 @@
   "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2017.14": "Garofalakis, M., Samoladas, V.: Distributed Query Monitoring through Convex Analysis: Towards Composable Safe Zones. ICDT (2017)",
   "https://arxiv.org/abs/2108.04422": "McMahan, J.: A D-competitive algorithm for the Multilevel Aggregation Problem with Deadlines. arXiv:2108.04422 (2021)",
   "https://arxiv.org/pdf/1606.08354#page=8": "Fife, T., Oxley, J.: Laminar Matroids. arXiv:1606.08354 (2016)",
-  "https://arxiv.org/pdf/0712.3507#page=10": "Kahn, J., Neiman, M.: Negative correlation and log-concavity. Lemma 23 and following discussion. arXiv:0712.3507 (2007)"
+  "https://arxiv.org/pdf/0712.3507#page=10": "Kahn, J., Neiman, M.: Negative correlation and log-concavity. Lemma 23 and following discussion. arXiv:0712.3507 (2007)",
+  "https://arxiv.org/abs/1108.0687": "Pemantle, R., Peres, Y.: Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures. arXiv:1108.0687 (2011)",
+  "https://doi.org/10.1016/j.ipl.2010.03.016": "Epstein, L., Levin, A.: Randomized algorithms for online bounded bidding. Information Processing Letters (2010)",
+  "https://doi.org/10.4230/LIPIcs.ICALP.2026.77": "Dinitz, M., Fineman, J., Umboh, S.W.: Learning-Augmented Online Algorithms for Nonclairvoyant Joint Replenishment Problem with Deadlines. ICALP, LIPIcs 374, Article 77 (2026)"
 }

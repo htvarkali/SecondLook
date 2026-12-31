@@ -25,7 +25,8 @@ PROOFS = ("PRICE.md", "PANELS.md", "SPENDING.md", "EVIDENCE.md",
           "boundary/MONOTONE.md", "scale/MOVE.md", "scale/REPAIR.md",
           "scale/BATCH.md", "retrieval/FIXED.md", "retrieval/SHARP.md", "retrieval/ORACLE.md",
           "sequential/UNIVERSAL.md", "sequential/LENGTHS.md", "sequential/EXPIRY.md",
-          "sequential/HIERARCHY.md", "sequential/MATROID.md")
+          "sequential/HIERARCHY.md", "sequential/MATROID.md",
+          "stream/SHARED.md", "stream/LEVELS.md")
 ESCAPE = {c: "\\" + c for c in "#%&_{}$"}
 ESCAPE.update({"~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
                "\\": r"\textbackslash{}", "−": r"\ensuremath{-}"})
@@ -45,7 +46,7 @@ exp sup inf lim le leq ge geq ne neq approx equiv sim simeq in notin subset
 subseteq substack setminus mid cap cup to mapsto implies iff cdot times pm mp Rightarrow
 left right lfloor rfloor lceil rceil lvert rvert big Big bigl Bigl bigr Bigr
 cdots ldots dots quad qquad longrightarrow infty hat bar overline underbrace overset
-liminf limsup downarrow varepsilon rm varphi kappa ln ast square widehat tag
+liminf limsup downarrow varepsilon rm varphi kappa ln ast square widehat tag partial supset varnothing displaystyle top star
 """.split())
 ESCAPE.update({"×": r"\ensuremath{\times}", "·": r"\ensuremath{\cdot}",
                "–": "--", "’": "'", "è": r"\`{e}", "ö": r'\"{o}'})

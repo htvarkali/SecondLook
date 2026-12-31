@@ -1,12 +1,35 @@
 # Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
-**[Paper with 24 technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
+**[Paper with 26 technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
 
 **SecondLook** asks which saves more work during model validation, adapting when to check or choosing which examples to inspect first. A failing checkpoint may be rejected early. Every reported success requires an exact certificate. The classification studies also require a full count on success.
 
 ### The main findings
 
-The main studies include **12,872 timed attempts** plus 2,400 repeated fits on a separate clock in classification, recommendation and prototype learning. The first part of the PDF presents the main article. The supplement and 24 technical appendices follow. This is an AI-assisted research draft without external peer review.
+The main studies include **16,184 timed attempts** plus 2,400 repeated fits on a separate clock in classification, recommendation and prototype learning. The first part of the PDF presents the main article. The supplement and 26 technical appendices follow. This is an AI-assisted research draft without external peer review.
+
+**Does screening still help when both layers learn?** On a quantized two-layer network, Window met our criteria in **three of six conditions on both CPUs**. It checks a prefix and refreshes cached preactivations with the minibatch updates since the preceding visit. Both layers train on every step. The clock includes setup, training, ranking and validation. The released sensor and speech inputs are prepared features.
+
+| Change in training time against the fastest of five exact alternatives | Apple M1 | AMD EPYC | Hits on each CPU |
+|---|---:|---:|---:|
+| Activity recognition, shuffled every step | 34.90% saved | 24.64% saved | 24/24 |
+| Spoken letters, shuffled every step | 22.96% saved | 9.98% saved | 23/24 |
+| Spoken letters, file order every step | 29.56% saved | 15.36% saved | 24/24 |
+| Activity recognition, shuffled every fourth step | 8.42% slower | 3.02% saved | 24/24 |
+| Spoken letters, shuffled every fourth step | 7.73% saved | 1.80% saved | 22/24 |
+| Activity recognition, file order every step | 38.96% saved | 18.71% saved | 0/24 |
+
+Neither fourth-step comparison cleared the size and uncertainty thresholds on both machines. In file-order activity recognition every attempt failed. **Starting validation later was faster in all 12 comparisons** and changed the same answer on both hosts, returning update 140 instead of 76. Across 20,736 paired full checks the two machines agreed on every correct count. Repeated seeds and datasets limit the independence of this hardware comparison.
+
+[Protocol and evidence](synthesis/stream/README.md) · [All control times and lower endpoints](synthesis/stream/TABLES.md) · [Linux replication](https://github.com/htvarkali/SecondLook/actions/runs/53045906576)
+
+**Would computing fewer products beat Window?** The [new order calculation](synthesis/stream/LOCALITY.md) gives the minimum multiplication count at fixed row demands for two refresh choices. A [separate NumPy replay](synthesis/stream/ACCOUNT.md) reproduced the original counts and exposed unnecessary rebuilds in Immediate. We then [registered two stricter controls](synthesis/stream/FLOOR.md) that attain the minimum for their inspection orders. In **1,296 fresh-seed M1 attempts**, Window beat the fastest of seven exact controls by **34.24%** on shuffled activity data, **21.13%** on shuffled speech and **31.18%** on file-order speech. All three checked every step. No other condition met the criteria. Delay still took less time in every condition, changing one answer from step 72 to 80.
+
+At fixed row order on shuffled activity data, Window did 15.53% more validation multiplications than Demand but used 45.39% less training time. Inspecting every fourth step erased the advantage. See [the complete follow-up](synthesis/stream/STRESS.md) and [related optimization results](synthesis/stream/LOCAL_PRIOR.md). The new controls have been timed on one CPU.
+
+**What can any rule guarantee?** In the full-snapshot model, even with a known update calendar, worst-case cost relative to certified hindsight is at least **1.754877… for deterministic rules** and **√2 for zero-error randomized rules**. The best upper bound proved here is two. The model excludes observing gradients. Separately, a policy for two levels of private savings gives the exact inspection value when groups can each use at most one shared miss. Selected implications have Lean kernel checks. The complete theorems and claims of originality still need outside review.
+
+[Chained deadlines](synthesis/stream/SHARED.md#3-chaining-snapshot-deadlines) · [Two-level proof](synthesis/stream/LEVELS.md) · [Solver](synthesis/stream/GROUPS.md) · [Formal checks](synthesis/stream/proofs/README.md) · [External review questions](synthesis/stream/REVIEW.md)
 
 **What survived the cost of extracting features?** On fresh image panels with 600 training jobs sharing one ResNet-18 extraction per corpus, Segment saved **6.76% on CIFAR-100** and **7.88% on Tiny ImageNet** against the fastest of four measured exact controls. Each corpus mixed fixed and variable runs with shuffled streams. This is a specific reuse workload on one M1. In separate uninterrupted sessions with independent preparation, Segment was 15.17% faster on CIFAR-100 and 2.37% slower on Tiny ImageNet. Each method ran once per corpus. LateBlock was faster but changed 435 of 1,200 first crossings.
 

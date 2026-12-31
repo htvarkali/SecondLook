@@ -1,6 +1,12 @@
 # Choosing when to pay for validation
 
-## The next decisive comparison
+## Which first crossings justify the extra compute?
+
+[Training both layers](stream/README.md) on recorded data gave the same three qualifying gains on both hosts. Delay was faster everywhere and missed the same first pass at update 76 on each host. Its later model passed at 140. An [additional M1 study](stream/STRESS.md) included controls minimizing validation multiplications and replicated all three wins. Delay still took less time and returned 80 instead of 72 on one new start. The [gap between minimum arithmetic and time](stream/ACCOUNT.md) suggests separating matrix dimensions, dispatch costs and memory traffic. A useful new study would select a workload in which the first crossing changes a real decision. Specify the loss of a late model before inspecting the traces. Compare exact screening with delayed versions of the same policy and a full recomputation in the native precision of the application. Account for development, input preparation and deployment overhead. Keep these two panels as development evidence. The new measurements do not establish benefits on an unquantized deep network or a GPU.
+
+The [shared-allowance results](stream/LEVELS.md) leave open whether the optimal deletion bound is always attainable with three or more levels of private guarantees. The [calendar construction](stream/SHARED.md#3-chaining-snapshot-deadlines) leaves a gap to two. [Independent review questions](stream/REVIEW.md) separate the written proofs, executable checks and actual scope of formal verification.
+
+## Earlier frozen-feature comparisons
 
 The [endpoint experiment](sequential/SEGMENTS.md) beat every tested exact control on both repeated-update orders and neither corpus under shuffling. It failed to transfer to [file order](sequential/TRANSFER.md). The activity results identify a concrete failure mode. Segment paid to prepare a full batch before finding the first run unsafe. A new comparison should test checking that first bound before speculation, include a control specialized for same-class runs, and require a benefit after feature preparation on a genuinely reused production workload. Freeze the rule and the reuse horizon before timing it on a different machine. The [600-episode check](sequential/COSTS.md) then tested a fixed mixture with feature preparation charged once. The separate archive-to-answer clocks have one observation per method and corpus. Replication on another host and a workload mix fixed by external usage remain open. The old panels are now development evidence.
 
