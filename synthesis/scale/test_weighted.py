@@ -118,6 +118,20 @@ class WeightedRepairTest(unittest.TestCase):
         self.assertEqual(probs, [Fraction(i, 11) for i in (2, 3, 6)])
         self.assertLess(value, 1 + 2 * 3)
 
+    def test_sharp_old_first_bound(self):
+        for k in range(1,14):
+            for m in range(14):
+                for d in range(min(k,m)+1):
+                    for a,b in ((1,1),(2,7),(7,2),(1,1000),(1000,1)):
+                        value,_ = mixture(k,m,d,a,b)
+                        gap = k*a + Fraction(b*d*(m+1),d+1) - value
+                        bound = Fraction(d*max(a,b),k+1)
+                        self.assertLessEqual(0,gap)
+                        self.assertLessEqual(gap,bound)
+                        self.assertLess(bound,max(a,b))
+                        if a==b and d==min(k,m):
+                            self.assertEqual(gap,bound)
+
     def test_extreme_price_ratios_and_large_groups(self):
         for k, m in ((1, 100), (50, 50), (21, 126), (199, 36)):
             for old, outside in ((1, 1000), (1, 1), (1000, 1)):

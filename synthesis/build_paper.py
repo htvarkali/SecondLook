@@ -184,7 +184,12 @@ def render_blocks(body, *, appendix=None):
                 continue
             if caption and not block.startswith("|"):
                 raise ValueError("Expected a table immediately after its caption")
-            if block.startswith("**Table "):
+            if block == "## Supplementary analyses":
+                yield r"""\clearpage\section*{Supplementary analyses}
+\setcounter{section}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theHsection}{supplement.\arabic{section}}"""
+            elif block.startswith("**Table "):
                 table_number += 1
                 prefix = f"**Table {table_number}.** "
                 if not block.startswith(prefix):
@@ -213,7 +218,7 @@ def render_blocks(body, *, appendix=None):
             elif block.startswith(("## ", "### ")):
                 level, label = block.split(" ", 1)
                 kind = "section" if level == "##" and not appendix else "subsection"
-                label = re.sub(r"^[0-9]+\. ", "", label)
+                label = re.sub(r"^S?[0-9]+\. ", "", label)
                 reserve = 7 if kind == "section" else 5
                 yield rf"\par\Needspace{{{reserve}\baselineskip}}\{kind}{{{inline(label)}}}"
             else:

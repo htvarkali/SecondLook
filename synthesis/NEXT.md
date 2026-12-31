@@ -1,10 +1,16 @@
 # Choosing when to pay for validation
 
+## A dense-network check is complete
+
+The [Covertype test](dense/REPORT.md) added a dense network and deployed a batched version of the quota policy. Neither prospective comparison passed. All nine repeated failures exceeded the proposed cap on old errors becoming correct, and the [coupled replay](dense/exposure.py) showed the same purchases at every post-anchor check. Keep this evaluation closed.
+
+The next informative experiment needs a new setting with many actual transitions between failed checks, a meaningful later target and sufficient pilot evidence that the compared methods change purchased work. A workload with nearly all first passes at the anchor has little power to test repair. Preserve any failure of those pilot conditions. Estimate an upper prediction limit for turnover on separate starts and specify the response to cap violations before evaluation. Compare the ranking against Fixed, Uniform and a fully tuned delayed schedule with every acquisition cost charged. A different group should independently check the proof and the training pipeline.
+
 ## The two-processor test is closed
 
 [Move](scale/REPORT.md) beat Full and Uniform in four of four comparisons and cleared every control in zero. The ranking and the need to hit the original checkpoint are consequential. Permuting a few more items within already purchased chunks rarely was. The [mathematical comparison](scale/REPAIR.md) and [batch costs](scale/BATCH.md) delimit what these results mean.
 
-The next useful test needs a new workload with substantial dense computation. Choose a target and first-hit requirement for an application before selecting the panel. On development starts measure the [order bound](scale/MOVE.md) and the fraction of total time that validation occupies. If their product rules out worthwhile gains under common prices, retain Fixed and investigate a different partition or a different accuracy requirement. Record any decision to abstain before evaluation. Keep these AG News seeds closed. An independent investigator should try to reproduce the search theorem and wall clocks.
+The dense study above followed the text experiment. Future studies should use a fresh workload. Choose a target and first-hit requirement for an application before selecting the panel. On development starts measure the [order bound](scale/MOVE.md) and the fraction of total time that validation occupies. If their product rules out worthwhile gains under common prices, retain Fixed and investigate a different partition or a different accuracy requirement. Record any decision to abstain before evaluation. Keep these AG News seeds closed. An independent investigator should try to reproduce the search theorem and wall clocks.
 
 ## The three earlier image comparisons are complete
 

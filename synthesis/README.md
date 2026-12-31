@@ -4,6 +4,10 @@
 
 ## Reproduce SecondLook
 
+The first ten pages cover the main studies. Sections S1–S11 and Appendices A–M preserve the earlier evidence. Appendices N–P contain the new proofs.
+
+Use the [dense experiment guide](dense/README.md) for the 288-attempt Covertype replay, the quota sampler and the paired purchase check. The [dense results](dense/REPORT.md) give all comparison intervals, costs and turnover violations.
+
 Start with the [two-processor AG News guide](scale/README.md) to reproduce all 648 timings from recorded clocks, recover the pilot policies and check the new search results. The [full tables](scale/REPORT.md) include each endpoint and paired interval.
 
 For the three image campaign studies, start with the [cache and arithmetic guide](cache/README.md). It includes the new data attribution, original freezes, tests, audit commands, software versions and cross-checks. The [first campaign](cache/REPORT.md), [implementation intervention](fast/REPORT.md) and [reused tables](warm/REPORT.md) report every comparison. The first two share panels. The third holds out a new subset of the same sources with no overlap with earlier campaign validation panels. All three use separate seeds.

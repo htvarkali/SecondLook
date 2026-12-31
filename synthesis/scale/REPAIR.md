@@ -191,3 +191,32 @@ The positive increments $f_a-f_{a-1}=A(K+1)/[(K-a+1)(K-a+2)]$ increase, and the 
 When $A=B=1$ this gives the unit-price value. When $K=1$ the old group is a singleton and the same formulas apply. When $B>A$, forcing the first $K-1$ probes to be old can be strictly suboptimal. Take $K=M=d=2$, $A=1$ and $B=3$. The value is $76/11$ and the probabilities for $J=0,1,2$ are $2/11,3/11,6/11$. With both errors outside, any rule inspecting an old item first pays at least $7$. The [exact checks](test_weighted.py) compare the value to unrestricted adaptive search under the prior and enumerate the mixture on small placements.
 
 These are additive item prices for a single promised failure with a known turnover cap. The shuffles are fresh. A measured price per batch, a possible successful checkpoint or a reused stable order changes the problem.
+
+## The price of committing to the old group first
+
+**Corollary (a sharp bound).** Let $U=AK+B c_d$ be the worst-case expected charge for inspecting all old items first and then a uniformly shuffled complement, stopping on the $K$th observed error. For every feasible turnover cap and both price orderings,
+
+$$
+0\le U-V_d(A,B)\le \frac{d}{K+1}\max(A,B)<\max(A,B).
+$$
+
+The first expression for $U$ follows by placing exactly $d$ replacements outside. Fewer corrections or more outside errors can only shorten this search in expectation. Every randomized fixed-order optimum has cost between $V_d(A,B)$ and $U$. The bound on $U-V_d$ is attained when prices coincide and $d=\min(K,M)$. It is not an equality claim for the gap between the two optimal policies.
+
+**Proof.** Use the weights $u_a$ of the two-price theorem. For $0\le a\le d$ define
+
+$$
+H_a=AK+B c_a-\frac{Aa}{K+1}
++\mathbf{1}\{a<d\}\frac{B(K-a)(M-a)}{(K+1)(a+1)}.
+$$
+
+The last two terms cancel in the weighted sum, since $u_a B(K-a)(M-a)=u_{a+1}A(a+1)^2$ for $a<d$. Thus the weighted mean of $H_a$ is $V_d(A,B)$. For $a<d$ direct simplification gives
+
+$$
+H_a=AK+\frac{BKM+(B-A)a}{K+1}.
+$$
+
+At $a=d$ the formula omits a nonnegative final term from the unsimplified expression, so $H_d$ is at most the continuation of this affine function. If $A\ge B$ the function is nonincreasing and the minimum is $H_d=U-Ad/(K+1)$. This proves the bound in this case. At equal prices and the unrestricted cap the omitted term is zero and all $H_a$ coincide, proving sharpness.
+
+If $B>A$, compare with equal prices $B,B$. Relative to those weights the factors $(B/A)^a$ are increasing. They increase the weighted mean of the increasing sequence $c_a$, since the covariance of two increasing functions of the same variable is nonnegative. Hence $U-V_d(A,B)=B(c_d-\mu)$ is at most the corresponding equal-price gap, already bounded by $Bd/(K+1)$. Finally $d\le K$. $\square$
+
+The [rational checks](test_weighted.py) cover equal, unequal and extreme prices. This conclusion compares worst-case expected costs, not the worst possible difference between the policies on an individual placement. It does not apply to a price per batch or to features that predict which identities are wrong.

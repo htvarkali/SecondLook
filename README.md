@@ -4,6 +4,20 @@
 
 **SecondLook** asks which saves more work during model validation, adapting when to check or choosing which examples to inspect first. A failing checkpoint may be rejected early. Every reported success still requires a full count.
 
+### The main findings
+
+The first ten pages present the research question, the search game and **936 timed attempts** across three classifiers. Earlier validation studies and sixteen technical appendices follow in the same PDF. Internal checks are complete for these experiments. This is a research draft without external peer review.
+
+**Text and tabular data gave different answers.** On AG News a paid ranking beat uniform screening. On Covertype uniform screening achieved the lowest time among twelve policies. Waiting for a later checkpoint helped on text and missed every first hit on Covertype.
+
+[Text results](synthesis/scale/REPORT.md) · [Dense network results](synthesis/dense/REPORT.md) · [Search theorem](synthesis/scale/REPAIR.md) · [Batch pricing](synthesis/scale/BATCH.md)
+
+### What did the search policy change on a dense network?
+
+We ran 288 matched training attempts using a 1,113,095-parameter network with two dense hidden layers on Covertype. A smaller classifier ranked examples for 24.33 ms per hit. It saved 15.01 ms in dense validation relative to checking the full panel. Training time per success, including all costs, rose by 2.89%.
+
+The batched quota strategy took 311.90 ms per hit, compared with 320.31 ms for inspecting the old errors first. The interval for savings included zero. All nine repeated failures exceeded the assumed replacement cap. In [paired replays](synthesis/dense/README.md), the order of inspection changed 21 times in 22 checks, but the set of chunks purchased never changed.
+
 ### Does moving past errors forward save time?
 
 On two AG News classifiers and two CPUs we measured **648 complete training attempts** in a threshold-crossing benchmark. Moving observed errors forward saved 14.80–19.67% in time per verified hit against full validation and 9.66–14.46% against tuned uniform sampling. Every first hit was preserved. **The stronger test failed in all four comparisons.** A fixed margin ranking was competitive, and delayed validation was faster when any later hit counted. The 2.11M and 3.19M models store over 98% of their parameters in embeddings.
@@ -12,7 +26,7 @@ On two AG News classifiers and two CPUs we measured **648 complete training atte
 
 ![Time saved by moving errors forward relative to six controls](synthesis/figures/scale.png)
 
-One [search game](synthesis/scale/REPAIR.md) shows why changing the order can help in principle. At intermediate bounds on how many old errors can disappear, adaptive search has a strict advantage over every randomized fixed order at unit prices. [Batching](synthesis/scale/BATCH.md) can erase it. On the actual pooled model, both orders left identical numbers of unfinished checks at every allowed cut. [The measured ordering limits](synthesis/scale/MOVE.md) separate that effect from hardware noise.
+One [search game](synthesis/scale/REPAIR.md) shows why changing the order can help in principle. At intermediate bounds on how many old errors can disappear, adaptive search has a strict advantage over every randomized fixed order at unit prices. In the worst-case comparison even the simple old-first search costs less than one extra inspection in expectation at unit prices. [Batching](synthesis/scale/BATCH.md) can erase it. On the actual pooled model, both orders left identical numbers of unfinished checks at every allowed cut. [The measured ordering limits](synthesis/scale/MOVE.md) separate that effect from hardware noise.
 
 ### When should a training loop pay for a ranking?
 
