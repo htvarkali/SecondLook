@@ -8,6 +8,8 @@ Sections 1–9 cover the main studies. Sections S1–S11 and Appendices A–M pr
 
 The [two-layer study](stream/README.md) covers 2,016 paired timing attempts across the M1 and Linux hosts and [1,296 fresh-seed attempts](stream/STRESS.md) against additional controls on the M1. It includes the [complete results](stream/TABLES.md), clock boundaries, compressed log verification and a no-training reproduction command. For the theoretical work, see [pricing several shared allowances and chaining snapshot deadlines](stream/SHARED.md), [exact two-level search](stream/LEVELS.md), [the small game solver](stream/GROUPS.md), [the scope of the Lean checks](stream/proofs/README.md) and [questions for outside reviewers](stream/REVIEW.md).
 
+Two additional M1 studies ask whether a price range predicts a useful policy on new inputs. The [transfer test](stream/OUTCOMES9.md) covers 1,440 attempts. The [replay](stream/REPLAY9.md) motivated [720 new attempts](stream/SHIFT_RESULTS9.md) on the same panels to isolate the cost of skipping the ranking. See the [commands and chronology](stream/README.md#can-a-development-replay-predict-when-a-window-helps).
+
 See the MovieLens [joint training](retrieval/REPORT.md) and [personalization replay](retrieval/REPLAY.md) studies for 392 and 1,176 matched attempts respectively. The reported timing comparisons can be reconstructed without the source archive. New training requires the [licensed MovieLens archive](https://grouplens.org/datasets/movielens/1m/) kept outside the repository. Native tests need the Apple silicon environment in the [protocol](retrieval/PROTOCOL.md). Mathematical tests use NumPy and SciPy. The plot requires Matplotlib.
 
 ~~~sh

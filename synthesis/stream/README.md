@@ -78,3 +78,18 @@ diff -u STRESS.md /tmp/secondlook-followup.md
 ~~~
 
 See [FLOOR.md](FLOOR.md) for rerunning the training on this host. The full trial records counts through the first pass, then fills remaining checks with minus one. Each exact arm must reproduce that index and passing count. A later pass returned by Delay is outside the original Full trace when it missed that pass. The follow-up does not include a separate audit of that later model.
+
+## Can a development replay predict when a window helps?
+
+The [transfer protocol](https://github.com/htvarkali/SecondLook/commit/d65f41bc7c6d442ed4dd5e1ea377dc8cf1e768d4) and [policy freeze](https://github.com/htvarkali/SecondLook/commit/b1dd9bcd2371dad3f8054deb970c667df21d6499) precede the [1,440 evaluation records](transfer9.json). The [forecast](OUTCOMES9.md) failed to beat a constant negative forecast on six dependent conditions. A [separate NumPy replay](REPLAY9.md) explained why the apparent advantage against a later start on digits could depend on a skipped ranking. That comparison motivated a [new design](https://github.com/htvarkali/SecondLook/commit/84e6bc6d81f8bc3b95c112e529587d973744cce2), [frozen intervention](https://github.com/htvarkali/SecondLook/commit/4df5084c42ac38969e4a06b46cafd27a8e2043ff) and [720 additional timed attempts](shift9.json). The [ranking comparison](SHIFT_RESULTS9.md) uses different seeds on the same data. All reviews were internal.
+
+The table commands and tests below need no downloads. The optional last two commands use the [original data](DATA9.md) to repeat the independent forward pass, derive row visits from errors and check the totals.
+
+~~~sh
+python -B assess9.py | cmp OUTCOMES9.md -
+python -B replay9.py | cmp REPLAY9.md -
+python -B shift_report9.py | cmp SHIFT_RESULTS9.md -
+python -B -m unittest test_choice9 test_cost9 test_data9 test_assess9 test_shift9
+python -B replay9.py --data /tmp/secondlook-data --out /tmp/replay9.json
+cmp replay9.json /tmp/replay9.json
+~~~

@@ -6,7 +6,9 @@
 
 ### The main findings
 
-The main studies include **16,184 timed attempts** plus 2,400 repeated fits on a separate clock in classification, recommendation and prototype learning. The first part of the PDF presents the main article. The supplement and 26 technical appendices follow. This is an AI-assisted research draft without external peer review.
+The main studies include **18,344 timed attempts** plus 2,400 repeated fits on a separate clock in classification, recommendation and prototype learning. The first part of the PDF presents the main article. The supplement and 26 technical appendices follow. This is an AI-assisted research draft without external peer review.
+
+**A delayed start can skip the ranking that made checks cheap.** Our [cost model](synthesis/stream/OUTCOMES9.md) correctly classified just two of six conditions on new panels. It appeared faster than a delayed start on all three digit workloads. A [fresh-seed comparison](synthesis/stream/SHIFT_RESULTS9.md) moved the skipped ranking to the first eligible check, saving **36.92% to 41.18%** over the original delayed start on digits. The fastest delayed policy then beat the cost model on all six clocks. The two tasks have different guarantees. In the earlier cohort a delayed check missed a pass at update 64 and returned 116.
 
 **Does screening still help when both layers learn?** On a quantized two-layer network, Window met our criteria in **three of six conditions on both CPUs**. It checks a prefix and refreshes cached preactivations with the minibatch updates since the preceding visit. Both layers train on every step. The clock includes setup, training, ranking and validation. The released sensor and speech inputs are prepared features.
 
