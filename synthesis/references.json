@@ -2,10 +2,16 @@
   "https://arxiv.org/pdf/2607.08522#page=8": "Arviv, O., Greenewald, K., Perlitz, Y., Mulian, H., Shmueli-Scheuer, M., Choshen, L.: Stop Guessing When to Stop Testing: Efficient Model Evaluation with Just Enough Data. arXiv:2607.08522 (2026)",
   "https://proceedings.mlr.press/v335/vossler26a.html": "Vossler, P., Xia, F., Feng, J.: STAVAT: Stratified Anytime-Valid Atom Sampling for LLM Tier Placement. Proceedings of Machine Learning Research 335, 515–526 (2026)",
   "https://arxiv.org/abs/2202.12510": "Zhuang, S., Zuccon, G.: Asyncval: A Toolkit for Asynchronously Validating Dense Retriever Checkpoints during Training. arXiv:2202.12510 (2022)",
+  "https://arxiv.org/abs/2210.07203": "Novikov, A.: Group sequential hypothesis tests with variable group sizes: optimal design and performance evaluation. arXiv:2210.07203 (2022)",
+  "https://arxiv.org/abs/2606.15237": "Kalman, J., Moscovich, A.: Optimized Sequential Testing for Binary Ensemble Classifiers. arXiv:2606.15237 (2026)",
   "https://arxiv.org/abs/0712.0721": "Bartroff, J.: Asymptotically optimal multistage tests of simple hypotheses. Annals of Statistics 35(5), 2075–2105 (2007)",
   "https://doi.org/10.1111/rssb.12379": "Silva, I.R., Kulldorff, M., Yih, W.K.: Optimal Alpha Spending for Sequential Analysis with Binomial Data. Journal of the Royal Statistical Society Series B: Statistical Methodology 82(4), 1141–1164 (2020)",
   "https://arxiv.org/pdf/2604.06116#page=19": "Kato, M., Nakagawa, K.: Sequential Audit Sampling for Finite Populations with Exact and Simulation-based Guarantee. arXiv:2604.06116 (2026)",
   "https://arxiv.org/pdf/2101.11595#page=15": "Tarima, S., Flournoy, N.: Most Powerful Test Sequences with Early Stopping Options. arXiv:2101.11595 (2021)",
   "https://digitalcommons.calpoly.edu/rgp_rsr/57/": "Hill, T.P., Kertz, R.P.: Stop Rule Inequalities for Uniformly Bounded Sequences of Random Variables. Transactions of the American Mathematical Society 278(1), 197–207 (1983)",
-  "https://arxiv.org/pdf/2110.01052#page=5": "Angelopoulos, A.N., Bates, S., Candès, E.J., Jordan, M.I., Lei, L.: Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control. arXiv:2110.01052 (2021)"
+  "https://www.sciencedirect.com/science/article/pii/0047259X9090038J": "Jones, M.: Prophet inequalities for cost of observation stopping problems. Journal of Multivariate Analysis 34(2), 238–253 (1990)",
+  "https://arxiv.org/abs/2609.04059": "Dughmi, S., Kalayci, Y.H., Livanos, V., Prasad, A.: Batched Pandora’s Box. arXiv:2609.04059 (2026)",
+  "https://arxiv.org/abs/1408.6731": "Saint-Mont, U.: Comparing Different Information Levels. arXiv:1408.6731 (2014)",
+  "https://doi.org/10.1214/aop/1176990746": "Massart, P.: The Tight Constant in the Dvoretzky–Kiefer–Wolfowitz Inequality. Annals of Probability 18(3), 1269–1283 (1990)",
+  "https://arxiv.org/abs/2403.16651": "Reeve, H.W.J.: A short proof of the Dvoretzky–Kiefer–Wolfowitz–Massart inequality. arXiv:2403.16651 (2024)"
 }

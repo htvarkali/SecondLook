@@ -2,7 +2,45 @@
 
 [Read the manuscript](MANUSCRIPT.md) · [Download the PDF](MANUSCRIPT.pdf) · [Study plan](../PLAN.md) · [Next experiment](NEXT.md)
 
-The article combines five closed timing experiments and a new three-start development study. Its strongest claims concern restrictions on **expected savings**. The data come from one machine. A free-look optimum and measured training time answer different questions.
+## Reproduce SecondLook
+
+The main analysis concerns the break-even price of a partial validation check. The twelve empirical distributions, the five training studies and the synthetic timing test answer different questions. All timing measurements use one Mac. The public archive includes the failures and the forecasts committed before the new evaluation began.
+
+| Question | Argument | Reproduction |
+|---|---|---|
+| What can a paid look earn? | [Sharp bounds and learning from starts](PRICE.md) | [Numerical diagnostics](price/price.py) |
+| When do uniform panels behave differently? | [Finite and asymptotic results](PANELS.md) | [Linear verifier](price/certify.py) and [launch verifier](price/affine.py) |
+| What if every intermediate result were free? | [Risk-spending proof](SPENDING.md) | [Conditional bounds](MULTIPLE.md) |
+| What happened in training? | [Study accounting and late starts](EVIDENCE.md) | [Archived replay](price/archive.json) |
+| Do forecasts transfer to measured costs? | [Frozen design](dial/PROTOCOL.md) and [release](https://github.com/htvarkali/SecondLook/commit/845ff9741f33e97d9c5384d1ef93cf250dc7a6d2) | [Analysis](dial/README.md) and [independent verifier](dial/verify.py) |
+
+### Reproduce the new material offline
+
+Start at the repository root. The recorded timing environment used Python 3.12.4, NumPy 2.6.0, SciPy 1.18.1 and PyTorch 2.16.0. Figure generation used Matplotlib 3.11.2. The independent timing replay uses only NumPy and the standard library. Tests of the timing implementation also require PyTorch and pytest. No image download, model training or device timing is needed to audit the release.
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+python -B synthesis/price/certify.py
+python -B synthesis/price/affine.py
+python -B synthesis/dial/verify.py --predictions-sha256 5759216125a520301491d5470e6541f7fe759f3669941e069ff12c4a5cfb1d70
+python -B -m unittest discover -s synthesis/price
+python -B -m unittest discover -s synthesis -p test_build_paper.py
+DIAL_PROJECT="$PWD" python -B -m pytest -q -p no:cacheprovider synthesis/dial/test_dial.py
+~~~
+
+To regenerate the retrospective estimates, supply an unused destination path. The floating-point optimizer illustrates the scale of the gap. The two separate integer verifiers establish upper bounds without relying on convergence of an optimizer.
+
+~~~sh
+scratch="$(mktemp -d)"
+python -B synthesis/price/archive.py . "$scratch/archive.json"
+cmp "$scratch/archive.json" synthesis/price/archive.json
+python -B synthesis/price/price.py
+python -B synthesis/price/figures.py
+~~~
+
+The last command regenerates the three PNG and PDF figures in place. Numeric output and plots can vary with library versions. The original frozen inputs are pinned by file hashes. The timing runner refuses to overwrite a completed phase. Its raw evidence stays in the repository. Only the read-only verifier is needed for replay.
+
+### Earlier results and supporting studies
 
 | Question | Proof or protocol | Evidence |
 |---|---|---|
@@ -56,4 +94,4 @@ python3 -B synthesis/build_paper.py --appendices \
   synthesis/MANUSCRIPT.md /tmp/paper.pdf
 ```
 
-The build runs offline. Keep the generated `paper.tex` and `sn-jnl.cls` together to edit the LaTeX version. References are included in the TeX source.
+The build runs offline. To edit the standalone LaTeX version, keep the generated `paper.tex`, `sn-jnl.cls` and the three PDF files from `synthesis/figures/` in one directory. References are included in the TeX source.

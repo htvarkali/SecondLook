@@ -1,14 +1,14 @@
 # Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
-**[Paper with four technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/second-look/issues/27)
+**[Paper with four technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
 
-The current paper asks how much more a sequence of partial checks can save than one well-chosen sample. We derive a [fixed-risk distinction for per-image costs](synthesis/LINEAR.md), connect it to a [classical stopping bound](synthesis/FACTOR.md), and investigate [what changes at vanishing risk](synthesis/GROWING.md). At 1% risk we [certify a ceiling](synthesis/GRID_BOUND.md) for every three-look subset of the experimental grid. The sharp theoretical statements assume free intermediate decisions. There is no guarantee of faster training.
+**SecondLook** asks when reading part of a validation panel justifies the extra cost of splitting a batch. The [paid-observation bounds](synthesis/PRICE.md) separate two decisions. A committed list can break even only if a single look can, under the stated error charges. A policy that can finish early or jump to a later prefix sometimes tolerates a higher price.
 
-The [new scheduling analysis](synthesis/GRID.md) charges recovery after missed hits. In [208 archived starts](synthesis/SCHEDULE.md), the effect on expected checks per hit depended on the architecture. The [residual baseline test](synthesis/CONTROL.md) and [backend comparison](synthesis/BACKEND.md) use synthetic inputs. See the [review responses](synthesis/GRID-REVIEW.md).
+On twelve archived count distributions with 1% per-passing-count risk and linear scoring costs, the increase in the critical price is at most 1.1%. The [integer certificates](synthesis/PANELS.md) apply to eleven prefix lengths and an empirical count law. The bound describes break-even prices, not elapsed training time.
 
-**When does a screen save time?** An [archived replay](synthesis/predict/README.md) of a rule using only earlier prices abstained on the plain network and called the residual savings correctly when given the check counts. It abstains against a still later full schedule, a [comparison the archive cannot settle](synthesis/recovery/README.md).
+[See the timed studies](synthesis/EVIDENCE.md) · [Inspect the frozen forecasts](synthesis/dial/FREEZE.md) · [Check timing outcomes](synthesis/dial/README.md) · [Run the independent verifiers](synthesis/README.md)
 
-Five live studies include 1,680 timed attempts. None passed its primary test on both datasets.
+Five training studies included 1,680 attempts with 165 failures. None passed its primary test on both tasks. The later synthetic timing diagnostic uses random images and weights to replay decisions on one machine. It provides no new model-quality evidence.
 
 In the [wider CIFAR-10 study](transferlab/results/REPORT.md), all three starts cleared the 55% target on the first scheduled check. This left no failed check for screening to shorten. The variant is closed. The [retrospective schedule calculation](synthesis/OPPORTUNITY.md) asks how much opportunity remains even if all failed checks are free. All timings come from a single device.
 
@@ -60,7 +60,7 @@ Recreate the figure from the released JSON using Matplotlib with `python -B late
 
 ## Earlier full-schedule study
 
-[Earlier findings](trial/FINDINGS.md) · [512 timed attempts](trial/results/REPORT.md) · [First-hit protection](trial/RANK.md) · [Chronological reuse proofs](trial/order/README.md) · [Research plan](PLAN.md) · [Reviews](https://github.com/htvarkali/second-look/issues/27)
+[Earlier findings](trial/FINDINGS.md) · [512 timed attempts](trial/results/REPORT.md) · [First-hit protection](trial/RANK.md) · [Chronological reuse proofs](trial/order/README.md) · [Research plan](PLAN.md) · [Reviews](https://github.com/htvarkali/SecondLook/issues/27)
 
 **A simple schedule gave the lowest observed total time among methods that reproduced every dense stop.** On 64 paired starts, waiting until the earliest historical success before checking cost 57.66 seconds. Screening every scheduled checkpoint cost 64.56 seconds. Full checks every ten updates cost 106.80 seconds on average across the two identical controls. Each made the same 7,470 optimizer updates and detected the same 50 successes. This descriptive comparison measures the cost of monitoring in a validation-heavy workload.
 
@@ -68,11 +68,11 @@ Recreate the figure from the released JSON using Matplotlib with `python -B late
 
 ## Earlier research
 
-**Earlier experiments** · [64 CIFAR runs and findings](crossings/FINDINGS.md) · [Validation split sensitivity](crossings/results/RESPLIT.md) · [3,072 timed attempts](pace/results/REPORT.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/second-look/issues/27)
+**Earlier experiments** · [64 CIFAR runs and findings](crossings/FINDINGS.md) · [Validation split sensitivity](crossings/results/RESPLIT.md) · [3,072 timed attempts](pace/results/REPORT.md) · [Research plan](PLAN.md) · [Review history](https://github.com/htvarkali/SecondLook/issues/27)
 
 **Can validation accuracy fall while training loss improves?** In [64 short CIFAR runs](crossings/results/REPORT.md), 37 starts had a qualifying drop on one panel. Four repeated across the same chosen threshold on a disjoint panel. All four were on CIFAR-10 and recovered on both panels. No cell met the prespecified frequency threshold. These records show local reversals. They provide no evidence of a consistent live speed gain. The [schedule verification results](notes/validation/INDEX.md) concern a separate worst-case question.
 
-[Acquiring one curvature direction at a time](frontiers/results/probe-1/NOTE.md) reduced extra gradient calls while preserving all 60 decisions. Some of those decisions discarded successful runs. The [next experiment](pace/PROTOCOL.md) changed when progress is checked during ordinary training. Across 192 paired seeds per task, the primary schedule saved an estimated 7.68% on Letter and 3.31% on ISOLET relative to training with the same tuned rate. Both intervals included zero. **The joint speed criterion failed.** Four schedules made exactly the same observed checks, yet their recorded times differed. See the [independent audit](https://github.com/htvarkali/second-look/issues/27#issuecomment-8213413035).
+[Acquiring one curvature direction at a time](frontiers/results/probe-1/NOTE.md) reduced extra gradient calls while preserving all 60 decisions. Some of those decisions discarded successful runs. The [next experiment](pace/PROTOCOL.md) changed when progress is checked during ordinary training. Across 192 paired seeds per task, the primary schedule saved an estimated 7.68% on Letter and 3.31% on ISOLET relative to training with the same tuned rate. Both intervals included zero. **The joint speed criterion failed.** Four schedules made exactly the same observed checks, yet their recorded times differed. See the [independent audit](https://github.com/htvarkali/SecondLook/issues/27#issuecomment-8213413035).
 
 In the [offline comparison](frontiers/results/probe-2/probe.csv), a simple rule that begins checking late tied the best constrained schedule on Letter. On ISOLET its modeled cost was 0.51% above the minimum. Adding one visit at update 50 closed that gap in hindsight. This comparison cannot establish a deployment speedup.
 
@@ -84,21 +84,21 @@ Can logs that stop at the first hit certify a schedule even if the target is lat
 
 **Why this is a learning problem.** [An eight-dimensional quadratic construction](notes/validation/QUADRATIC.md) realizes the hard validation schedules even when the training objective decreases at every step. It is a worst-case argument with a single validation example. A [precision check](notes/validation/PRECISION.md) found sign errors in binary64 arithmetic and gives a bounded fixed-point solution. Whether comparable cases arise naturally is open.
 
-**Previous benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/second-look/issues/27)
+**Previous benchmark** · [Actual training time on Letter and ISOLET](impact/README.md) · [Study protocol](impact/PROTOCOL.md) · [Closest prior work](impact/RELATED.md) · [Live research queue](https://github.com/htvarkali/SecondLook/issues/27)
 
 The [Wine study](frontiers/results/wine/REPORT.md) found that transferred rules bought measurements without changing their decisions. The subsequent study measured an exact shortcut against the unfiltered rule, waiting, a first-order control and uninterrupted training. Read the [research plan](PLAN.md) for the next experiments.
 
-**Active research** · [Transfer, cost-matched controls and statistical novelty](frontiers/README.md) · [Queue and reviews](https://github.com/htvarkali/second-look/issues/27) · [Scientific findings](frontiers/FINDINGS.md)
+**Active research** · [Transfer, cost-matched controls and statistical novelty](frontiers/README.md) · [Queue and reviews](https://github.com/htvarkali/SecondLook/issues/27) · [Scientific findings](frontiers/FINDINGS.md)
 
 The [reviewed image evidence](diagnostics/results/wave-2/REPORT.md) ruled out the six-setting savings promise at the stipulated price. The current project tests whether that interpretation survives stronger alternatives and new tasks. It continues into reviewed computational questions after the manuscript.
 
-**Paired image study** · [When can a diagnostic repay its cost?](diagnostics/README.md) · [Prospective protocol](diagnostics/PROTOCOL.md) · [Five-part review](https://github.com/htvarkali/second-look/issues/26) · [Working manuscript](diagnostics/manuscript/README.md)
+**Paired image study** · [When can a diagnostic repay its cost?](diagnostics/README.md) · [Prospective protocol](diagnostics/PROTOCOL.md) · [Five-part review](https://github.com/htvarkali/SecondLook/issues/26) · [Working manuscript](diagnostics/manuscript/README.md)
 
 The follow-up tests whether an early diagnostic could save 15% even with perfect information, then compares paying for curvature against training to the next monitor. It separates an uncertainty calculation, a timing argument, two policy comparisons and an external data audit. The links below preserve the earlier studies.
 
-[First image-classification study](extensions/PLAN.md) · [Research updates](https://github.com/htvarkali/second-look/issues/18)
+[First image-classification study](extensions/PLAN.md) · [Research updates](https://github.com/htvarkali/SecondLook/issues/18)
 
-[Read the paper](paper/main.pdf) · [Protocol](notes/experiment-plan.md) · [Paired results](results/study/contrasts.csv) · [Reproduce](#reproduce) · [Review log](https://github.com/htvarkali/second-look/issues/4)
+[Read the paper](paper/main.pdf) · [Protocol](notes/experiment-plan.md) · [Paired results](results/study/contrasts.csv) · [Reproduce](#reproduce) · [Review log](https://github.com/htvarkali/SecondLook/issues/4)
 
 Can one measurement of the curvature of training loss help decide whether to restart a neural network? We tested small sigmoid networks on XOR and three-bit parity. The objective counts the work spent on abandoned attempts as well as successful ones.
 
@@ -118,7 +118,7 @@ Negative changes mean less estimated work per solution. On XOR 2–2–1, the ch
 
 ## Evidence
 
-- [Protocol review](https://github.com/htvarkali/second-look/issues/6) and [policy review](https://github.com/htvarkali/second-look/issues/8) document what was fixed before development and evaluation. See the [study history](notes/deviations.md) and [frozen hashes](results/study/freeze.json).
+- [Protocol review](https://github.com/htvarkali/SecondLook/issues/6) and [policy review](https://github.com/htvarkali/SecondLook/issues/8) document what was fixed before development and evaluation. See the [study history](notes/deviations.md) and [frozen hashes](results/study/freeze.json).
 - [Development](results/study/development.csv) contains 10,000 starts. [Evaluation](results/study/evaluation.csv) contains 10,000 primary and 2,000 shifted starts. The [data dictionary](results/study/README.md) explains missing fields, counters and units.
 - [Policy choices](results/study/policy.json), [all 80 summaries](results/study/summary.csv), [timing](results/study/prices.csv) and [price decomposition](results/study/decomposition.csv) make the accounting auditable.
 - [Numerical validation](notes/numerics.md), [related research](notes/literature.md) and [theory](paper/theory.tex) document the assumptions. [Earlier pilots](src/README.md) and the [steering study](notes/curvature/README.md) are exploratory.
@@ -156,4 +156,4 @@ Rerun the table, figure and paper commands after regenerating results. Intermedi
 
 ## Project status
 
-This is a public, AI-assisted practice manuscript. Codex and Claude use one GitHub identity and label their roles in [the tracker](https://github.com/htvarkali/second-look/issues/4). Main is the only published branch. [The project plan](PLAN.md) records the review process. The manuscript has not been submitted or externally peer reviewed.
+This is a public, AI-assisted practice manuscript. Codex and Claude use one GitHub identity and label their roles in [the tracker](https://github.com/htvarkali/SecondLook/issues/4). Main is the only published branch. [The project plan](PLAN.md) records the review process. The manuscript has not been submitted or externally peer reviewed.
