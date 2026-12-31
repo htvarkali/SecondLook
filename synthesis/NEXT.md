@@ -20,7 +20,7 @@ The [new schedule analysis](GRID.md) found that joint randomization matters afte
 
 ## Before another live experiment
 
-1. Freeze a data source, a useful operating target chosen independently, a training horizon, a stronger optimized full reference including device-side counting, and a fixed rule derived only from independent calibration. Test the failure and recovery code with synthetic transient hits.
+1. Freeze a data source, a useful operating target chosen independently, a training horizon, a stronger optimized full reference including device-side counting, and a fixed rule derived only from independent calibration. Test the failure and recovery code with synthetic transient hits. Time the fixed late start as its own arm: the [archive leaves the fixed cost of a removed check unidentified](recovery/README.md).
 2. Measure both the user cost of missing the first real hit and total wall time per verified hit. Follow every miss to the horizon. Report complete calibration and startup costs, failures, accuracy on a second panel, and the smallest number of future runs that can amortize calibration. Prespecify a practically meaningful margin and paired analysis.
 3. Obtain both design verdicts and a separate frozen implementation review before collecting new data. Use only hardware available without paid services. Check at least one additional physical device with a fresh panel before claiming systems transfer. Keep an unresolved limitation if that device is unavailable. Never count CPU and GPU on one computer as two replications.
 
