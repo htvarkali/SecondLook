@@ -4,7 +4,22 @@
 
 ## Reproduce SecondLook
 
-The first ten pages cover the main studies. Sections S1–S11 and Appendices A–M preserve the earlier evidence. Appendices N–P contain the new proofs.
+Sections 1–7 cover the main studies. Sections S1–S11 and Appendices A–M preserve the earlier evidence. Appendices N–S contain the new proofs.
+
+Start with the MovieLens [joint training](retrieval/REPORT.md) and [personalization replay](retrieval/REPLAY.md) studies. The two experiments contain 392 and 1,176 matched attempts. The reported timing comparisons can be reconstructed without the source archive. New training requires the [licensed MovieLens archive](https://grouplens.org/datasets/movielens/1m/) kept outside the repository. Native tests need the Apple silicon environment in the [protocol](retrieval/PROTOCOL.md). Mathematical tests use NumPy and SciPy. The plot requires Matplotlib.
+
+~~~sh
+cd synthesis/retrieval
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python analysis_rank.py
+python analysis_online.py
+python oracle.py
+python ceiling.py
+python -m unittest discover
+python figure_online.py
+~~~
+
+The [literature audit](retrieval/PRIOR.md) explains where the results overlap prior work. The [fixed-order program](retrieval/FIXED.md) and [sharp bound](retrieval/SHARP.md) concern a capped search game. The [hindsight planner](retrieval/ORACLE.md) concerns updates that invalidate one user's ranking at a time.
 
 Use the [dense experiment guide](dense/README.md) for the 288-attempt Covertype replay, the quota sampler and the paired purchase check. The [dense results](dense/REPORT.md) give all comparison intervals, costs and turnover violations.
 
@@ -112,7 +127,7 @@ The synthetic measurements in defer.py and the --measure modes of backend.py and
 
 ## Building the manuscript
 
-The PDF uses the single-column A4 layout of the [Springer Nature LaTeX template](https://www.springernature.com/la/authors/campaigns/latex-author-support). The manuscript and sixteen appendix files supply the text and equations. [references.json](references.json) supplies publication details for the linked literature in citation order. The earlier Boolean-network paper in `paper/` is a separate research direction.
+The PDF uses the single-column A4 layout of the [Springer Nature LaTeX template](https://www.springernature.com/la/authors/campaigns/latex-author-support). The manuscript and nineteen appendix files supply the text and equations. [references.json](references.json) supplies publication details for the linked literature in citation order. The earlier Boolean-network paper in `paper/` is a separate research direction.
 
 Use Python 3.10 or later, Tectonic with a populated package cache and a local copy of `sn-jnl.cls` from the template. This build uses the class dated 2019/11/18 v0.1 with `sn-mathphys-num`. A different class version may change page breaks. Set `SN_JNL_CLASS` to its path, place it beside the manuscript, or pass the path explicitly.
 
@@ -122,4 +137,4 @@ python3 -B synthesis/build_paper.py --appendices \
   synthesis/MANUSCRIPT.md /tmp/paper.pdf
 ```
 
-The build runs offline. To edit the standalone LaTeX version, keep the generated `paper.tex`, `sn-jnl.cls` and the six PDF files from `synthesis/figures/` in one directory. References are included in the TeX source.
+The build runs offline. To edit the standalone LaTeX version, keep the generated `paper.tex`, `sn-jnl.cls` and the seven PDF files from `synthesis/figures/` in one directory. References are included in the TeX source.

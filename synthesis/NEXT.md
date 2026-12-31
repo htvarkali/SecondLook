@@ -1,5 +1,13 @@
 # Choosing when to pay for validation
 
+## What would change the conclusion?
+
+The [joint fit](retrieval/REPORT.md) and [event replay](retrieval/REPLAY.md) are closed. Neither method cleared the strongest controls. In the joint fit even free scoring would not have saved 3% against Double with other costs unchanged. In personalization, the exact [hindsight bound](retrieval/ORACLE.md) leaves at most 7.32% of Wait's refreshes removable across each recorded frequency. A new permutation alone has limited room to improve.
+
+A useful next test would charge work per refresh in a second corpus with a much larger catalog. Require the same first crossing, fix the service cadence before seeing the costs and include a strong native lazy cache, a certified jump rule and a tuned delayed-start alternative. Record version lifetimes, score cost and cache invalidation costs. Validate the performance estimate on a different machine. Test joint item changes separately because the current local certificate assumes unchanged item factors. Keep both evaluation panels sealed against tuning.
+
+Seek independent expert review of the [two-price proof](retrieval/FIXED.md), [batch supremum](retrieval/SHARP.md) and [possible overlap with known games](retrieval/PRIOR.md). We have neither an external priority assessment nor evidence of a consistent time advantage across regimes.
+
 ## A dense-network check is complete
 
 The [Covertype test](dense/REPORT.md) added a dense network and deployed a batched version of the quota policy. Neither prospective comparison passed. All nine repeated failures exceeded the proposed cap on old errors becoming correct, and the [coupled replay](dense/exposure.py) showed the same purchases at every post-anchor check. Keep this evaluation closed.

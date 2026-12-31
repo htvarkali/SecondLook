@@ -1,12 +1,22 @@
 # Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
-**[Paper with sixteen technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
+**[Paper with nineteen technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
 
-**SecondLook** asks which saves more work during model validation, adapting when to check or choosing which examples to inspect first. A failing checkpoint may be rejected early. Every reported success still requires a full count.
+**SecondLook** asks which saves more work during model validation, adapting when to check or choosing which examples to inspect first. A failing checkpoint may be rejected early. Every reported success requires an exact certificate. The classification studies also require a full count on success.
 
 ### The main findings
 
-The first ten pages present the research question, the search game and **936 timed attempts** across three classifiers. Earlier validation studies and sixteen technical appendices follow in the same PDF. Internal checks are complete for these experiments. This is a research draft without external peer review.
+The main studies include **2,504 timed attempts** across three classifiers and two recommendation experiments. Nineteen technical appendices and earlier validation studies follow in the same PDF. This is an AI-assisted research draft without external peer review.
+
+**The cost of feedback has a sharp limit.** With a fixed sequence of batch sizes and prices, changing which items to buy after each observation saves strictly less than 20% of the best fixed order's worst-case cost. On the three classifier configurations this ceiling falls below 0.71%. Both methods must know a valid limit on turnover. This conclusion does not apply to the benefit of changing batch sizes or learning a ranking from scores.
+
+[Two-price classification](synthesis/retrieval/FIXED.md) · [Sharp bound](synthesis/retrieval/SHARP.md) · [Prior art and claim boundaries](synthesis/retrieval/PRIOR.md)
+
+**Frequent checks favor deferred updates.** In a MovieLens personalization replay with frozen movie vectors, Wait saved 11.08% over immediately refreshing changed users at eight-event intervals and 2.07% over Jump, which can already skip safe intervals. No frequency cleared every control. In joint training, Flex saved 21.74% against a full matrix scan, but simple doubling was faster on average.
+
+[Joint training](synthesis/retrieval/REPORT.md) · [Chronological replay](synthesis/retrieval/REPLAY.md) · [Hindsight optimum](synthesis/retrieval/ORACLE.md)
+
+![User refreshes and training time saved at three monitoring frequencies](synthesis/figures/online.png)
 
 **Text and tabular data gave different answers.** On AG News a paid ranking beat uniform screening. On Covertype uniform screening achieved the lowest time among twelve policies. Waiting for a later checkpoint helped on text and missed every first hit on Covertype.
 

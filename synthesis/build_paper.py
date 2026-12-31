@@ -23,7 +23,7 @@ PROOFS = ("PRICE.md", "PANELS.md", "SPENDING.md", "EVIDENCE.md",
           "boundary/SIDE.md", "boundary/TRANSFER.md", "cache/QUALITY.md",
           "cache/TRANSFER.md", "cache/MINIMAX.md",
           "boundary/MONOTONE.md", "scale/MOVE.md", "scale/REPAIR.md",
-          "scale/BATCH.md")
+          "scale/BATCH.md", "retrieval/FIXED.md", "retrieval/SHARP.md", "retrieval/ORACLE.md")
 ESCAPE = {c: "\\" + c for c in "#%&_{}$"}
 ESCAPE.update({"~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
                "\\": r"\textbackslash{}", "−": r"\ensuremath{-}"})

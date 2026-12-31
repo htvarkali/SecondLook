@@ -4,13 +4,13 @@
 
 ## Abstract
 
-**Purpose.** A training loop can reject an unsuccessful checkpoint as soon as it finds too many errors. When should it look for the same errors at the next checkpoint?
+**Purpose.** A training loop can reject a checkpoint after observing enough errors. How much does it help to choose which examples to inspect next?
 
-**Methods.** We solve a search game in which a bounded number of old errors can disappear. We study how buying predictions in batches changes the optimal search. We then measure training time per verified hit across 936 attempts with three neural networks, including the cost of ranking examples.
+**Methods.** We solve a search game with a bounded number of corrections to the previous error set. We measure time per verified success in 936 classifier runs and 1,568 recommendation runs, including the cost of ranking examples.
 
-**Results.** With unit inspection prices, adapting the order strictly improves on every fixed-order mixture at intermediate turnover caps. The worst-case gain is smaller than one item at unit prices, and batching can remove it. On two AG News models and two processors, moving newly observed errors forward saved 14.80% to 19.67% against full validation and 9.66% to 14.46% against tuned uniform screening. A fixed margin order was competitive. On a dense Covertype network, uniform screening was fastest. In a paired replay of this network the quota strategy changed the order of purchases on 21 of 22 checks after the initial one, but never changed the set of chunks purchased.
+**Results.** We characterize exactly when feedback reduces the minimax inspection cost at two prices. For fixed batch sizes and prices, feedback can save at most 20% of the optimal fixed-order bill. The sharp bound is below 0.71% for all three classifier configurations. Moving observed errors forward saved 14.80% to 19.67% against full validation on AG News, but a fixed ranking was competitive. Uniform screening was fastest on Covertype. In joint recommendation training, a simple doubling schedule beat our pilot-selected approach on average. In a personalization replay with checks every eight events, deferring refreshes saved 11.08% against refreshing all changed users and 2.07% against a stronger skipping rule.
 
-**Conclusion.** For a faster search to shorten training it must avoid a purchase or reduce its cost. The ranks of decisive errors relative to batch boundaries help identify when reordering has little room to help.
+**Conclusion.** A strict mathematical advantage can leave little room for a practical speedup. We find the clearest opportunity when one update changes only a small part of the validation state. No proposed method consistently beat the strongest controls.
 
 **Keywords:** sequential testing, model validation, search games, observation costs, early stopping
 
@@ -22,21 +22,21 @@ Should it inspect those same examples first? Two facts complicate that choice. A
 
 We study three questions. First, how much is a list of old errors worth when a bounded number of them can disappear? Second, can paying for whole batches eliminate the advantage of choosing the next item adaptively? Third, does any benefit survive the cost of training, arranging inputs and confirming a successful checkpoint?
 
-We solve a finite search game with unequal inspection prices. At equal prices, adaptation helps strictly for every intermediate turnover cap. With a single possible replacement, we give a necessary and sufficient condition for this advantage to survive batching. We also bound what reordering can save on recorded training paths, without assuming independent errors or a parametric learning curve.
+We characterize when feedback strictly improves the minimax cost at unequal prices. For preplanned batches, we give a sharp bound on the value of choosing the next items after seeing earlier results. A worst case with two old errors and two other items illustrates why even the sharp universal constant can be misleading on a large panel. We also bound what reordering can save on recorded training paths, without assuming independent errors or a parametric learning curve.
 
-The timing experiments compare two text classifiers on different processors and a dense network on tabular data. All policies pay for the information used to rank the panel. We report two outcomes because they support different decisions. An application that needs any qualifying checkpoint can skip checks. An application that needs the first one must price the risk of missing it.
+The timing experiments compare two text classifiers on different processors and a dense network on tabular data. We also test two recommendation workloads with different patterns of change. All policies pay for the information used to rank the panel. We report two outcomes because they support different decisions. An application that needs any qualifying checkpoint can skip checks. An application that needs the first one must price the risk of missing it.
 
 ### Related work
 
 Failure-first execution has a practical precedent. The [pytest cache](https://docs.pytest.org/en/6.2.x/_modules/_pytest/cacheprovider.html) prioritizes earlier failures and the [failure limit](https://docs.pytest.org/en/6.2.x/usage.html) stops a suite after a chosen number. [Gergatsouli and Tzamos](https://proceedings.mlr.press/v162/gergatsouli22a.html) study online search with partial feedback and multiple selections. In model evaluation, [She and Lin](https://arxiv.org/abs/2609.21267) compare subset and cache policies across recurring agent evaluations. Our question is how the cost of replacing a bounded number of old errors changes under batching, and whether a reordered search improves training time after one already has a ranking.
 
-[Lidbetter](https://epubs.siam.org/doi/10.1137/120893938) solves the unrestricted multiple-object search problem, including heterogeneous inspection prices. Our restriction limits the number of replacements outside a known set of targets. The resulting strict separation concerns fully observed bits, an adversarial placement and an obligation to find every required error. The training algorithm can also use margins, tolerate extra errors and stop only at batch boundaries.
+[Lidbetter](https://epubs.siam.org/doi/10.1137/120893938) solves the unrestricted multiple-object search problem, including heterogeneous inspection prices. Our restriction limits the number of replacements outside a known set of targets. Related games allow [multiple objects in one box](https://arxiv.org/abs/1710.05332) or [predictions about a hider](https://arxiv.org/abs/2401.01149). In a [three-box game](https://arxiv.org/abs/2608.05406), costs determine which placements have positive mass. Here each location carries a single bit and the feasible placements are constrained in advance. Our separation concerns fully observed bits, an adversarial placement and an obligation to find every required error. The training algorithm can also use margins, tolerate extra errors and stop only at batch boundaries.
 
 Choosing data with a smaller network has precedents in [selection via proxy](https://arxiv.org/abs/1906.11829). [Anchor Points](https://aclanthology.org/2024.eacl-long.95/) estimates benchmark performance from selected examples. We use the proxy to choose an inspection order. It never supplies the final score or a reason to reject a model without seeing enough of its current errors.
 
 ## 2. How much information survives a failed check?
 
-A panel of $N$ examples fails if at least $K$ are wrong. One can certify failure by finding $K$ distinct current errors. A successful checkpoint still requires all $N$ scores. A failed check therefore reveals a candidate list for the next one, even when the rest of the panel was never seen. How much is such a list worth?
+A panel of $N$ examples fails if at least $K$ are wrong. One can certify failure by finding $K$ distinct current errors. For the classification tasks we require all $N$ scores on success. A failed check therefore reveals a candidate list for the next one, even when the rest of the panel was never seen. How much is such a list worth?
 
 First isolate one transition to a checkpoint known to fail. The previous list has size $K$. At most $d$ of its members are now correct, where $M=N-K$ and $0\le d\le\min(K,M)$. The placement of errors is fixed before any private randomization. A rule pays $A>0$ per old item and $B>0$ per outside item. It must observe $K$ errors. Write $V_d(A,B)$ for the smallest worst-case expected cost over all sequential rules.
 
@@ -52,7 +52,14 @@ $$
 
 The [proof](scale/REPAIR.md) uses a distribution over placements of exactly $K$ errors. Its mass on each placement is proportional to the product of its error prices. Under this distribution it is optimal to inspect the old group first. For minimax optimality, the searcher shuffles both groups and draws an outside error quota. It inspects the outside group up to this quota or exhaustion, then the old group, then any remaining outside items needed. Choosing the law of the quota to equalize the conditional costs for $a=0,\ldots,d$ attains the lower bound. A discrete maximum argument ensures that the probabilities are nonnegative, even when outside probes are more expensive.
 
-**Theorem (strict gain from adaptation).** For unit prices, a randomized order chosen before any current probe attains $V_d(1,1)$ at zero and unrestricted turnover. For every intermediate cap $0<d<\min(K,M)$ its minimax cost is strictly higher. For instance at $K=M=2$ and $d=1$ the adaptive and fixed-order costs are $16/5$ and $13/4$. Here adaptation concerns the order of individual inspections within a check.
+**Theorem (when feedback helps).** Let $F$ be the minimax cost of an order drawn before any observations. At zero and unrestricted turnover $F=V_d$. For $0<d<\min(K,M)$, the following are the only cases of equality.
+
+* For $d=1$, equality holds exactly when $2A\ge BKM(M-1)$.
+* For $d=2$, equality holds exactly when $K=M=3$ and $A\ge6B$.
+
+For every other interior case, including all $d\ge3$, the advantage is strict. For example, at $K=M=2$, $d=1$ and equal unit prices, adaptive and fixed-order costs are $16/5$ and $13/4$. Raising the old price to two removes the gap.
+
+The [proof and linear program](retrieval/FIXED.md) encode a randomized order by $KM$ probabilities. Entry $i,j$ is the probability of visiting the $j$th outside item before the $i$th old item. A common random threshold realizes every monotone matrix of this form. Exchanging adjacent items gives a linear cost for each replacement count. Equality would force all these costs to match the adaptive value. At interior caps of three or more, the final two required moments contradict monotonicity. The proof gives an explicit positive lower bound in every strict case.
 
 **Corollary (how large can the gain be?).** Even at unequal prices the minimax improvement over checking the old group first and shuffling its complement is smaller than one inspection at the higher price. More precisely,
 
@@ -62,9 +69,27 @@ $$
 
 The bound is sharp for this benchmark at equal prices and unrestricted turnover. It bounds the advantage over the best randomized fixed order as well, because the old-first order is available to that class. The [proof](scale/REPAIR.md) uses a telescoping identity under the least favorable distribution. This compares worst-case means. It does not bound savings on every placement.
 
-The unrestricted endpoint is the search game of [Lidbetter](https://epubs.siam.org/doi/10.1137/120893938). The intermediate restriction changes the answer. A fixed permutation optimal on average under the uniform admissible prior must fit all old items within its first $K+d$ positions. Otherwise its prefix excludes some placements while including forbidden ones. Every such permutation finishes too soon on the all-old placement to equalize costs on the prior's support. The [quantitative separation](scale/REPAIR.md) can be far below one item.
+The unrestricted endpoint is the search game of [Lidbetter](https://epubs.siam.org/doi/10.1137/120893938). At unit prices every intermediate cap changes the answer. In this case a fixed permutation optimal on average under the uniform admissible prior must fit all old items within its first $K+d$ positions. Otherwise its prefix excludes some placements while including forbidden ones. Every such permutation finishes too soon on the all-old placement to equalize costs on the prior's support. The [quantitative separation](scale/REPAIR.md) can be far below one item.
 
 Batching changes this conclusion again. With one possible correction and $K\ge2$, suppose the first purchased batch contains $K+r$ items with $r\ge1$, and the full sequence of at least two batch lengths is fixed. Let $b_2$ denote the second batch price and $X$ the sum of all prices after the first. For positive, identity-independent prices the [batch game](scale/BATCH.md) admits an adaptive ordering improvement exactly when $X>b_2(K-1)r$. Passes requiring complete inspection add a common charge. This result gives a reason to test the actual cost of purchases before investing in more flexible ordering.
+
+### A sharp bound for preplanned batches
+
+Now fix cumulative batch sizes ending at $N$ and strictly positive prices independent of the identities in each batch. Let $F$ and $V$ denote the fixed and adaptive minimax bills under these new rules. Both pay for the whole last batch. Write $D=\min(K,M)$ and let $\mu_j$ be the mean number of outside errors in a uniformly sampled set of exactly $K$ errors with at most $j$ outside. In particular, $\mu_D=KM/N$.
+
+**Theorem (value of adapting the order).** For $1\le d\le D$ the supremum over grids and prices satisfies
+
+$$
+\sup\frac{F}{V}=\frac{\min(d,\mu_D)}{\mu_d}
+\le 1+\frac{1}{1+2a_d}\le\frac54,\qquad
+a_d=\frac{\binom{4d}{2d}}{\binom{2d}{d}^2}.
+$$
+
+For each cap the largest supremum occurs only at $K=M=2d$. Its excess over one decreases asymptotically as $1/\sqrt{2\pi d}$. The universal ceiling on the fraction of the fixed bill saved is therefore 20%, approached with an increasingly expensive last batch. Positive unavoidable costs keep the actual fraction strictly below that ceiling.
+
+The [proof](retrieval/SHARP.md) compares two fixed orders with a common lower bound at every possible cut. For sharpness, put almost all the cost on the last item. A randomized rule uses the observed corrections to decide whether the last uninspected item should be old or new. The resulting probability of paying for that item is the same for every admissible replacement count on the hard instances. The fixed last-item subproblem is an instance of a [polymatroid game](https://arxiv.org/abs/2104.10236). The proof separately constructs the adaptive rule.
+
+**Scale of the bound.** Taking the largest possible saving over all caps, even before training costs, gives 0.684% and 0.686% for the two AG News panel sizes and thresholds, and 0.702% for Covertype. At the planned Covertype cap of 128, it is only 0.000435%. The [calculation](retrieval/ceiling.py) uses integer recurrences for the placement counts. These are comparisons of two worst-case optima when both know the same valid cap. They do not constrain a margin-informed ranking or a policy that changes the batch lengths. The Covertype cap itself proved unreliable.
 
 ### From a list of errors to a training rule
 
@@ -173,15 +198,65 @@ An exploratory [coupled replay](dense/exposure.py) fixes the incoming state at e
 
 The mathematical comparison at the chosen target is instructive. For $K=3543$, $M=8745$ and $d=128$, a fresh old-first shuffle has worst-case mean $K+d(M+1)/(d+1)=12221.201550$ individual probes. The [exact minimax value](dense/repair_gap.py) is 12221.201255. The gap is about 0.000295 items. Even on the theorem's own terms a strict separation from every fixed order need not justify another memory access. These are worst-case expectations for the idealized game. They are not predictions of the mean times on Covertype.
 
-## 5. Implications and limits
+## 5. Which changed rankings need a fresh calculation?
+
+The dense network changed the order of nearly identical purchases. We next looked for a setting in which one observation could eliminate many purchases. In full-catalog retrieval, ten movies outranking a held-out movie already certify that a user missed the top ten. Enough such misses rule out the checkpoint. If each update changes just one user, even a whole checkpoint can sometimes be certified from the preceding one.
+
+We ran two prespecified comparisons on [MovieLens 1M](https://doi.org/10.1145/2827872). Both use a 32-dimensional [pairwise ranking model](https://arxiv.org/abs/1205.2618). We treat ratings of four or five stars as positive. The serving model multiplies factors by 128, rounds to the nearest integer with ties to even, and clips to the range $[-127,127]$. This makes every dot product exact in both the integer and floating-point implementations. Lower movie IDs win score ties. Each user has one held-out positive. We test it against the entire eligible catalog of 3,706 movies excluding already consumed positives. Early top-ten membership decisions have precedents in [reverse inner product search](https://arxiv.org/abs/2110.07131). We require an exact decision on the number of hits reaching a target. Unlike the classification studies, a pass can be certified before every user has been checked.
+
+Both studies use one Apple M1 processor with native code, 28 matched starts per method and condition, and two balanced orders of 14 methods. We charged each attempt for the popularity sort, model setup, packing, updates and validation. We report the cost of preparing a common stream separately. The targets were set using development users and separate training seeds. They are operational thresholds for short runs. They do not measure ranking quality at convergence.
+
+### Joint training
+
+In the [first study](retrieval/PROTOCOL.md) both user and movie factors change. We reserve the last positive of each eligible user, split the users into development and evaluation panels, and check every half pass up to 16 checks. The target is 189 hits among 3,967 users. Flex chooses a scorer for each check from a pilot. Options include single-user early exits, staged matrix products and a rule that orders the remaining users just before the final stage. Double inspects increasingly long prefixes of a popularity ordering, starting at 64 movies, dropping users once ten eligible movies outrank their targets. Inner uses a fitted partition and only the per-user shortcut. Nested also rejects a whole checkpoint if too few users remain. The two fitted partitions happened to coincide. Late and Subset choose a fixed scorer and respectively a suffix or any nonempty subset of the checkpoints.
+
+**Table 3.** Joint training. Milliseconds per success include unsuccessful attempts. First counts recovery of the initial crossing out of 28. The [complete comparison](retrieval/REPORT.md) includes all arms and intervals.
+
+| Rule | First | Hits | Scoring | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 28 | 28 | 37.72 | 156.32 |
+| Double | 28 | 28 | 3.51 | 118.80 |
+| Inner | 28 | 28 | 6.07 | 125.46 |
+| Nested | 28 | 28 | 3.65 | 120.27 |
+| Flex | 28 | 28 | 3.64 | 122.33 |
+| Late | 27 | 28 | 2.08 | 120.17 |
+| Subset | 20 | 21 | 2.29 | 172.30 |
+
+All 3,002 decisions agreed with a full-depth audit. Flex saved 21.74% against Full (paired 99.5% interval 13.28% to 29.86%). It was 2.97% slower than Double on average (savings interval $[-10.92,1.85]$ percent). Only the Full comparison met the prespecified criterion of a positive lower confidence limit and at least 3% point savings across the nine comparisons. Even eliminating Double's scoring time would save only 2.96% at unchanged training and setup costs. Including stream generation reduced the observed Flex saving against Full to 8.68%. Policy development cost another 10.35 seconds. The search over all 65,535 nonempty schedules selected checks six through ten for both subset methods. That decision preserved all pilot successes and lost seven evaluation successes.
+
+### Personalization with frozen movies
+
+The [second study](retrieval/ONLINE.md) fits movies using positives up to a historical cutoff, then freezes the catalog. For each user with no earlier positive and at least 21 later positives, we update the user's vector on the first 20 and reserve the 21st as the target. We replay those updates chronologically. The panel includes users who have not yet received an update, initially scored with a zero vector. The fixed future labels and selection on subsequent activity make this an offline experiment. The target is 158 hits among 1,552 users.
+
+Dirty refreshes every changed user at the next check. Lazy refreshes the earliest pending users only until the decision is certified. Stack starts with the most recently queued users. These are simple forms of [demand-driven computation](https://matthewhammer.org/adapton/adapton-pldi2014.pdf). Let $h$ be the number of verified hits and $u$ the number of users with an unverified change. At most $h+u$ users can be hits. Following a rejection, even if every event creates a new hit, the next $T-1-h-u$ events cannot produce a passing checkpoint at target $T$. Jump applies this skipping rule to Dirty and Wait applies it to Lazy.
+
+**Table 4.** Personalization time per verified success in milliseconds by number of events between checks. Every method hit on 26 of 28 starts per setting. Counts in the last two columns sum all user refreshes by Wait and the hindsight minimum over those 28 starts, including failures.
+
+| Events | Dirty | Jump | Lazy | Wait | Refreshes | Minimum |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 8.73 | 7.93 | 7.64 | 7.76 | 43,162 | 40,152 |
+| 64 | 7.90 | 7.78 | 7.65 | 7.69 | 42,724 | 39,787 |
+| 512 | 7.81 | 7.78 | 7.74 | 7.69 | 42,426 | 39,322 |
+
+All 1,176 outcomes matched full recomputation from the corresponding start. At eight events Wait saved 11.08% against Dirty (99.7% interval 9.59% to 12.69%), 7.22% against Stack and 2.07% against Jump (0.16% to 3.79%). Jump therefore prevented a win under the 3% criterion. The saving over Dirty fell to 6.00% with event generation and 0.56% including historical training. Four of fifteen comparisons passed and no frequency cleared all four controls. The [complete results](retrieval/REPLAY.md) include late starts and the cost of checking ten previous outrankers again. No late-start comparison passed.
+
+![Figure 2. Exact user refreshes and time per success in the personalization replay. The dashed segments in A mark the minimum refresh count with hindsight. In B positive values favor Wait over the named control. Bars are 99.7% paired intervals. The dotted line marks the 3% threshold for the point estimate.](figures/online.png)
+
+**Which work disappeared?** Wait and Lazy must refresh the same users. An update can increase $h+u$ by at most one. Every skipped check would therefore have returned without reading a user or changing the queue. By induction the two states coincide at the next actual check. The receipts confirm identical refresh and dot-product counts in all 84 matched paths. Changing the queue order matters more here. At eight events Stack bought 202,908 refreshes and Lazy bought 43,162.
+
+**A hindsight benchmark.** A user's answer remains valid from an update until that user's next update. View each such period as an interval. Failed checks need a prescribed number of certified misses. The first pass needs certified hits. Subtract the initially known answers still valid at each check. With foresight the exact minimum number of paid refreshes is the sum of the two [interval covering optima](retrieval/ORACLE.md). Sweep checks in order, filling each deficit with the available intervals that end latest.
+
+We applied this comparison retrospectively to the recorded paths. At eight events it leaves 3,010 refreshes between Wait and the minimum. Of these, 2,451 were excess miss checks while certifying failures, 541 were excess hit checks and 18 were misses checked during a pass. Across all three frequencies foresight could remove only 6.87% to 7.32% of Wait's refreshes under this model. Faster evaluation of an individual user or a change in what constitutes a certificate lies outside this comparison.
+
+## 6. Implications and limits
 
 For a new workload, first specify whether a later success is useful. Measure delayed full validation if it is. Otherwise compare a cheap uniform screen with a single paid margin ranking. Before adding another ranking update, replay the two orderings on pilot trajectories. If they rarely move the decisive error past a batch boundary, there is little opportunity to save computation by changing that order alone. Check the full training clock because packing costs, memory layout and ordinary run-to-run variation can still reverse the result.
 
-The evidence supports this diagnostic on the recorded trajectories. It does not show that a procedure learned on one machine can choose the best method on a new one. Our timed workloads use short runs, a single evaluation panel per dataset and shared CPUs. AG News repeats the same seeds across hosts. Covertype has few repeated failures. There is no independent laboratory replication, GPU-scale dense training study or evidence for accuracy at convergence. The minimax game describes a worst case under particular information constraints. Its optimality need not survive ranking information, group-dependent memory layout, or a misspecified turnover cap.
+The evidence supports this diagnostic on the recorded trajectories. It does not show that a procedure learned on one machine can choose the best method on a new one. Our timed workloads use short runs, a single evaluation panel per dataset and shared CPUs. AG News repeats the same seeds across hosts. Covertype has few repeated failures. The two MovieLens studies reuse the same corpus, use a simple factor model and measure short CPU runs. They provide no test of large neural recommenders. The scoring audit shares native code with the methods tested. There is no independent laboratory replication, GPU-scale dense training study or evidence for accuracy at convergence. The minimax game describes a worst case under particular information constraints. Its optimality need not survive ranking information, group-dependent memory layout, or a misspecified turnover cap.
 
-## 6. Reproducibility
+## 7. Reproducibility
 
-The [AG News archive](scale/README.md) and [Covertype archive](dense/README.md) contain the prospective protocols, development choices, raw timing records, replay commands and tests. We report failed comparisons and distinguish subsequent mathematical and trajectory analyses from prespecified outcomes. Appendix N gives the invariant ordering and empirical bound. Appendices O and P give the search and batch proofs. The supplement preserves the earlier validation studies and their proofs. This AI-assisted draft has received internal checks and no external peer review.
+The [AG News archive](scale/README.md) and [Covertype archive](dense/README.md) contain the prospective protocols, development choices, raw timing records, replay commands and tests. We report failed comparisons and distinguish subsequent mathematical and trajectory analyses from prespecified outcomes. Appendix N gives the invariant ordering and empirical bound. Appendices O and P derive the search and batch values. Appendices Q and R give the two-price classification and the sharp batch bounds. Appendix S gives the hindsight benchmark. The [joint training](retrieval/REPORT.md) and [personalization](retrieval/REPLAY.md) studies include timing records and code. The [literature audit](retrieval/PRIOR.md) identifies results that overlap with our contributions. The supplement preserves the earlier validation studies and their proofs. This AI-assisted draft has received internal checks and no external peer review.
 
 ## Supplementary analyses
 
@@ -241,7 +316,7 @@ The proof controls gross reward by the successive ratios of cumulative correct-s
 
 For $a=0.01$ and $b=1$, eleven possible looks give $U_{11}=3.026$ and arbitrarily many give $3.412$ to three decimals. Ignoring additional charges would instead give a gross-reward envelope of $1+\ln(100)=5.605$. These are worst cases over information structures. The uniform panel below imposes much more structure.
 
-![Figure 2. Two different benchmarks. A shows the largest adaptive price factor over nested experiments at failure share one. Dotted lines give the limits as the grid grows. B shows the best single-look gross saving on a large uniform panel with one failing count, as a percentage of full work conditional on failure.](figures/bounds.png)
+![Figure 3. Two different benchmarks. A shows the largest adaptive price factor over nested experiments at failure share one. Dotted lines give the limits as the grid grows. B shows the best single-look gross saving on a large uniform panel with one failing count, as a percentage of full work conditional on failure.](figures/bounds.png)
 
 ## S3. From nested information to a finite panel
 
@@ -369,7 +444,7 @@ The two earliest studies used the within-start average of two full controls for 
 
 On a passive path the first passing checkpoint is determined independently of screening randomness. A valid marginal test there suffices for that first hit if sampling is independent of the path and predictions are invariant to batching and order. History-dependent tests require the corresponding conditional protection. The 1% cap is per protected decision. It does not control the chance of any error across all starts or guarantee recovery after a miss.
 
-![Figure 3. Validation images and elapsed time per verified hit in two studies with 36 starts per task. Bars are paired intervals for time. A negative reduction means the screen cost more. The two-look comparator already removes most of the work saved by the joint policy.](figures/training.png)
+![Figure 4. Validation images and elapsed time per verified hit in two studies with 36 starts per task. Bars are paired intervals for time. A negative reduction means the screen cost more. The two-look comparator already removes most of the work saved by the joint policy.](figures/training.png)
 
 ### What the clocks showed
 
@@ -391,7 +466,7 @@ The calibration timed 23 chunk sizes in 12 interleaved repetitions for each comb
 
 The [frozen forecasts](dial/FREEZE.md) precede the evaluation clocks. The count archives were public, and the later schedules entered the whole-loop predictions. For each of 28 cells, 160 sampled checks shared their prefix counts across four policies timed in random order. These counts determined when to stop. Random inputs and random weights determined how long scoring took. The 4,480 sampled checks are repeated draws from four streams. They do not represent 4,480 independent training runs.
 
-![Figure 4. Frozen forecasts and subsequent measurements relative to a single full batch. The dashed line denotes perfect prediction. Vertical bars show 95% bootstrap intervals over sampled checks. Each panel contains 28 cells, all on one computer.](figures/forecast.png)
+![Figure 5. Frozen forecasts and subsequent measurements relative to a single full batch. The dashed line denotes perfect prediction. Vertical bars show 95% bootstrap intervals over sampled checks. Each panel contains 28 cells, all on one computer.](figures/forecast.png)
 
 ### Which forecasts survived?
 
@@ -407,7 +482,7 @@ Across 822 passing draws, two distinct checks were wrongly rejected by at least 
 
 We replayed 36 archived starts per stream with six policies each. The clock covered initialization, optimization steps on random inputs and the checks. All 864 executions finished with no recorded screening miss. The delayed baseline omitted all checks before the earliest recorded hit in its evaluation stream. This uses hindsight and cannot skip a recorded first hit. On both plain streams it skipped no checks, so differences between full and delayed full reflect repeated timing of the same schedule.
 
-**Table 3.** Total seconds across 36 replayed starts. Delay uses full validation at the hindsight start. Combined applies the adaptive screen at that same start. The single and adaptive columns retain the original grid.
+**Table 5.** Total seconds across 36 replayed starts. Delay uses full validation at the hindsight start. Combined applies the adaptive screen at that same start. The single and adaptive columns retain the original grid.
 
 | Stream | Full | Single | Adaptive | Delay | Combined |
 |---|---:|---:|---:|---:|---:|
@@ -450,11 +525,11 @@ $$
 $$
 A passing pattern can agree through $\tau-1$ by being correct thereafter. Coupling the decisions shows that at most $\alpha$ probability can be spent before $\tau$. Spending this probability at item one and otherwise inspecting until $\tau$ attains the bound. Averaged over all checks with zero reward on passes, the [fixed-order ceilings](priority/FIXED_ORDER.md) are 0.16414 and 0.34044 rounded up. The ranked single rule exceeds them by at least 23.0% and 5.7%. It uses the same ranking but draws a uniform complement, so the test can infer failure before the decisive error. Other randomized uses of historical scores remain open competitors.
 
-![Figure 5. A compares single-look prices on the eleven-length grid. The pale extensions reach upper bounds for any uniform adaptive rule on that grid. B compares ranked multistage training with full and uniform multistage validation. The rows follow the same task order as A. Bars are paired 97.5% intervals. The dashed line marks the 3% target.](figures/priority.png)
+![Figure 6. A compares single-look prices on the eleven-length grid. The pale extensions reach upper bounds for any uniform adaptive rule on that grid. B compares ranked multistage training with full and uniform multistage validation. The rows follow the same task order as A. Bars are paired 97.5% intervals. The dashed line marks the 3% target.](figures/priority.png)
 
 ### What the clock charged
 
-**Table 4.** Mean milliseconds per verified hit across 20 starts per task. Each observed time includes initialization and any reordering of inputs. The four auxiliary models are charged separately below.
+**Table 6.** Mean milliseconds per verified hit across 20 starts per task. Each observed time includes initialization and any reordering of inputs. The four auxiliary models are charged separately below.
 
 | Screening rule | MNIST forecast | MNIST time | Fashion forecast | Fashion time |
 |---|---:|---:|---:|---:|
@@ -476,7 +551,7 @@ A [supplementary replay](priority/SCHEDULES.md) optimized a common subset of ful
 
 A [retrospective check](priority/CACHE.md) used the same panel identities across training starts on noisy CIFAR-100 and Tiny ImageNet. We took the last complete predictions of earlier full runs and ranked by prior correctness. Correct answers were rare on these low-target tasks, so the inspected group prioritized likely correct examples. The targets were 486 and 117 out of 6,000. Two rules kept the group and prefix fractions from the ranked single policies above. We retained the original grids in the later full arms, totaling 1,062 checks over 144 starts.
 
-**Table 5.** Prices as fractions of full image work. The uniform column rounds the upper bound over all adaptive lengths up. The other columns round ranked single prices down. Four and All use the last four or all earlier starts. Rules A and B inspect groups of 750 and 1,500 in total prefixes of 2,500 and 3,000.
+**Table 7.** Prices as fractions of full image work. The uniform column rounds the upper bound over all adaptive lengths up. The other columns round ranked single prices down. Four and All use the last four or all earlier starts. Rules A and B inspect groups of 750 and 1,500 in total prefixes of 2,500 and 3,000.
 
 | Network and data | Uniform | Four A | Four B | All A | All B |
 |---|---:|---:|---:|---:|---:|
@@ -528,7 +603,7 @@ The repeated computation of hypergeometric thresholds offered a controlled inter
 
 The [follow-up protocol](fast/PROTOCOL.md) transferred the policies without refitting to 24 new eight-start campaigns per task. We reused the two panels. Two randomized Latin blocks of twelve campaigns balanced arm position within task. The twelve arms included three screens transferred to the later grid. All 4,608 attempts eventually succeeded. The [audit](fast/REPORT.md) compared all 345,100 entries across 160 distinct tables. Margin and Legacy produced identical cached scores, predictions on inspected items, chunks, decisions and hits. This paired comparison isolates the implementation change. Differences between studies also include new seeds and machine conditions.
 
-**Table 6.** Measured milliseconds per verified hit, including ranking and setup. Original and Fast use different groups of training seeds. Within Fast, Legacy repeats Margin with the original decision tables on exactly the same seeds. Late variants transfer the screened policies to the development-selected delay. A dash marks an arm absent from the original comparison.
+**Table 8.** Measured milliseconds per verified hit, including ranking and setup. Original and Fast use different groups of training seeds. Within Fast, Legacy repeats Margin with the original decision tables on exactly the same seeds. Late variants transfer the screened policies to the development-selected delay. A dash marks an arm absent from the original comparison.
 
 | Strategy | Original F | Fast F | Original K | Fast K |
 | --- | ---: | ---: | ---: | ---: |
@@ -547,7 +622,7 @@ The [follow-up protocol](fast/PROTOCOL.md) transferred the policies without refi
 
 F denotes Fashion-MNIST and K denotes KMNIST. Original used 16 campaigns of eight starts per strategy and task. Fast used 24 campaigns of eight. Each pair of strategies shared training seeds within a study. Arbitrary-precision arithmetic and interval arithmetic made the same decisions throughout the paired implementation comparison.
 
-![Figure 6. Time saved per verified hit with the accelerated implementation. Positive values favor the named ranked method. Points use total elapsed time divided by verified successes. Bars give paired 97.5% campaign bootstrap intervals conditional on the observed panel. Late changes the first eligible checkpoint. Legacy changes only the table implementation.](figures/cache.png)
+![Figure 7. Time saved per verified hit with the accelerated implementation. Positive values favor the named ranked method. Points use total elapsed time divided by verified successes. Bars give paired 97.5% campaign bootstrap intervals conditional on the observed panel. Late changes the first eligible checkpoint. Legacy changes only the table implementation.](figures/cache.png)
 
 ### The implementation passed its test
 
@@ -571,7 +646,7 @@ We divided the previous training pool into 23,136 training and 12,288 validation
 
 Each of ten strategies used 20 paired campaigns of eight starts per task. The point estimates charge the first campaign. The 97.5% intervals resample only the subsequent 19 campaigns in pairs. They describe performance after initial setup, conditional on the panel and observed history. Union may still incur related costs across campaigns. Having seen the previous results, we restricted the first-hit condition in this new protocol to Margin and Uniform. The earlier joint failure stands.
 
-**Table 7.** Time per verified hit with persistent thresholds, in milliseconds. All includes the first build. Warm omits the first campaign. First counts exact first hits across all 160 starts. The Python arms use arbitrary-precision integers.
+**Table 9.** Time per verified hit with persistent thresholds, in milliseconds. All includes the first build. Warm omits the first campaign. First counts exact first hits across all 160 starts. The Python arms use arbitrary-precision integers.
 
 | Strategy | F all | F warm | F first | K all | K warm | K first |
 |---|---:|---:|---:|---:|---:|---:|
