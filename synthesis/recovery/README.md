@@ -47,7 +47,7 @@ check. A removed full check saves F = h + 6,000 c + r.
 | tiny200 | images, reads, setup | 57.9 | 51.4 to 65.0 | 56.5 to 60.1 | 21.3 |
 
 The last column is the value of h at which the late start would match the two-look rule.
-The ranges resample starts and are pointwise. They say nothing about error in the linear
+The ranges resample starts 2,000 times and are pointwise. They say nothing about error in the linear
 model, which ignores chunk steps, the cost of scoring reordered data and clock drift.
 
 If h is near zero, the no-miss late start saves about 9.5% to 9.9% on noisy CIFAR-100 and
@@ -71,14 +71,18 @@ shows that floor, what the line says about startup if a check costs the three-te
 On noisy CIFAR-100 the constraint does not bind at the modelled price. On Tiny ImageNet
 the fitted line and a 57.9 ms check need a startup of −329 ms. That does not show that the
 check costs more. Setting a to zero and refitting t raises the root mean squared error by
-about 4 ms on 190 ms. The floor itself also moves widely when starts are resampled. The
-line is a long extrapolation from the recorded stopping times back to update L.
+about 4 ms on 190 ms. The refit's total over all
+starts is 0.3% above the recorded total. The floor itself also moves widely when starts are
+resampled: with 2,000 draws its upper limit on Tiny ImageNet is 189 ms for the published seed, and
+197 to 205 ms for three seeds with 20,000 draws. The line is a long extrapolation from the recorded stopping times back to update L.
 
 Seconds per verified hit under both nonnegative readings follow. A range in the middle
-column runs from share 1 with immediate recovery to the floor with no recovery. The last
+column runs from share 1 with immediate recovery to the floor with no recovery. Share 1 means
+that training steps cost nothing, so that end is a limit, not a plausible price. The last
 column prices an extra interval at the refitted 10 t + F. Its ranges cover recovery only,
-and it uses the modelled check price as if it were exact, with no overhead. Neither column
-charges calibration.
+and it uses the modelled check price as if it were exact, with h = 0. **That choice is the least
+favorable to a late start**, because a removed check also removes h. Neither column charges
+calibration.
 
 | Task | Policy | First hits missed | Fitted line held, s per hit | Refit at the modelled check, s per hit |
 |---|---|---:|---:|---:|
@@ -108,6 +112,22 @@ after the refit, which loses under every continuation. The archive therefore
 establishes neither policy as faster. Neither column bounds the true time: both assume
 the linear model.
 
+The refit repeated with a positive overhead shows how much rests on h = 0.
+Two looks took 1.102 s and 2.711 s.
+
+| Overhead h, ms | noisy100, 2 more skipped, s per hit | RMSE, ms | tiny200, 4 more skipped, s per hit | RMSE, ms |
+|---:|---:|---:|---:|---:|
+| 0 | 1.156 | 139.66 | 2.891 | 193.78 |
+| 10 | 1.133 | 139.66 | 2.807 | 191.87 |
+| 20 | 1.111 | 139.66 | 2.722 | 190.57 |
+| 25 | 1.099 | 139.66 | 2.680 | 190.14 |
+| 30 | 1.088 | 139.66 | 2.637 | 189.86 |
+| 40 | 1.066 | 140.58 | 2.552 | 189.73 |
+
+On both tasks the late start loses at 20 ms and wins at 25 ms. The full arm cannot rule this out.
+On Tiny ImageNet the fit improves steadily up to 40 ms, and on noisy CIFAR-100 it is unchanged up
+to 30 ms.
+
 Some screened-arm fits return negative read or setup costs: −0.18 ms per read and −17.9 ms
 of setup on noisy CIFAR-100, and −0.04 and −0.28 ms per read on Tiny ImageNet. A negative
 cost is not physical. These are warnings about the linear model, and the script prints
@@ -116,7 +136,11 @@ them.
 **Conditional prediction to test.** Suppose a removed check takes less than 77.9 ms on noisy
 CIFAR-100 and 79.2 ms on Tiny ImageNet, training is otherwise unchanged and no first hit is
 lost. Then two and four more skipped checks respectively will save less time per verified hit
-than the two-look rule. A session that times `full`, the two-look rule and these fixed skips
+than the two-look rule. The check price of 77.9 or 79.2 ms was worked out from this archive's
+two-look saving. For a new session the prediction also assumes that two looks again save 13.73% and
+19.85%, that the check counts are similar and that the total time per start is about the same. If
+any of these changes, recompute the break-even price from that session's own two-look arm. A
+session that times `full`, the two-look rule and these fixed skips
 as paired arms in rotating order would test both the price and the outcome. A late start
 that saves as much as two looks or more would count against this condition or the model.
 

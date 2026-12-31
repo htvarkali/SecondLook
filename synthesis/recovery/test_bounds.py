@@ -43,6 +43,24 @@ class BoundTests(unittest.TestCase):
                 for a, b in zip(got, enumerate_extremes(starts, horizon, skip, price, share)):
                     self.assertAlmostEqual(a, b)
 
+    def test_missed_starts_pay_for_recovery(self):
+        # Per hit times and break-even shares against explicit paths, with first hits missed.
+        plain = [(1, True), (2, True), (4, True), (5, False), (5, True)]
+        horizon, price, skip = 5, 10.0, 2
+        starts = [(n, solved, price * n, 0.8 * price * n) for n, solved in plain]
+        missed, best, worst = bounds.extremes(starts, horizon, skip)
+        self.assertEqual((missed, best, worst), (2, (3, 4), (7, 2)))
+        two_looks = sum(s[3] for s in starts) / 4
+        for side, (extra, hits) in enumerate((best, worst)):
+            for share in (0.2, 0.7, 1.0):
+                got = bounds.per_hit(starts, price, skip, share * price, extra, hits)
+                want = enumerate_extremes(plain, horizon, skip, price, share)[side]
+                self.assertAlmostEqual(1000 * got, want)
+            share = bounds.break_even(starts, price, skip, extra, hits)
+            self.assertAlmostEqual(
+                enumerate_extremes(plain, horizon, skip, price, share)[side], two_looks
+            )
+
     def test_prices_are_not_separately_identified(self):
         first, fixed, step, check = 140, 500.0, 4.0, 40.0
         for shift in (-10.0, 25.0):
@@ -78,6 +96,7 @@ class BoundTests(unittest.TestCase):
         self.assertIn(bounds.cost_table(), text)
         self.assertIn(bounds.startup_table(), text)
         self.assertIn(bounds.time_table(), text)
+        self.assertIn(bounds.overhead_table(), text)
 
     def test_refit_matches_a_grid_search(self):
         # Grids of checks, check price, true startup and step: interior and both boundaries.

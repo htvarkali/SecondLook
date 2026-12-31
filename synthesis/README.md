@@ -12,6 +12,7 @@ The article combines five closed timing experiments and a new three-start develo
 | What if decisions omit whole checkpoints? | [Conditional coverage and joint scheduling](GRID.md) · [Prior art](GRID_PRIOR.md) | [Synthetic optimizer](COUPLED.md) · [Replay of 208 starts](SCHEDULE.md) |
 | How much screening remains after a late start? | [Scripted timing pilot](overlap/PREREG.md) | [Failed forecast and overlap bounds](overlap/README.md) |
 | Can a late start beat the two-look rule? | [Partial identification with missed hits](recovery/README.md) | [Replication receipts](../replicate/results/attempts.jsonl) |
+| When does a screen save time, and when should we abstain? | [Rule written before the forecasts](predict/DECLARED.md) | [Archived replay and earlier failures](predict/README.md) |
 | How strong should a residual control be? | [AdamW by validation batch size](CONTROL.md) | [Same-host CPU and MPS](BACKEND.md) |
 | Is the opportunity large at 55% on a wider network? | [Frozen development design](../transferlab/PROTOCOL.md) | [Negative result](../transferlab/results/REPORT.md) · [Costs](../transferlab/results/NOTES.md) |
 | Could changing the target create apparent room to save time? | [Post hoc grid comparison](OPPORTUNITY.md) | [Raw checkpoints](../transferlab/results/attempts.jsonl) |

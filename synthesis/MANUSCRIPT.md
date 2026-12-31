@@ -130,6 +130,8 @@ The [residual replication](../replicate/PROTOCOL.md) compared six policies on 36
 
 The additional claim required positive lower endpoints for joint against fixed, two looks and flexible on both tasks. It would have failed even with enough hits. The matched-cutoff comparison in the last row also leaves the specific benefit of choosing the next length unresolved.
 
+**The first check may have come too early.** The residual network used first-check times calibrated on the plain network. In this replication, 72 of 235 failed checks on CIFAR and 144 of 469 on Tiny came before any start had a hit. They supplied about 37% of the images the two-look rule avoided on each task. A later start might remove those checks without a screen. This count uses hindsight. A start taken from the earliest hit in the previous residual session would have missed 7 of 32 and 3 of 17 first hits. The [archive cannot decide](recovery/README.md) whether a still later full schedule matches the two-look rule, because neither the fixed cost of a removed check nor the path after a missed hit was recorded.
+
 ### Plain network with faster full validation
 
 The [plain experiment](../plaincheck/PROTOCOL.md) compared two implementation changes with the same stock AdamW and optimized full check. **Flat** used one parameter vector and a matching gradient vector for AdamW, retaining the prior full check in batches of at most 512. **Packed full** also scored the entire panel in one forward pass. Each screen shared the packed optimizer and used one forward pass per requested chunk. **Fresh** repeated the uniform one-look rule with a new permutation at every check. History changed both the ordering and the conditional cutoff.
@@ -171,6 +173,14 @@ $$
 In a [separate synthetic benchmark](../plaincheck/THRESHOLD.md), even free reordering at 3,584 images required 74.6% early exits to save 5% on plain CIFAR. Preserving every hit allowed at most 61/97, or 62.9%. That estimate assumes the same prefix at every check and fixed costs.
 
 An [exploratory calculation](../plaincheck/ENVELOPE.md) instead allowed an oracle to choose full validation or any of eleven uniform prefixes using the true count at each check. Each count test had to be valid conditional on the chosen length and history. The calculation forced completion at true hits, fixed the reference path and used [separately measured prices](../plaincheck/ORACLE.md). The resulting estimated ceilings were 2.49% and 5.92%. They do not bound time after a real missed hit, history-based sampling, multiple reads, or policies that distribute risk across lengths.
+
+### Could the savings have been forecast?
+
+An additive timing model had already failed once. In a [synthetic pilot](overlap/README.md) it missed a two-point tolerance in 10 of 12 comparisons and predicted the wrong direction in three. Six timing blocks were too few for that tolerance: the 95% half-width exceeded two points in every condition. Block scatter could account for seven of the ten misses. The other three remain unexplained.
+
+We then [wrote down a rule](predict/README.md) and replayed it on the archive in time order. The outcomes were already known, so this is not a prospective test. A screen that avoids $U$ images with $R$ extra reads saves time in the linear model when $cU>rR+A$, where $c$, $r$ and $A$ price an image, a read and the setup. Prices come from one earlier session, and noise from the identical control arms of the second experiment. The rule names a sign only when a 95% range excludes zero. It abstains when the network or code has changed.
+
+Given the check counts of the target session, the rule abstained on all six plain contrasts and called all ten residual contrasts correctly. Those ten share one session, and always predicting a saving would also have been right on them. With counts taken from the earlier eight starts, the range missed the recorded saving on Tiny in all three contrasts available. The −14.52% result on plain CIFAR lies outside the range as well. One start accounts for most of that loss. Without it the loss is 5.16%, but we have no recorded cause and no ground for removing it. Against a still later full schedule the rule abstains on both tasks.
 
 ### How much can randomized lengths buy?
 
@@ -233,6 +243,8 @@ If the variance scale stays bounded, the near-indistinguishability of the first 
 An [exact enumeration](LINEAR_CHECK.md) covered 11,502 combinations of small panels, grids, failing counts and risk levels. At 1% risk the largest ratio for three looks was 1.901, below the general bound of 2.8. These checks test the recursion. They cannot establish an asymptotic result.
 
 **Numerical limits on the experimental grid.** At 1% risk, we also [certified bounds](GRID_BOUND.md) using the eleven lengths 512 through 5,632 on a 6,000-image panel. For each failure count, the sequential reward is bounded by the sum of reward drops times the corresponding single-look powers. A nonnegative weighted sum of single-look rewards that covers this bound for every count also covers it for every mixture. The sum of the weights is a valid factor. We verified the inequalities with outward-rounded powers and integer arithmetic. Across all 165 three-look subsets, the largest certificate was 2.48199 for each of the two targets, compared with 2.8 in the unrestricted model. With all eleven looks it was 3.18830 at target 486 and 3.18059 at target 117. These bounds need not be attainable and apply to saved images under the stated free-look assumptions.
+
+The three-look number follows from the lengths alone. Summing the reward drops with $g_i\pi_i\le G_1$ gives $H_d\le G_1\,[d-\sum_{i<d}g_{i+1}/g_i]$. On lengths 512, 4,608 and 5,632 this is $3-1392/5488-368/1392\approx2.48199$, the largest value over all three-look subsets. The drop from 2.8 therefore reflects the coarse grid. It does not measure the gap $\eta(\alpha,d)$ in the theorem.
 
 ### A different limit when the tolerated risk vanishes
 

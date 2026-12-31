@@ -6,6 +6,8 @@ The current paper asks how much more a sequence of partial checks can save than 
 
 The [new scheduling analysis](synthesis/GRID.md) charges recovery after missed hits. In [208 archived starts](synthesis/SCHEDULE.md), the effect on expected checks per hit depended on the architecture. The [residual baseline test](synthesis/CONTROL.md) and [backend comparison](synthesis/BACKEND.md) use synthetic inputs. See the [review responses](synthesis/GRID-REVIEW.md).
 
+**When does a screen save time?** An [archived replay](synthesis/predict/README.md) of a rule using only earlier prices abstained on the plain network and called the residual savings correctly when given the check counts. It abstains against a still later full schedule, a [comparison the archive cannot settle](synthesis/recovery/README.md).
+
 Five live studies include 1,680 timed attempts. None passed its primary test on both datasets.
 
 In the [wider CIFAR-10 study](transferlab/results/REPORT.md), all three starts cleared the 55% target on the first scheduled check. This left no failed check for screening to shorten. The variant is closed. The [retrospective schedule calculation](synthesis/OPPORTUNITY.md) asks how much opportunity remains even if all failed checks are free. All timings come from a single device.

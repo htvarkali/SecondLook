@@ -264,6 +264,29 @@ def time_table():
     return "\n".join(lines)
 
 
+def overhead_table():
+    """Refit at the modelled check plus a fixed overhead h, at the largest skip with no miss."""
+    lines = [
+        "| Overhead h, ms | noisy100, 2 more skipped, s per hit | RMSE, ms |"
+        " tiny200, 4 more skipped, s per hit | RMSE, ms |",
+        "|---:|---:|---:|---:|---:|",
+    ]
+    data = []
+    for task in TASKS:
+        starts, horizon = load(task)
+        skip = max(k for k in SKIPS if extremes(starts, horizon, k)[0] == 0)
+        data.append((starts, horizon, skip, modelled_check(task)))
+    for overhead in (0, 10, 20, 25, 30, 40):
+        cells = []
+        for starts, horizon, skip, check in data:
+            price = check + overhead
+            fitted = refit(starts, horizon, price)
+            time = per_hit(starts, 0.0, skip, price, 0, sum(s[1] for s in starts))
+            cells.append(f"{time:.3f} | {rmse(starts, horizon, *fitted, price):.2f}")
+        lines.append(f"| {overhead} | {' | '.join(cells)} |")
+    return "\n".join(lines)
+
+
 def extremes(starts, horizon, skip):
     """(extra intervals, verified hits) under the best and worst continuation."""
     if not 0 <= skip < horizon:
@@ -357,3 +380,4 @@ if __name__ == "__main__":
     print(cost_table())
     print(startup_table())
     print(time_table())
+    print(overhead_table())
