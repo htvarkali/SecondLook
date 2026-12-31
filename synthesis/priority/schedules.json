@@ -1,0 +1,400 @@
+{
+  "post_hoc_additive_replay": true,
+  "tasks": {
+    "digits": {
+      "candidate_subsets": 32767,
+      "evaluation_hindsight": {
+        "best_late": {
+          "development": null,
+          "evaluation": {
+            "delayed": 0,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 941.64259185,
+            "total_delay_updates": 0,
+            "total_ns": 18832851837
+          },
+          "steps": [
+            256,
+            272,
+            288,
+            304,
+            320,
+            336,
+            352,
+            368,
+            384,
+            400,
+            416,
+            432,
+            448,
+            464,
+            480
+          ]
+        },
+        "best_subset": {
+          "development": null,
+          "evaluation": {
+            "delayed": 0,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 941.64259185,
+            "total_delay_updates": 0,
+            "total_ns": 18832851837
+          },
+          "steps": [
+            256,
+            272,
+            288,
+            304,
+            320,
+            336
+          ]
+        },
+        "preserve_first": {
+          "development": null,
+          "evaluation": {
+            "delayed": 0,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 941.64259185,
+            "total_delay_updates": 0,
+            "total_ns": 18832851837
+          },
+          "steps": [
+            256,
+            272,
+            288,
+            304,
+            320,
+            336
+          ]
+        }
+      },
+      "fitted": {
+        "all_checks": {
+          "development": {
+            "delayed": 0,
+            "hits": 12,
+            "lost": 0,
+            "ms_per_hit": 1206.2944090833332,
+            "total_delay_updates": 0,
+            "total_ns": 14475532909
+          },
+          "evaluation": {
+            "delayed": 0,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 941.64259185,
+            "total_delay_updates": 0,
+            "total_ns": 18832851837
+          },
+          "steps": [
+            256,
+            272,
+            288,
+            304,
+            320,
+            336,
+            352,
+            368,
+            384,
+            400,
+            416,
+            432,
+            448,
+            464,
+            480
+          ]
+        },
+        "best_late": {
+          "development": {
+            "delayed": 0,
+            "hits": 12,
+            "lost": 0,
+            "ms_per_hit": 1172.3836174166668,
+            "total_delay_updates": 0,
+            "total_ns": 14068603409
+          },
+          "evaluation": {
+            "delayed": 8,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 945.28442105,
+            "total_delay_updates": 176,
+            "total_ns": 18905688421
+          },
+          "steps": [
+            272,
+            288,
+            304,
+            320,
+            336,
+            352,
+            368,
+            384,
+            400,
+            416,
+            432,
+            448,
+            464,
+            480
+          ]
+        },
+        "best_subset": {
+          "development": {
+            "delayed": 2,
+            "hits": 12,
+            "lost": 0,
+            "ms_per_hit": 1149.94831525,
+            "total_delay_updates": 64,
+            "total_ns": 13799379783
+          },
+          "evaluation": {
+            "delayed": 15,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 979.14375845,
+            "total_delay_updates": 496,
+            "total_ns": 19582875169
+          },
+          "steps": [
+            288,
+            320,
+            336,
+            384
+          ]
+        },
+        "preserve_first": {
+          "development": {
+            "delayed": 0,
+            "hits": 12,
+            "lost": 0,
+            "ms_per_hit": 1152.8002111666667,
+            "total_delay_updates": 0,
+            "total_ns": 13833602534
+          },
+          "evaluation": {
+            "delayed": 11,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 952.4038063,
+            "total_delay_updates": 240,
+            "total_ns": 19048076126
+          },
+          "steps": [
+            272,
+            288,
+            320,
+            336,
+            384
+          ]
+        }
+      }
+    },
+    "fashion": {
+      "candidate_subsets": 2097151,
+      "evaluation_hindsight": {
+        "best_late": {
+          "development": null,
+          "evaluation": {
+            "delayed": 7,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 1497.9956667,
+            "total_delay_updates": 288,
+            "total_ns": 29959913334
+          },
+          "steps": [
+            256,
+            272,
+            288,
+            304,
+            320,
+            336,
+            352,
+            368,
+            384,
+            400,
+            416,
+            432,
+            448,
+            464,
+            480
+          ]
+        },
+        "best_subset": {
+          "development": null,
+          "evaluation": {
+            "delayed": 7,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 1492.8574125,
+            "total_delay_updates": 288,
+            "total_ns": 29857148250
+          },
+          "steps": [
+            256,
+            272,
+            288,
+            304,
+            336
+          ]
+        },
+        "preserve_first": {
+          "development": null,
+          "evaluation": {
+            "delayed": 0,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 1539.55140615,
+            "total_delay_updates": 0,
+            "total_ns": 30791028123
+          },
+          "steps": [
+            208,
+            224,
+            240,
+            256,
+            272,
+            288,
+            304,
+            336
+          ]
+        }
+      },
+      "fitted": {
+        "all_checks": {
+          "development": {
+            "delayed": 0,
+            "hits": 12,
+            "lost": 0,
+            "ms_per_hit": 1094.4246939166667,
+            "total_delay_updates": 0,
+            "total_ns": 13133096327
+          },
+          "evaluation": {
+            "delayed": 0,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 1714.6823957,
+            "total_delay_updates": 0,
+            "total_ns": 34293647914
+          },
+          "steps": [
+            160,
+            176,
+            192,
+            208,
+            224,
+            240,
+            256,
+            272,
+            288,
+            304,
+            320,
+            336,
+            352,
+            368,
+            384,
+            400,
+            416,
+            432,
+            448,
+            464,
+            480
+          ]
+        },
+        "best_late": {
+          "development": {
+            "delayed": 3,
+            "hits": 12,
+            "lost": 0,
+            "ms_per_hit": 1025.4736455,
+            "total_delay_updates": 144,
+            "total_ns": 12305683746
+          },
+          "evaluation": {
+            "delayed": 2,
+            "hits": 20,
+            "lost": 0,
+            "ms_per_hit": 1538.15637915,
+            "total_delay_updates": 80,
+            "total_ns": 30763127583
+          },
+          "steps": [
+            224,
+            240,
+            256,
+            272,
+            288,
+            304,
+            320,
+            336,
+            352,
+            368,
+            384,
+            400,
+            416,
+            432,
+            448,
+            464,
+            480
+          ]
+        },
+        "best_subset": {
+          "development": {
+            "delayed": 0,
+            "hits": 12,
+            "lost": 0,
+            "ms_per_hit": 1014.08438825,
+            "total_delay_updates": 0,
+            "total_ns": 12169012659
+          },
+          "evaluation": {
+            "delayed": 2,
+            "hits": 15,
+            "lost": 5,
+            "ms_per_hit": 2415.0833052,
+            "total_delay_updates": 80,
+            "total_ns": 36226249578
+          },
+          "steps": [
+            176,
+            192,
+            224,
+            240,
+            256,
+            272
+          ]
+        },
+        "preserve_first": {
+          "development": {
+            "delayed": 0,
+            "hits": 12,
+            "lost": 0,
+            "ms_per_hit": 1014.08438825,
+            "total_delay_updates": 0,
+            "total_ns": 12169012659
+          },
+          "evaluation": {
+            "delayed": 2,
+            "hits": 15,
+            "lost": 5,
+            "ms_per_hit": 2415.0833052,
+            "total_delay_updates": 80,
+            "total_ns": 36226249578
+          },
+          "steps": [
+            176,
+            192,
+            224,
+            240,
+            256,
+            272
+          ]
+        }
+      }
+    }
+  }
+}

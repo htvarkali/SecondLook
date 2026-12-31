@@ -1,0 +1,43 @@
+{
+  "scale": 10000000000,
+  "tasks": {
+    "digits": {
+      "census": 1536,
+      "checks": 48,
+      "failures": 28,
+      "length": 5120,
+      "priority_single": [
+        2020523563,
+        2020523565
+      ],
+      "share_of_fail_errors": 0.847229852512361,
+      "strict": true,
+      "strict_all_lengths": true,
+      "uniform_adaptive_upper": 1354029735,
+      "uniform_all_lengths_upper": 1461951060,
+      "uniform_single": [
+        935803881,
+        935803882
+      ]
+    },
+    "fashion": {
+      "census": 3072,
+      "checks": 148,
+      "failures": 128,
+      "length": 6144,
+      "priority_single": [
+        3598860674,
+        3598860676
+      ],
+      "share_of_fail_errors": 0.882940596720724,
+      "strict": true,
+      "strict_all_lengths": true,
+      "uniform_adaptive_upper": 3089043092,
+      "uniform_all_lengths_upper": 3204212673,
+      "uniform_single": [
+        2722994239,
+        2722994240
+      ]
+    }
+  }
+}
