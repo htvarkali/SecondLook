@@ -4,10 +4,17 @@
 
 ## Reproduce SecondLook
 
-The main analysis concerns the break-even price of a partial validation check. The twelve archived distributions, five earlier studies, synthetic timing replay and new priority study answer different questions. All timing measurements use one Mac. The public archive includes the failures and the forecasts committed before the new evaluation began.
+For the three fully charged studies, start with the [cache and arithmetic guide](cache/README.md). It includes the new data attribution, original freezes, tests, audit commands, software versions and cross-checks. The [first campaign](cache/REPORT.md), [implementation intervention](fast/REPORT.md) and [reused tables](warm/REPORT.md) report every comparison. The first two share panels. The third holds out a new subset of the same sources with no overlap with earlier campaign validation panels. All three use separate seeds.
+
+
+The earlier analysis concerns the break-even price of a partial validation check. The twelve archived distributions, five earlier studies, synthetic timing replay and new priority study answer different questions. All timing measurements use one Mac. The public archive includes the failures and the forecasts committed before the new evaluation began.
 
 | Question | Argument | Reproduction |
 |---|---|---|
+| How many visits can pay at a positive price? | [Monotone envelope, depth and exact dual](boundary/MONOTONE.md) | [Gaussian limit](boundary/LIMIT.md) |
+| Can a ranking cover its own costs? | [Sharp credit and price floor](cache/QUALITY.md) | [Empirical profiles](cache/TRANSFER.md) and [code](cache/transfer.py) |
+| Can a policy adapt across hidden counts? | [Finite minimax theorem](cache/MINIMAX.md) | [Rational checks](cache/minimax.py) |
+| Can the decisions stay identical at lower cost? | [Interval arithmetic proof](fast/CUTOFF.md) | [Design](fast/PROTOCOL.md) and [paired timings](fast/REPORT.md) |
 | What does adapting the time buy? | [Limit proof](boundary/LIMIT.md) and [no-gain regions](boundary/UPPER.md) | [Strict witness](boundary/LOWER.md) and [rational certificate](boundary/lower.py) |
 | What does a known group buy? | [Sharp envelope](boundary/SIDE.md) | [Finite upper bound](priority/PRICES.md) and [same-ranking control](priority/FIXED_ORDER.md) |
 | Did ranking save time? | [New study](priority/REPORT.md) | [Offline audit](priority/README.md) and [scheduling comparison](priority/SCHEDULES.md) |

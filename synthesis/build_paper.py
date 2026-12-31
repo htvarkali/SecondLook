@@ -20,7 +20,9 @@ from urllib.parse import urljoin, urlsplit
 ROOT = "https://github.com/htvarkali/SecondLook/blob/main/synthesis/"
 PROOFS = ("PRICE.md", "PANELS.md", "SPENDING.md", "EVIDENCE.md",
           "boundary/UPPER.md", "boundary/LOWER.md", "boundary/LIMIT.md",
-          "boundary/SIDE.md", "boundary/TRANSFER.md")
+          "boundary/SIDE.md", "boundary/TRANSFER.md", "cache/QUALITY.md",
+          "cache/TRANSFER.md", "cache/MINIMAX.md",
+          "boundary/MONOTONE.md")
 ESCAPE = {c: "\\" + c for c in "#%&_{}$"}
 ESCAPE.update({"~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
                "\\": r"\textbackslash{}", "−": r"\ensuremath{-}"})

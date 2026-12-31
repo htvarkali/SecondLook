@@ -1,10 +1,20 @@
 # Choosing when to pay for validation
 
-## Priority study completed
+## The three training comparisons are complete
+
+The [first cache study](cache/REPORT.md) directly measured time spent acquiring and using the ranking. The [implementation experiment](fast/REPORT.md) used new training seeds on those panels and gave the acceleration to all matching controls. The [memoized transfer](warm/REPORT.md) rotated the panels and kept numerical boundaries across campaigns. All three studies are closed. None should be used to choose hyperparameters and then treated as new evidence.
+
+### Most informative next test
+
+Choose a genuinely independent workload and device. Before timing, specify whether a strict first hit or any later hit is valuable. Set a target using an actual training objective. Choose and lock two things on separate pilot starts, the comparison grid and the decision to use a cache or abstain. Compare with full, cheap uniform, single ranked, delayed full and delayed screened checks. Charge all ranking acquisition, table setup, transfers, pilot tuning and failed starts. Keep the costs of development and deployment separate and report their sum over several campaign lengths. Replicate on multiple held-out panels and machines to quantify variation beyond training seeds.
+
+For theory, the [new result](boundary/MONOTONE.md) tests a proposed price by an exact finite-depth optimization in the Gaussian model. A rigorous implementation with numerical upper and lower bounds over the continuous time and likelihood states would help classify the intermediate signals. Another open question is whether a [minimax controller](cache/MINIMAX.md) trained on a pilot error histogram scales to long panels and improves deployment cost under shift.
+
+## Earlier priority study
 
 The [paired test](priority/REPORT.md) missed the end-to-end criterion. The [price comparison](priority/PRICES.md) separated access to a group from additional uniform looks on the recorded distributions. The mathematical [envelope](boundary/SIDE.md) and the [adaptive limit](boundary/LIMIT.md) explain why those comparisons have different scope.
 
-The next practical test should target **cached rankings and amortized packing**. On MNIST, setup spent more than screening saved in validation. Reuse contiguous layouts where valid, charge all data movement, and compare against similarly packed uniform screens, ranked single, full and an independently tuned late start. Preserve uniform random order on each complement. Measure the cost of obtaining every pilot prediction, with separate cases for already available predictions and fresh training. Use disjoint future panels and declare whether the first scheduled hit is required. Test repeated sessions on another device with genuine training targets and enough failures before any general claim.
+The original recommendation was to target **cached rankings and amortized packing**. On MNIST, setup spent more than screening saved in validation. Reuse contiguous layouts where valid, charge all data movement, and compare against similarly packed uniform screens, ranked single, full and an independently tuned late start. Preserve uniform random order on each complement. Measure the cost of obtaining every pilot prediction, with separate cases for already available predictions and fresh training. Use disjoint future panels and declare whether the first scheduled hit is required. Test repeated sessions on another device with genuine training targets and enough failures before any general claim.
 
 The remaining theoretical question is to classify the intermediate shortfalls between the [proved regions](boundary/UPPER.md), including the size of the gap with mixed failing counts. The sharp group envelope optimizes the error arrangement. A bound using only pilot rank accuracy or predicted error concentration would put its assumptions closer to deployment.
 

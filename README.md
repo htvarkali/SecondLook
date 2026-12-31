@@ -1,20 +1,45 @@
 # Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
-**[Paper with nine technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
+**[Paper with thirteen technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
 
 **SecondLook** asks which saves more work during model validation, adapting when to check or using prior models to decide which examples to inspect first. A failing checkpoint may be rejected early. Every reported success still requires a full count.
 
-### Main finding
+### When should a training loop pay for a ranking?
+
+Across three studies we timed **9,856 training attempts on 960 distinct initializations**. Every ranked method paid to learn the ranking and prepare the panel. The comparison changes when a deployment can retain its decision tables.
+
+**With reuse on rotated panels**, the ranked method saved 11.77% and 14.24% against full validation. It beat tuned uniform sampling by 2.03% on Fashion-MNIST and 5.33% on KMNIST. The registered transfer goal passed only on KMNIST. On Fashion-MNIST, ranked screening delayed one first hit and the simpler single ranked look was slightly faster. Intervals for the arithmetic change alone included zero after the first campaign. Delaying full validation was fastest for eventual success but recovered only 98 of the original 320 first hits.
+
+[See transfer results and uncertainty](synthesis/warm/REPORT.md) · [Study design](synthesis/warm/PROTOCOL.md) · [Proof of the finite observation limit](synthesis/boundary/MONOTONE.md)
+
+### When each campaign builds its own tables
+
+**Faster table construction cut time per verified hit by 11.42% on Fashion-MNIST and 6.37% on KMNIST without changing a decision.** In the 4,608-attempt follow-up, the accelerated ranked screen recovered all 384 first hits. Its time includes training, anchor runs, scoring, ranking, data packing and decision tables.
+
+| Mean ms per verified hit | Full | Tuned uniform | Ranked | Delayed full |
+|---|---:|---:|---:|---:|
+| Fashion-MNIST | 88.02 | 77.01 | **73.78** | 66.20 |
+| KMNIST | 125.63 | 110.26 | **105.43** | 87.18 |
+
+Ranked saved **4.19% and 4.38%** against accelerated uniform. The earlier 2,048-attempt study found losses of 4.96% and 2.19%. The follow-up used fresh training seeds on the same two fixed panels. Its implementation test passed. The broader method criterion failed when Union delayed one KMNIST hit. Intervals against the other ranked controls span zero. Delayed full validation was fastest for eventual success, but it returned only 156 of 384 original first hits. The findings cover one shared M1 and exclude offline search. No external replication or peer review has taken place.
+
+[First campaign](synthesis/cache/REPORT.md) · [Paired implementation study](synthesis/fast/REPORT.md) · [Reproduce all three studies](synthesis/cache/README.md) · [Earlier methods](synthesis/cache/RELATED.md)
+
+### Earlier priority study
 
 One ranked read tolerated at least **38.2% more cost per read on MNIST** and **12.3% more on Fashion-MNIST** than any adaptive policy restricted to the correctness bits of a uniform permutation. These are [integer-certified price comparisons](synthesis/priority/PRICES.md) on the two recorded checkpoint distributions, assuming linear image costs and a ranking available in advance. The same rule also beats a [fixed-order benchmark](synthesis/priority/FIXED_ORDER.md) that uses the identical ranking and can read for free after its first observation.
 
-**The training study missed its primary target.** Across 200 new timed attempts the ranked multistage rule saved 1.69% and 1.79% against optimized uniform multistage screening. Both paired intervals span zero. Compared with direct full validation, it was 6.22% slower on MNIST and 7.50% faster on Fashion-MNIST. Paying for the ranking once across 20 starts made it slower than uniform screening on both. All five arms agreed on the first scheduled hit for every start. The [study report](synthesis/priority/REPORT.md) includes failures of the forecast and stronger scheduling controls.
+**The training study missed its primary target.** Across 200 timed attempts the ranked multistage rule saved 1.69% and 1.79% against optimized uniform multistage screening. Both paired intervals span zero. Compared with direct full validation, it was 6.22% slower on MNIST and 7.50% faster on Fashion-MNIST. Paying for the ranking once across 20 starts made it slower than uniform screening on both. All five arms agreed on the first scheduled hit for every start. The [study report](synthesis/priority/REPORT.md) includes failures of the forecast and stronger scheduling controls.
 
 [Design](synthesis/priority/PROTOCOL.md) · [Frozen forecasts and raw data](synthesis/priority/README.md) · [Schedule replay](synthesis/priority/SCHEDULES.md) · [Related work](synthesis/RELATED_PAID.md)
 
 A [retrospective CNN comparison](synthesis/priority/CACHE.md) tests rankings cached from earlier full validation on 144 separate starts. With four cached models neither rule cleared the uniform upper bound on any stream. Using all available earlier models, at least one rule cleared it on three of four streams. No new CNN timing was measured.
 
 ### Mathematical results
+
+- [A finite-depth decision rule](synthesis/boundary/MONOTONE.md) bounds the number of useful observations at every positive price in the Brownian limit. At a best single first time, a scalar criterion characterizes whether any adaptive improvement is possible. Allowing earlier starts still requires optimization.
+- [An error-capture guarantee](synthesis/cache/QUALITY.md) connects ranking quality with the cost of skipped work. [Recorded profiles](synthesis/cache/TRANSFER.md) illustrate why even extreme capture may fail to pay for a fixed prefix and setup.
+- [A finite minimax game](synthesis/cache/MINIMAX.md) uses one controller across hidden counts and enforces risk separately for each possible passing pattern. A six-item certificate separates one and multiple paid observations at 1% risk.
 
 - A [limit theorem](synthesis/boundary/LIMIT.md) allows all adaptive prefix lengths. At fixed 1% risk and a single failing level, the [no-gain proof](synthesis/boundary/UPPER.md) covers small and large standardized shortfalls with performance measured on failures. A [certified counterexample](synthesis/boundary/LOWER.md) establishes a strict but tiny gain at 0.38.
 - A [sharp envelope](synthesis/boundary/SIDE.md) quantifies the value of inspecting one known group together with a uniform sample of the rest. It charges for all inspected items and separates acquisition of the ranking from using it.

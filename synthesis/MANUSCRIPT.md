@@ -4,13 +4,13 @@
 
 ## Abstract
 
-**Purpose.** A training loop can reject a weak checkpoint before finishing validation. Which is more valuable when reading a partial result costs time, adapting the next read or knowing which examples to inspect first?
+**Purpose.** A training loop can reject a weak checkpoint before finishing validation. When does inspecting likely errors first repay the cost of learning their locations?
 
-**Methods.** We maximize expected work saved on correct rejections per paid observation, subject to a risk cap at every passing count. We prove a local limit for adaptive sampling without replacement, derive a sharp envelope for inspecting a known group, and compare charged reads with training times on one Apple M1.
+**Methods.** We compare adaptive uniform inspection with a ranked group followed by a random sample. We bound useful observations in a Gaussian limit, derive a worst-case guarantee from captured errors, and test the full training loop on one Apple M1. Three campaign studies timed 9,856 attempts with ranking and preparation included.
 
-**Results.** With one failing count, a 1% risk cap and performance measured on failures, adaptation has no asymptotic price advantage at standardized shortfalls up to 0.354 or at least 2. A certified two-look rule strictly improves the price at 0.38. Information about the location of errors can have much greater value. On two empirical checkpoint distributions, one frozen ranked look tolerates at least 38.2% and 12.3% higher prices than any policy seeing only a uniform sequence of correctness bits. It also exceeds the best reward from reading the identical ranking in fixed order, even with free subsequent reads. Across 200 timed training attempts the ranked multistage policy saved only 1.69% and 1.79% against tuned uniform multistage screening. Both intervals include zero. Charging for the four ranking models reversed both estimates.
+**Results.** In the Gaussian limit, with one failure drift $D$ and cost $0<p_0<1$ per observation, at most $\lceil D^2/(2\pi p_0^2)\rceil$ visits suffice when scoring performance on failures. On Fashion-MNIST and KMNIST, ranking initially cost 4.96% and 2.19% more than tuned uniform screening. In a paired implementation test, faster threshold construction reduced ranked training time per hit by 11.42% and 6.37% without changing decisions. With both strategies accelerated, ranking saved 4.19% and 4.38% against uniform. Reusing tables across campaigns on different panels left no clear speedup from the arithmetic alone. Ranking saved 2.03% and 5.33% against uniform there, meeting the transfer criterion only on KMNIST.
 
-**Conclusion.** The price limit measures tolerance to overhead. A timing comparison must also charge for the ranking, the time spent training and any first hits missed.
+**Conclusion.** The cost of constructing a decision rule and how often that cost recurs both matter. We found no consistent advantage over simpler rankings. Delayed full validation was fastest when any later hit counted.
 
 **Keywords:** sequential testing, model validation, observation costs, finite populations, early stopping
 
@@ -22,7 +22,7 @@ Two comparisons give different answers. On a residual network, a screen reduced 
 
 Our main question is how much a practitioner can gain by changing **when to read** or **which examples to score**. We give an exact asymptotic comparison for one known group against a uniform screen that can adapt every look. The proof separates a Brownian experiment describing the evidence from a decreasing reward describing the work still avoidable. This separation lets us compare policies with different group sizes on the same observation process. A complementary finite calculation uses recorded panels without a normal approximation.
 
-We test the engineering claim separately. Earlier experiments compared completion rules on convolutional networks. A new experiment freezes a ranking of likely errors learned from four other training runs and compares it with uniform sampling after the same delayed start. All timing claims concern a single shared computer. The controls distinguish the cost of checking a model from the cost of reaching a verified target.
+The distinction has a practical consequence. A ranking can identify nearly all errors in a third of the panel and still be too expensive to use. We test the engineering claim separately. Earlier experiments compared completion rules on convolutional networks. We then tested a ranking learned from four dedicated models, paid for a history built from ordinary training starts, and isolated the cost of computing exact decision thresholds while holding the statistical rule fixed. All timing claims concern a single shared computer. The controls distinguish the cost of checking a model from the cost of reaching a verified target.
 
 ### Related work and scope
 
@@ -111,6 +111,16 @@ $$
 H(t,s)=\max_u \{g(s)\Phi(u+h)-g(t)\Phi(u)\}.
 $$
 If every increment is worth at most $G_\alpha(D)$, no policy can raise the price. At large signals one also uses the gap between a suboptimal first observation and the best first price. In the reverse direction, at a maximizing first time, $H(t,s)>G_\alpha(D)$ makes a narrow continuation band profitable. [Appendix E](boundary/UPPER.md) proves the upper bounds. [Appendix F](boundary/LOWER.md) gives exact rational inequalities for the counterexample over the entire continuum of competing first times.
+
+### A finite limit on useful visits
+
+**Proposition 10.1.** In the Gaussian experiment of Theorem 10, let $C(t)=\sup_{s>t}H(t,s)$. This function decreases strictly. Fix any first time $t_*$ maximizing the single-look price $G$. Among policies starting at that time, a strict improvement using any number of visits is possible if and only if $C(t_*)>G$. When this fails every later first time also fails. An earlier first time may trade a weaker initial test for more scope to adapt.
+
+The key step is to maximize $H$ over all starts no earlier than $t$. If the maximizer were interior, a secant of $\sqrt{\Phi}$ would have slope equal to both endpoint derivatives. Strict unimodality of the derivative rules this out. The potential argument then charges every future visit at most $C(t_*)$. A narrow continuation band achieves the converse.
+
+**Proposition 10.2.** Even with the first time free to vary, testing improvement at a price $0<p_0<1$ requires a finite number of visits in this continuous experiment. At each fixed first time an optimizer for expected failure reward minus visit costs exists within depth $\max\{1,\lceil D^2/(2\pi p_0^2)\rceil\}$.
+
+The value of new information is bounded by the remaining reward times the total variation distance between the two increment laws. Useful visits must therefore consume more than $2\pi p_0^2/D^2$ of the panel fraction. [Appendix M](boundary/MONOTONE.md) proves both claims, including how to satisfy every passing drift with a boundary-null calculation. The depth bound leaves a continuous optimization over observation times. It does not numerically classify every signal in the gap.
 
 ### What knowing a group can buy
 
@@ -302,7 +312,114 @@ A [retrospective check](priority/CACHE.md) used the same panel identities across
 
 With four earlier models, neither rule cleared the uniform upper bound. With all 24 earlier plain or eight earlier residual starts, rule A cleared it on both Tiny streams and rule B on plain CIFAR only. These outcomes do not identify a single winning rule across streams. Overlap with an upper bound alone is inconclusive. These are additional calculations on existing trajectories already used in this project. They supply no independent timing or generalization guarantee.
 
-## 8. Interpretation
+## 8. When can a cache repay its cost?
+
+The earlier comparison considered the cost of four dedicated models. In a sequence of restarts the first models can also be useful attempts. Can their predictions pay for the cost of constructing a ranking?
+
+### A guarantee from partial information
+
+Suppose a controller pays to inspect a group of $A$ items and a uniform sample from the remainder. Let $k$ be the total errors at a failing checkpoint and $c$ the errors in the group. Define $r_k(c)$ as the suffix cost times the probability of rejection at this first look. Let $\mu_k$ count such failures in expectation per start, through the first qualifying checkpoint. Suppose the group captures at least $M$ errors in expectation summed across these failures. A sharp lower bound on expected credit for skipped suffixes is
+
+$$
+V(M)=\max_{\lambda\ge 0}\left\{
+\lambda M+\sum_k\mu_k\min_c[r_k(c)-\lambda c]\right\}.
+$$
+
+To see why a single average can suffice, place a straight line of slope $\lambda$ beneath each credit curve. Raise each line until it touches. Adding their expectations gives the expression in braces. The least favorable mixture fills the cheapest segments of the lower convex hulls first. Its attained credit equals the best such bound. Sharpness concerns the allowed error placements. A particular network may realize far fewer placements.
+
+[Appendix J](cache/QUALITY.md) combines this bound with a lower bound on the expense of any adaptive uniform screen at the same scheduled checkpoints. It allows nonlinear chunk prices and charges for training, the first starts, acquiring the history and the risk of continuing after a missed hit. In a 40-item example a zero-miss screen retains the entire worst-case credit over an interval of capture levels. At $M=39$ it can certify a 3% gain after seven further starts where the simpler sufficient test allowing 1% misses needs 22. The competing uniform screens keep their 1% allowance. These are sufficient campaign lengths in a constructed example.
+
+The capture guarantee evaluates a specified screen. Can we instead design a screen against the worst allowed placement? [Fauss, Zoubir and Poor](https://arxiv.org/abs/1811.04286) develop minimax sequential tests for Markov processes. [Appendix L](cache/MINIMAX.md) gives a finite-panel formulation for the present problem. It assigns a price to each risk constraint and uses a least favorable distribution over error placements. For fixed prices and distribution, the controller chooses any later length by comparing the cost of rejection with the expected cost of another chunk. With six items, one priority item and permissible total lengths 3, 4 and 6, the optimal worst-case validation charge per expected hit is 10.95205 units (rounded) with adaptive reads and exactly 11.0875 with one partial read. Both use the same rule across a failure and a terminal pass, under a 1% cap. This example includes missed successes but omits training and the cost of learning the group.
+
+### Paying for the first two starts
+
+We ran 16 paired campaigns of eight starts per task and strategy on Fashion-MNIST and [Kuzushiji-MNIST](https://arxiv.org/abs/1812.01718). Each split the 60,000 training examples into 35,424 for training and disjoint development and evaluation panels of 12,288. The networks have one hidden layer of width 96 and two of widths 128 and 64, respectively. We used one CPU thread, FP32, AdamW, batches of 128 and a 176-update limit. Validation every four updates deliberately makes the first hit valuable and the check expensive. This workload is a stress test of validation overhead.
+
+On 14 development trajectories per task, the median correct count at update 120 set the targets of 9,903 and 10,373. The common grid started at updates 88 and 92. Starting full checks later, at 112 and 120, minimized development time per eventual hit on the 12 nonanchor paths. We froze a uniform policy, a single ranked look and multistage policies before timing. Each policy paid for its own within-campaign preparation. After two ordinary uniform starts, the ranked screens retained predictions from verified hits only. They then paid to extract scores, select a group, draw a fresh random complement, construct decision tables and repack the inputs. They used this order for the next six starts. A missing cache triggered a uniform fallback.
+
+Margin prioritizes low sums of within-model ranks of the true logit minus its strongest rival. [Pleiss and colleagues](https://arxiv.org/abs/2001.10528) used this margin to study mislabeled training data. Votes prioritizes historical errors. Union inspects every item either model missed, adapting the hard group of [DPVS-Shapley](https://arxiv.org/abs/2410.15093). Bet uses historical error frequencies as fixed predictors and tests residuals in a uniform stream. It draws on [BranchCert](https://arxiv.org/abs/2611.41181) and [sequential evaluation](https://arxiv.org/abs/2607.17409). These adaptations require a full count to succeed. The [betting argument](cache/BET.md) and [comparison of assumptions](cache/RELATED.md) describe their scope.
+
+All screens protect the first scheduled pass at marginal 1% risk on passive trajectories with invariant predictions. The random order couples outcomes within a campaign. We resampled whole paired campaigns 20,000 times for 97.5% percentile intervals. These are per contrast on each fixed panel and shared machine. The [timing criterion](cache/PROTOCOL.md) required at least 3% savings with positive lower endpoints against both Full and Uniform on both tasks, sufficient verified hits and exact agreement on overlapping predictions and realized first hits for every screen.
+
+### An empirical limit on improving the ranking
+
+Across 2,048 starts, all attempts eventually succeeded. Margin used 12.15% and 13.43% fewer items than Uniform. Yet it cost 4.96% more on Fashion-MNIST and 2.19% more on KMNIST. Validation saved 2.39 and 3.96 ms per hit, while preparation alone added 5.50 and 4.71 ms. The KMNIST Uniform and Union screens each delayed one hit. Late, using full validation, delayed 101 and 62 of 128 first hits. It was fastest on eventual success. The [complete comparison](cache/REPORT.md) includes forecast errors, all seven contrasts and component costs.
+
+Could a better ranking fix this? On later starts Single captured 95.19% and 96.81% of all errors in failing checkpoints. But the inspected prefix already used 5,120 items. [Appendix K](cache/TRANSFER.md) keeps the measured training and preparation charges and prices validation chunks at frozen development rates. Even granting rejection of every later failure at this prefix, Single would cost 67.91 and 101.89 ms per hit against targets of 65.00 and 99.53 ms. This accounting argument rules out improving placement alone under those prices. It leaves open shorter prefixes or cheaper preparation. The zero-miss credit equality in the small example also fails on both observed profiles.
+
+## 9. Does cheaper preparation change the result?
+
+The repeated computation of hypergeometric thresholds offered a controlled intervention. The original algorithm computed large integer counts of error placements. We instead enclose each boundary probability between fixed-point integers, round both ends outwards and fall back to the original recurrence whenever an interval straddles a decision. [The proof and implementation](fast/CUTOFF.md) give the same thresholds under either route. No arm receives a precomputed table. Every screen has access to the acceleration. A duplicate arm, Legacy, keeps the original calculation for the identical Margin policy.
+
+The [follow-up protocol](fast/PROTOCOL.md) transferred the policies without refitting to 24 new eight-start campaigns per task. We reused the two panels. Two randomized Latin blocks of twelve campaigns balanced arm position within task. The twelve arms included three screens transferred to the later grid. All 4,608 attempts eventually succeeded. The [audit](fast/REPORT.md) compared all 345,100 entries across 160 distinct tables. Margin and Legacy produced identical cached scores, predictions on inspected items, chunks, decisions and hits. This paired comparison isolates the implementation change. Differences between studies also include new seeds and machine conditions.
+
+**Table 4.** Measured milliseconds per verified hit, including ranking and setup. Original and Fast use different groups of training seeds. Within Fast, Legacy repeats Margin with the original decision tables on exactly the same seeds. Late variants transfer the screened policies to the development-selected delay. A dash marks an arm absent from the original comparison.
+
+| Strategy | Original F | Fast F | Original K | Fast K |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 74.72 | 88.02 | 124.75 | 125.63 |
+| Uniform | 72.25 | 77.01 | 109.80 | 110.26 |
+| Votes | 75.32 | 76.83 | 112.36 | 106.92 |
+| Union | 76.54 | 76.48 | 110.46 | 107.38 |
+| Bet | 79.21 | 83.33 | 127.31 | 118.74 |
+| Single | 73.10 | 76.96 | 108.55 | 106.75 |
+| Margin | 75.84 | 73.78 | 112.21 | 105.43 |
+| Legacy | – | 83.29 | – | 112.60 |
+| Late | 67.16 | 66.20 | 85.01 | 87.18 |
+| Late Uniform | – | 68.32 | – | 89.76 |
+| Late Single | – | 68.51 | – | 90.12 |
+| Late Margin | – | 67.69 | – | 87.20 |
+
+F denotes Fashion-MNIST and K denotes KMNIST. Original used 16 campaigns of eight starts per strategy and task. Fast used 24 campaigns of eight. Each pair of strategies shared training seeds within a study. Arbitrary-precision arithmetic and interval arithmetic made the same decisions throughout the paired implementation comparison.
+
+![Figure 5. Time saved per verified hit with the accelerated implementation. Positive values favor the named ranked method. Points use total elapsed time divided by verified successes. Bars give paired 97.5% campaign bootstrap intervals conditional on the observed panel. Late changes the first eligible checkpoint. Legacy changes only the table implementation.](figures/cache.png)
+
+### The implementation passed its test
+
+Against Legacy, Margin reduced time per verified hit by 11.42% on Fashion-MNIST and 6.37% on KMNIST. The respective 97.5% paired campaign intervals were 8.52% to 14.34% and 3.47% to 9.96%. Preparation fell from 11.00 to 2.67 ms and from 8.68 to 2.59 ms per hit. Validation itself changed by less than 0.1 ms per hit on either task. These component differences do not sum to the total gain without the measured differences in model setup and training.
+
+For the two tasks respectively, Margin saved 16.18% and 16.08% versus Full. Against accelerated Uniform it saved 4.19% (0.24% to 8.67%) and 4.38% (2.32% to 6.37%). The savings against Uniform were positive in each of the four task-by-block comparisons. The paired intervals are per comparison, conditional on these two panels. The lower endpoints support a positive difference against Uniform but lie below 3%.
+
+### Why the stronger claims failed
+
+Margin returned all 384 first hits, as did Uniform. No overlapping prediction differed. The common-grid protocol required every screen to agree with Full. Union delayed one KMNIST hit, so the method criterion failed there. Differences against Votes, Union and Single had intervals spanning zero on both tasks. The best measured mean on each original grid is insufficient to conclude superiority to those alternatives.
+
+Allowing any success by the horizon changes the comparison. Late reached all 384 targets and cost 66.20 and 87.18 ms per hit, while recovering only 61 and 95 of the original 192 first hits per task. Transferring Margin to this later start preserved every later-grid hit but cost 67.69 and 87.20 ms. This comparison did not retune the screening lengths for the later grid. Neither the complete competitor test nor the delayed strategy test passed.
+
+The clock charges all ranking operations and both starts that supplied the history. It excludes the one-time 0.30 s build, input loading, offline development and analysis. As a sensitivity check we charged the entire multi-policy development search and compilation to Margin alone. At these observed rates it would take 151 and 93 eight-start campaigns, respectively, to recoup that bill against Full. This extrapolation assumes stable future costs and yields. It is a warning against deploying an expensive search for a short series of restarts.
+
+### What if a deployment retains its decision tables?
+
+For a fixed rule the threshold array depends on four integers, the remaining population, draw count, maximum errors and risk allocation. A fresh ranking can reuse the same thresholds even if no example retains its position. We therefore [registered a separate transfer](warm/PROTOCOL.md). Each strategy started with empty storage and paid for each distinct table once. A group whose size changed could still require new tables. Every campaign paid for its own training, history extraction, ranking and input packing. Only tables persisted.
+
+We divided the previous training pool into 23,136 training and 12,288 validation cases per task. These panels were disjoint from the earlier campaign validation panels. They came from examples available to earlier training runs. Since both the split and the implementation changed, differences across studies cannot identify a causal effect of table reuse.
+
+Each of ten strategies used 20 paired campaigns of eight starts per task. The point estimates charge the first campaign. The 97.5% intervals resample only the subsequent 19 campaigns in pairs. They describe performance after initial setup, conditional on the panel and observed history. Union may still incur related costs across campaigns. Having seen the previous results, we restricted the first-hit condition in this new protocol to Margin and Uniform. The earlier joint failure stands.
+
+**Table 5.** Time per verified hit with persistent thresholds, in milliseconds. All includes the first build. Warm omits the first campaign. First counts exact first hits across all 160 starts. The Python arms use arbitrary-precision integers.
+
+| Strategy | F all | F warm | F first | K all | K warm | K first |
+|---|---:|---:|---:|---:|---:|---:|
+| Full | 80.72 | 80.66 | 160 | 106.53 | 106.73 | 160 |
+| Uniform | 72.69 | 72.53 | 158 | 96.51 | 96.58 | 160 |
+| Python Uniform | 73.24 | 72.88 | 158 | 96.14 | 96.13 | 160 |
+| Votes | 71.47 | 71.65 | 159 | 93.90 | 94.01 | 160 |
+| Union | 71.79 | 71.17 | 159 | 93.43 | 93.64 | 159 |
+| Bet | 79.63 | 79.62 | 159 | 104.27 | 104.53 | 160 |
+| Single | 70.96 | 70.92 | 159 | 93.64 | 93.87 | 160 |
+| Python Margin | 72.47 | 72.03 | 159 | 92.32 | 92.15 | 160 |
+| Margin | 71.22 | 71.48 | 159 | 91.36 | 91.45 | 160 |
+| Late | 64.47 | 64.35 | 59 | 79.09 | 79.30 | 39 |
+
+Across 1,480 requests there were 182 table builds and 1,298 cache hits. Both pairs of numerical implementations agreed on every observed decision. With reuse, the overall gains from accelerated Margin versus Python Margin were 1.74% and 1.04%. After the first campaign they were 0.75% (−1.21% to 3.61%) and 0.77% (−0.95% to 2.51%). This comparison does not support a persistent benefit from faster arithmetic once the tables are in memory.
+
+Against Full, Margin saved 11.77% and 14.24% including the first build. Against Uniform it saved 2.03% and 5.33%. In subsequent campaigns the latter comparison gave 1.45% (−1.39% to 3.97%) and 5.31% (3.12% to 7.35%). On Fashion-MNIST, Margin delayed one first hit and Uniform delayed two. Both preserved all 160 first hits on KMNIST. The [transfer test](warm/REPORT.md) passed on KMNIST alone.
+
+The single ranked look was 0.26 ms faster per hit than Margin on Fashion-MNIST. On KMNIST, Margin saved 2.43% against Single, below the required 3%. No strategy using the proposed ranking cleared all controls on both tasks. Late was fastest for eventual success, recovering only 98 of 320 original first hits.
+
+## 10. Interpretation
+
+The three campaign studies separate the effect of choosing a ranking from the cost of implementing its test. Rebuilding an identical table is avoidable across campaigns. The algorithm for computing it matters most when the key changes or storage is short lived. When a deployment can keep the tables, the relevant comparison charges each build once. On that comparison only one of the two tasks supported the proposed ranking over Uniform at the prespecified margin. The experiments do not establish that a large network on a different accelerator would make the same choice.
 
 For a fixed validation grid, start by measuring full validation and the cost of splitting it. Estimate a power curve from earlier complete counts. If a single split is already profitable, several cheap looks may increase net savings. If the charge depends only on the destination index and every single look loses, Theorem 1 rules out a profitable committed list. For path-dependent prices one must first bound the incremental charges. Before ruling out adaptive screens, check whether prices are common, rewards match the model and the empirical distribution resembles the intended workload.
 
@@ -310,4 +427,4 @@ The distinction matters most when a first hit is essential. If the endpoint perm
 
 ## Reproducibility
 
-The [reproduction guide](README.md) separates evidence replay, numerical exploration and exact certificate checks. The [earlier records](EVIDENCE.md) and the [priority study archive](priority/README.md) retain all failed attempts and missed criteria. Appendix A gives the general paid bounds, Appendix B treats uniform panels, Appendix C proves the free-observation reduction and Appendix D documents the earlier training comparisons. Appendices E through I give the fixed-risk bounds, counterexample, convergence proof, group envelope and shift analysis. Computational checks and internal AI reviews provide reproducibility evidence. The manuscript has not undergone external peer review.
+The [reproduction guide](README.md) separates evidence replay, numerical exploration and exact certificate checks. The [cache study](cache/README.md), [arithmetic intervention](fast/REPORT.md) and [table reuse transfer](warm/REPORT.md) include raw clocks, policy freezes and replay checks. The [earlier records](EVIDENCE.md) and the [priority study archive](priority/README.md) retain all failed attempts and missed criteria. Appendix A gives the general paid bounds, Appendix B treats uniform panels, Appendix C proves the free-observation reduction and Appendix D documents the earlier training comparisons. Appendices E through I give the fixed-risk bounds, counterexample, convergence proof, group envelope and shift analysis. Appendices J through M treat the cost of a ranking, the empirical profiles, robust policy design and the finite-depth decision rule. Computational checks and internal AI reviews provide reproducibility evidence. The manuscript has not undergone external peer review.
