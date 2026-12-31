@@ -4,13 +4,17 @@
 
 ## Reproduce SecondLook
 
-For the three fully charged studies, start with the [cache and arithmetic guide](cache/README.md). It includes the new data attribution, original freezes, tests, audit commands, software versions and cross-checks. The [first campaign](cache/REPORT.md), [implementation intervention](fast/REPORT.md) and [reused tables](warm/REPORT.md) report every comparison. The first two share panels. The third holds out a new subset of the same sources with no overlap with earlier campaign validation panels. All three use separate seeds.
+Start with the [two-processor AG News guide](scale/README.md) to reproduce all 648 timings from recorded clocks, recover the pilot policies and check the new search results. The [full tables](scale/REPORT.md) include each endpoint and paired interval.
+
+For the three image campaign studies, start with the [cache and arithmetic guide](cache/README.md). It includes the new data attribution, original freezes, tests, audit commands, software versions and cross-checks. The [first campaign](cache/REPORT.md), [implementation intervention](fast/REPORT.md) and [reused tables](warm/REPORT.md) report every comparison. The first two share panels. The third holds out a new subset of the same sources with no overlap with earlier campaign validation panels. All three use separate seeds.
 
 
 The earlier analysis concerns the break-even price of a partial validation check. The twelve archived distributions, five earlier studies, synthetic timing replay and new priority study answer different questions. All timing measurements use one Mac. The public archive includes the failures and the forecasts committed before the new evaluation began.
 
 | Question | Argument | Reproduction |
 |---|---|---|
+| When does a changed ranking avoid an actual batch? | [Order invariance and cost bound](scale/MOVE.md) | [Paired evidence](scale/REPORT.md) and [order diagnostic](scale/diagnose.py) |
+| What is the cost of replacing old errors? | [Search game](scale/REPAIR.md) and [batched decisions](scale/BATCH.md) | [Exact calculations](scale/pricing.py) and [tests](scale/README.md) |
 | How many visits can pay at a positive price? | [Monotone envelope, depth and exact dual](boundary/MONOTONE.md) | [Gaussian limit](boundary/LIMIT.md) |
 | Can a ranking cover its own costs? | [Sharp credit and price floor](cache/QUALITY.md) | [Empirical profiles](cache/TRANSFER.md) and [code](cache/transfer.py) |
 | Can a policy adapt across hidden counts? | [Finite minimax theorem](cache/MINIMAX.md) | [Rational checks](cache/minimax.py) |
@@ -104,7 +108,7 @@ The synthetic measurements in defer.py and the --measure modes of backend.py and
 
 ## Building the manuscript
 
-The PDF uses the single-column A4 layout of the [Springer Nature LaTeX template](https://www.springernature.com/la/authors/campaigns/latex-author-support). The manuscript and four proof files supply the text and equations. [references.json](references.json) supplies publication details for the linked literature in citation order. The earlier Boolean-network paper in `paper/` is a separate research direction.
+The PDF uses the single-column A4 layout of the [Springer Nature LaTeX template](https://www.springernature.com/la/authors/campaigns/latex-author-support). The manuscript and sixteen appendix files supply the text and equations. [references.json](references.json) supplies publication details for the linked literature in citation order. The earlier Boolean-network paper in `paper/` is a separate research direction.
 
 Use Python 3.10 or later, Tectonic with a populated package cache and a local copy of `sn-jnl.cls` from the template. This build uses the class dated 2019/11/18 v0.1 with `sn-mathphys-num`. A different class version may change page breaks. Set `SN_JNL_CLASS` to its path, place it beside the manuscript, or pass the path explicitly.
 
@@ -114,4 +118,4 @@ python3 -B synthesis/build_paper.py --appendices \
   synthesis/MANUSCRIPT.md /tmp/paper.pdf
 ```
 
-The build runs offline. To edit the standalone LaTeX version, keep the generated `paper.tex`, `sn-jnl.cls` and the three PDF files from `synthesis/figures/` in one directory. References are included in the TeX source.
+The build runs offline. To edit the standalone LaTeX version, keep the generated `paper.tex`, `sn-jnl.cls` and the six PDF files from `synthesis/figures/` in one directory. References are included in the TeX source.

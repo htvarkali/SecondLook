@@ -1,10 +1,16 @@
 # Choosing when to pay for validation
 
-## The three training comparisons are complete
+## The two-processor test is closed
+
+[Move](scale/REPORT.md) beat Full and Uniform in four of four comparisons and cleared every control in zero. The ranking and the need to hit the original checkpoint are consequential. Permuting a few more items within already purchased chunks rarely was. The [mathematical comparison](scale/REPAIR.md) and [batch costs](scale/BATCH.md) delimit what these results mean.
+
+The next useful test needs a new workload with substantial dense computation. Choose a target and first-hit requirement for an application before selecting the panel. On development starts measure the [order bound](scale/MOVE.md) and the fraction of total time that validation occupies. If their product rules out worthwhile gains under common prices, retain Fixed and investigate a different partition or a different accuracy requirement. Record any decision to abstain before evaluation. Keep these AG News seeds closed. An independent investigator should try to reproduce the search theorem and wall clocks.
+
+## The three earlier image comparisons are complete
 
 The [first cache study](cache/REPORT.md) directly measured time spent acquiring and using the ranking. The [implementation experiment](fast/REPORT.md) used new training seeds on those panels and gave the acceleration to all matching controls. The [memoized transfer](warm/REPORT.md) rotated the panels and kept numerical boundaries across campaigns. All three studies are closed. None should be used to choose hyperparameters and then treated as new evidence.
 
-### Most informative next test
+### Earlier motivation for the text benchmark
 
 Choose a genuinely independent workload and device. Before timing, specify whether a strict first hit or any later hit is valuable. Set a target using an actual training objective. Choose and lock two things on separate pilot starts, the comparison grid and the decision to use a cache or abstain. Compare with full, cheap uniform, single ranked, delayed full and delayed screened checks. Charge all ranking acquisition, table setup, transfers, pilot tuning and failed starts. Keep the costs of development and deployment separate and report their sum over several campaign lengths. Replicate on multiple held-out panels and machines to quantify variation beyond training seeds.
 

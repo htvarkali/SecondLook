@@ -1,8 +1,18 @@
 # Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
-**[Paper with thirteen technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
+**[Paper with sixteen technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
 
-**SecondLook** asks which saves more work during model validation, adapting when to check or using prior models to decide which examples to inspect first. A failing checkpoint may be rejected early. Every reported success still requires a full count.
+**SecondLook** asks which saves more work during model validation, adapting when to check or choosing which examples to inspect first. A failing checkpoint may be rejected early. Every reported success still requires a full count.
+
+### Does moving past errors forward save time?
+
+On two AG News classifiers and two CPUs we measured **648 complete training attempts** in a threshold-crossing benchmark. Moving observed errors forward saved 14.80–19.67% in time per verified hit against full validation and 9.66–14.46% against tuned uniform sampling. Every first hit was preserved. **The stronger test failed in all four comparisons.** A fixed margin ranking was competitive, and delayed validation was faster when any later hit counted. The 2.11M and 3.19M models store over 98% of their parameters in embeddings.
+
+[Study design](synthesis/scale/PROTOCOL.md) · [All timings and paired intervals](synthesis/scale/REPORT.md) · [Reproduction guide](synthesis/scale/README.md) · [Linux run](https://github.com/htvarkali/SecondLook/actions/runs/52935323813)
+
+![Time saved by moving errors forward relative to six controls](synthesis/figures/scale.png)
+
+One [search game](synthesis/scale/REPAIR.md) shows why changing the order can help in principle. At intermediate bounds on how many old errors can disappear, adaptive search has a strict advantage over every randomized fixed order at unit prices. [Batching](synthesis/scale/BATCH.md) can erase it. On the actual pooled model, both orders left identical numbers of unfinished checks at every allowed cut. [The measured ordering limits](synthesis/scale/MOVE.md) separate that effect from hardware noise.
 
 ### When should a training loop pay for a ranking?
 
@@ -57,7 +67,7 @@ The [general bounds](synthesis/PRICE.md) and [earlier integer certificates](synt
 
 Both sessions used six policies and 36 paired starts per task, with separate designs and no replacement attempts. The residual CNN saved **15.13%** and **21.78%** using joint screening versus full late validation. Tiny produced 17/36 qualifying starts, one below the minimum. The added advantage over the strongest fixed-order controls remains unresolved. All 864 attempts, including 138 failures, are available for replay.
 
-The [history condition](plaincheck/THEORY.md) characterizes when a screen rejects for every sampling order. A separate [conditional upper bound](plaincheck/ENVELOPE.md) estimates how much one uniform prefix can save even with advance knowledge. Both are narrower than a general claim of faster learning. The measurements use one Apple M1, fixed panels and early thresholds.
+The [history condition](plaincheck/THEORY.md) characterizes when a screen rejects for every sampling order. A separate [conditional upper bound](plaincheck/ENVELOPE.md) estimates how much one uniform prefix can save even with advance knowledge. Both are narrower than a general claim of faster learning. Those measurements used one Apple M1, fixed panels and early thresholds.
 
 ## Earlier adaptive study
 

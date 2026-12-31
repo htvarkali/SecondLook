@@ -76,3 +76,16 @@ For $d<(K+1)/2$ the two bounds differ by less than one item. Yet a single lost w
 In stochastic Boolean evaluation, the error certificate is a one-sided $K$-of-$N$ verification. Under independent bits with known costs and probabilities, [Gkenosis and colleagues, Lemma 2](https://arxiv.org/pdf/2111.08793#page=10) review the classical ordering by cost divided by probability for that side. [Tan, Xu and Nagarajan](https://optimization-online.org/wp-content/uploads/2024/06/sequential_batch_testing.pdf#page=1) address batched tests with setup fees for independent components, including thresholds. A threshold and a setup charge alone are established ideas.
 
 The decisive position is also a covering time in [generalized minimum-sum set cover](https://arxiv.org/abs/2007.09172). Each failing checkpoint supplies a set of errors and a requirement to find $K$ members. [Fotakis and colleagues](https://arxiv.org/abs/2003.02161) study online reordering with first-member access and permutation movement costs. Here the full request set can remain hidden. The algorithm updates from the observed certificate alone, ignores overshoot, and prices chunks on correlated trajectories. The [earlier history controls](../cache/RELATED.md) instead used scores from other training starts. The [small exhaustive checks](test_partition.py) verify prefix invariance, the union property, all grid partitions on small instances and both order-statistic expressions. They establish no claim of priority for move-to-front or batch optimization.
+
+## How much room is there for another ordering?
+
+Fix the same set of post-anchor checks, including every terminal pass. For each of two rules compute the proportion of check ranks strictly above each interior cut, including zero as a possible starting position. Call these functions $S_F,S_M$. Suppose the same nonnegative edge tariffs are offered to both rules. A common partition is chosen for all checks of a rule. The two rules may choose different partitions, from the same family. Write $C_F,C_M$ for their optimal mean tariffs. Define
+
+$$
+\eta=\max_{u<N,\ S_F(u)>0}
+\left(1-\frac{S_M(u)}{S_F(u)}\right).
+$$
+
+Then $C_M\ge(1-\eta)C_F$. Indeed $0\le\eta\le1$ since both proportions are one at zero. On each edge of any partition the expected payment for M is at least $1-\eta$ times that for F, even when the latter vanishes. Apply this to an optimizer for M, then minimize for F. The same proof permits a higher price for M on each edge. Adding equal nonnegative setup and training time preserves the inequality. With arbitrary edge prices the bound is sharp if every single split is allowed. For a maximizing interior cut, give the first edge zero price and its completion unit price. Make every other edge sufficiently expensive or remove it. In the zero-gain case allow direct completion alone.
+
+This bound uses empirical ranks and a common tariff assumption. It cannot be applied directly to independently noisy training clocks, to a nonoptimal partition chosen for F, or to a policy that chooses later lengths from the observed bits. The [diagnostic](diagnose.py) evaluates the formula after the experiment. It uses all observed full paths through their first hit, reconstructs the unrounded ranks and checks the two minima at the same pilot prices. Its calculations do not change a timed policy.

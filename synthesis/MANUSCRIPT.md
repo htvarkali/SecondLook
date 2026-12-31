@@ -4,13 +4,13 @@
 
 ## Abstract
 
-**Purpose.** A training loop can reject a weak checkpoint before finishing validation. When does inspecting likely errors first repay the cost of learning their locations?
+**Purpose.** When is it worth finding likely errors first during validation, and when will a cheaper schedule achieve the same training goal?
 
-**Methods.** We compare adaptive uniform inspection with a ranked group followed by a random sample. We bound useful observations in a Gaussian limit, derive a worst-case guarantee from captured errors, and test the full training loop on one Apple M1. Three campaign studies timed 9,856 attempts with ranking and preparation included.
+**Methods.** We derive a limit on useful observations in a Gaussian experiment and solve a search game in which a bounded number of old errors can disappear. We measure training time per verified hit, including ranking and setup. Three image campaigns contain 9,856 attempts. A separate text study compares nine rules in 648 attempts on two CPUs.
 
-**Results.** In the Gaussian limit, with one failure drift $D$ and cost $0<p_0<1$ per observation, at most $\lceil D^2/(2\pi p_0^2)\rceil$ visits suffice when scoring performance on failures. On Fashion-MNIST and KMNIST, ranking initially cost 4.96% and 2.19% more than tuned uniform screening. In a paired implementation test, faster threshold construction reduced ranked training time per hit by 11.42% and 6.37% without changing decisions. With both strategies accelerated, ranking saved 4.19% and 4.38% against uniform. Reusing tables across campaigns on different panels left no clear speedup from the arithmetic alone. Ranking saved 2.03% and 5.33% against uniform there, meeting the transfer criterion only on KMNIST.
+**Results.** In the search game, adaptive ordering strictly improves on every fixed-order mixture at intermediate turnover caps under unit prices. Batch sizes can remove the entire gain. In image training, ranking saved 2.03% and 5.33% against tuned uniform sampling after table reuse on rotated panels. On AG News, moving current errors forward saved 14.80% to 19.67% against full validation and 9.66% to 14.46% against uniform screening while recovering every first hit. A fixed ranking was competitive. The two orders left identical numbers of checks unfinished at every available batch boundary on one model.
 
-**Conclusion.** The cost of constructing a decision rule and how often that cost recurs both matter. We found no consistent advantage over simpler rankings. Delayed full validation was fastest when any later hit counted.
+**Conclusion.** The value of a ranking depends on which batches it avoids. When a later hit suffices, delayed schedules can be faster. When the first hit matters, a single margin ranking can capture most of the measured benefit.
 
 **Keywords:** sequential testing, model validation, observation costs, finite populations, early stopping
 
@@ -22,7 +22,7 @@ Two comparisons give different answers. On a residual network, a screen reduced 
 
 Our main question is how much a practitioner can gain by changing **when to read** or **which examples to score**. We give an exact asymptotic comparison for one known group against a uniform screen that can adapt every look. The proof separates a Brownian experiment describing the evidence from a decreasing reward describing the work still avoidable. This separation lets us compare policies with different group sizes on the same observation process. A complementary finite calculation uses recorded panels without a normal approximation.
 
-The distinction has a practical consequence. A ranking can identify nearly all errors in a third of the panel and still be too expensive to use. We test the engineering claim separately. Earlier experiments compared completion rules on convolutional networks. We then tested a ranking learned from four dedicated models, paid for a history built from ordinary training starts, and isolated the cost of computing exact decision thresholds while holding the statistical rule fixed. All timing claims concern a single shared computer. The controls distinguish the cost of checking a model from the cost of reaching a verified target.
+The distinction has a practical consequence. A ranking can identify nearly all errors in a third of the panel and still be too expensive to use. We test the engineering claim separately. Earlier experiments compared completion rules on convolutional networks. We then tested a ranking learned from four dedicated models, paid for a history built from ordinary training starts, and isolated the cost of computing exact decision thresholds while holding the statistical rule fixed. Finally we test a ranking built within a single training run on two processors. A search game isolates the information in the last few errors needed for rejection, and a price bound asks whether changing their order can eliminate a batch. The controls distinguish the cost of checking a model from the cost of reaching a verified target.
 
 ### Related work and scope
 
@@ -35,6 +35,8 @@ The distinction has a practical consequence. A ranking can identify nearly all e
 [Multistage testing](https://arxiv.org/abs/0712.0721) already charges for stages and observations. [Alpha spending](https://doi.org/10.1111/rssb.12379), [finite-population audit sampling](https://arxiv.org/pdf/2604.06116#page=19) and [power comparisons under stopping](https://arxiv.org/pdf/2101.11595#page=15) offer ways to allocate risk. We use an error constraint on the whole decision at each possible passing count. Appendix C presents the free-observation comparison that motivates the paid problem.
 
 [Hill and Kertz](https://digitalcommons.calpoly.edu/rgp_rsr/57/) give the bounded-process envelope that appears in our numerator. [Jones](https://www.sciencedirect.com/science/article/pii/0047259X9090038J) studies prophet inequalities with observation costs. [Batched Pandora's Box](https://arxiv.org/abs/2609.04059) also asks how the choice of inspections changes value. Here the comparator is the best admissible one-look test on the same nested information. We optimize the ratio of expected correct-stop reward to expected charged reads and construct experiments that attain the two bounds simultaneously. We make no priority claim for observation costs, the free envelope or the underlying concentration inequality.
+
+Failure-first execution has a practical precedent. The [pytest cache](https://docs.pytest.org/en/6.2.x/_modules/_pytest/cacheprovider.html) prioritizes earlier failures and the [failure limit](https://docs.pytest.org/en/6.2.x/usage.html) stops a suite after a chosen number. [Gergatsouli and Tzamos](https://proceedings.mlr.press/v162/gergatsouli22a.html) study online search with partial feedback and multiple selections. In model evaluation, [She and Lin](https://arxiv.org/abs/2609.21267) compare subset and cache policies across recurring agent evaluations. Our question in Section 10 is how the cost of replacing a bounded number of old errors changes under batching, and whether a reordered search improves training time after one already has a ranking.
 
 ## 2. The price of an observation
 
@@ -184,7 +186,7 @@ from its empirical saving, where $V$ is total variation of the score over succes
 
 ## 5. Training experiments
 
-The five [paired comparisons](EVIDENCE.md) used small convolutional networks on noisy CIFAR-100 and resized Tiny ImageNet. The targets were 486 and 117 correct predictions out of 6,000. A full pass was required at the first successful check on a late grid. A rejected checkpoint left training unchanged. All results are conditional on one Apple M1, the chosen panels and early targets. There were 165 failed attempts among 1,680. Different arms on a given start shared initialization and minibatch order, then trained independently.
+The five [paired comparisons](EVIDENCE.md) used small convolutional networks on noisy CIFAR-100 and resized Tiny ImageNet. The targets were 486 and 117 correct predictions out of 6,000. A full pass was required at the first successful check on a late grid. A rejected checkpoint left training unchanged. These five studies are conditional on one Apple M1, the chosen panels and early targets. There were 165 failed attempts among 1,680. Different arms on a given start shared initialization and minibatch order, then trained independently.
 
 Let $W_{ia}$ denote time on start $i$ under arm $a$ and $H_{ia}$ indicate a verified hit. We report $C_a=\sum_i W_{ia}/\sum_i H_{ia}$, with failures paying through update 240. Relative savings against $b$ are $100(1-C_a/C_b)$. The clock included initialization, preparation, training, scoring, synchronization and decisions. Development, tuning, shared loading, warm-up, writing and final audits were outside it. Intervals are pointwise 97.5% paired bootstrap ranges from 20,000 resamples of starts. They do not adjust for selecting contrasts after inspection.
 
@@ -417,14 +419,90 @@ Against Full, Margin saved 11.77% and 14.24% including the first build. Against 
 
 The single ranked look was 0.26 ms faster per hit than Margin on Fashion-MNIST. On KMNIST, Margin saved 2.43% against Single, below the required 3%. No strategy using the proposed ranking cleared all controls on both tasks. Late was fastest for eventual success, recovering only 98 of 320 original first hits.
 
-## 10. Interpretation
+## 10. Can the last failure pay for the next check?
+
+### A game of replacing errors
+
+A panel of $N$ examples fails if at least $K$ are wrong. One can certify failure by finding $K$ distinct current errors. A successful checkpoint still requires all $N$ scores. A failed check therefore reveals a candidate list for the next one, even when the rest of the panel was never seen. How much is such a list worth?
+
+First isolate one transition to a checkpoint known to fail. The previous list has size $K$. At most $d$ of its members are now correct, where $M=N-K$ and $0\le d\le\min(K,M)$. The placement of errors is fixed before any private randomization. A rule pays $A>0$ per old item and $B>0$ per outside item. It must observe $K$ errors. Write $V_d(A,B)$ for the smallest worst-case expected cost over all sequential rules.
+
+**Theorem 13.** For $K\ge1$,
+
+$$
+\begin{aligned}
+V_d(A,B)&=AK+B\frac{\sum_{a=0}^d w_a c_a}{\sum_{a=0}^d w_a},\\
+w_a&=\binom{K}{a}\binom{M}{a}(B/A)^a,\qquad
+c_a=\frac{a(M+1)}{a+1}.
+\end{aligned}
+$$
+
+The [proof](scale/REPAIR.md) uses a distribution over placements of exactly $K$ errors. Its mass on each placement is proportional to the product of its error prices. Under this distribution it is optimal to inspect the old group first. For minimax optimality, the searcher shuffles both groups and draws an outside error quota. It inspects the outside group up to this quota or exhaustion, then the old group, then any remaining outside items needed. Choosing the law of the quota to equalize the conditional costs for $a=0,\ldots,d$ attains the lower bound. A discrete maximum argument ensures that the probabilities are nonnegative, even when outside probes are more expensive.
+
+**Theorem 14.** For unit prices, a randomized order chosen before any current probe attains $V_d(1,1)$ at zero and unrestricted turnover. For every intermediate cap $0<d<\min(K,M)$ its minimax cost is strictly higher. For instance at $K=M=2$ and $d=1$ the adaptive and fixed-order costs are $16/5$ and $13/4$. Here adaptation concerns the order of individual inspections within a check.
+
+The unrestricted endpoint is the search game of [Lidbetter](https://epubs.siam.org/doi/10.1137/120893938). The intermediate restriction changes the answer. A fixed permutation optimal on average under the uniform admissible prior must fit all old items within its first $K+d$ positions. Otherwise its prefix excludes some placements while including forbidden ones. Every such permutation finishes too soon on the all-old placement to equalize costs on the prior's support. The [quantitative separation](scale/REPAIR.md) can be far below one item.
+
+Batching changes this conclusion again. With one possible correction and $K\ge2$, suppose the first purchased batch contains $K+r$ items with $r\ge1$, and the full sequence of at least two batch lengths is fixed. Let $b_2$ denote the second batch price and $X$ the sum of all prices after the first. For positive, identity-independent prices the [batch game](scale/BATCH.md) admits an adaptive ordering improvement exactly when $X>b_2(K-1)r$. Passes requiring complete inspection add a common charge. This result gives a reason to test the actual cost of purchases before investing in more flexible ordering.
+
+### A test on text classification
+
+We used the four classes of [AG News](https://arxiv.org/abs/1509.01626). From 120,000 training rows we retained 119,438 distinct nonempty sequences after lowercasing and limiting each to 32 alphanumeric tokens. The training split supplied 94,862 rows and the vocabulary. Separate development and evaluation panels contained 12,288 examples each. We used no official test examples. Inspired by [deep averaging networks](https://aclanthology.org/P15-1162/), Pooled sums the token embeddings at a fixed scale before a hidden layer. Segments uses separate sums for two halves and a residual hidden layer. The models have 2,105,988 and 3,187,460 parameters. Over 98% are in sparse embedding tables. This increases parameter count without testing a comparably large dense network.
+
+After publishing the [design](scale/PROTOCOL.md), we compared four optimizer settings on two seeds and selected Adagrad at 0.025 for both models. Eight further development starts per model supplied the median accuracy target at update 120, rounded down to a whole number correct. The targets were 89.48% and 89.36%. The [frozen comparison](scale/development/freeze.json) checks every eight updates from 64 to 184. It measures time to a threshold during a partial pass through the training split. It says nothing about accuracy at convergence.
+
+**Fixed** and **Move** both pay for an initial full check and order items by increasing true-class margin when that check fails. Fixed packs the inputs once. Move gathers each batch in its current order. After each subsequent failure, it moves exactly the first $K$ errors to the front, keeping the relative order within each group. Every error must be observed again to count at the next checkpoint. Under batch-invariant predictions on a passive trajectory, these rules recover the first full-grid hit exactly. Ignoring extra errors beyond the first $K$ makes the sequence of promotions independent of batch boundaries. A [shortest-path calculation](scale/MOVE.md) then optimizes all 2,048 partitions of the 1,024-item grid at each rule's measured pilot prices.
+
+The statistical alternatives were a tuned uniform screen, a single ranked look and a ranked screen with up to three looks. Each uses a 1% first-hit risk budget under independent randomization and invariant scores. Late uses the best full-check suffix in development, starting at update 120. Late Move starts there too. Schedule minimizes pilot time per success over all 65,535 nonempty checkpoint subsets. It selected updates 120 and 136 for Pooled, adding 128 for Segments. These three controls can miss a first hit.
+
+### End-to-end times
+
+We transferred the same choices from an Apple M1 to an AMD EPYC 7763 Linux runner. Each used a single PyTorch thread. Within each of four model and processor combinations, two balanced blocks of nine starts compared all nine arms using matched seeds. The 648 attempts therefore contain 36 distinct model and seed combinations. The same evaluation examples and seeds appear on both machines.
+
+The clock includes model initialization, optimizer updates, threshold construction shared over 18 starts, ranking, input movement, validation and failed starts. Offline tuning, common loading, warm-up and auditing are excluded. The [full report](scale/REPORT.md) separates the components. The registered test required 3% or greater savings against each comparator with positive lower endpoints of paired 98.75% intervals. These intervals resample complete starts 20,000 times and condition on the chosen panel, hardware and table charges. They do not give simultaneous coverage across competitors.
+
+**Table 6.** Milliseconds per verified hit on AG News. Columns P and S denote Pooled and Segments. Every arm reached the target in all 18 starts in each column. Late, Late Move and Schedule permit a later hit.
+
+| Rule | M1 P | M1 S | EPYC P | EPYC S |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 271.93 | 421.87 | 324.68 | 502.18 |
+| Uniform | 270.86 | 384.47 | 301.47 | 456.82 |
+| Single | 241.76 | 356.84 | 277.58 | 427.15 |
+| Margin | 242.41 | 367.76 | 281.08 | 431.39 |
+| Fixed | 232.37 | 363.78 | 267.79 | 401.85 |
+| Move | 231.70 | 347.33 | 268.85 | 403.39 |
+| Late | 228.30 | 351.05 | 260.58 | 371.02 |
+| Late Move | 224.20 | 343.49 | 260.82 | 372.25 |
+| Schedule | 236.39 | 355.31 | 263.71 | 370.44 |
+
+![Figure 6. Training time saved by Move per verified hit. Points show paired estimates across 18 starts per model and CPU. Bars show 98.75% bootstrap intervals. Positive values favor Move. The lower three controls permit delayed hits.](figures/scale.png)
+
+Move preserved all first hits, saving 14.80% to 19.67% against Full and 9.66% to 14.46% against Uniform. Both comparisons passed in all four cells. No cell passed the test against every control. The observed bit comparisons found no prediction disagreement. The largest gain over Fixed was 4.52% on M1 Segments, with an interval from −1.38% to 9.95%. Of the 16.44 ms difference, 15.17 ms came from setup and training. Checking and ordering together accounted for 1.27 ms. Even identical training paths can have different measured durations.
+
+For eventual hits, Late Move was fastest on both M1 workloads. Late and Schedule were fastest on EPYC Pooled and Segments respectively. These fastest methods recovered just three of 18 original first hits on Pooled and five of 18 on Segments. An application that needs the first checkpoint cannot substitute them without changing the objective.
+
+### Why was a fixed ranking competitive?
+
+In an exploratory [reconstruction](scale/diagnose.py), we replayed the exact order of each rule on the full trajectories through their first hits. For an order $i$, let $S_i(u)$ be the fraction of post-anchor checks still unfinished after $u$ examples. Under common nonnegative prices, the proportional saving of the best partition for Move over the best partition for Fixed is at most
+
+$$
+\max_{u<N,\ S_F(u)>0}\left(1-\frac{S_M(u)}{S_F(u)}\right).
+$$
+
+Each edge payment is multiplied by its probability of being needed. The same lower bound on the cost ratio applies edge by edge, then to the sum and to the two separate minima. This is a [conditional price bound](scale/MOVE.md) on recorded paths. It does not bound noisy clocks or a comparison with a suboptimal partition.
+
+On Pooled, the two orders gave identical survival counts at every grid boundary across 103 checks per machine. On Segments, out of 102 checks only the count after 2,048 items differed. It fell from 63 to 62 on M1 and from 65 to 64 on EPYC. Thus even the best possible common prices on this grid allow savings from reordering of at most 0%, 1.59% and 1.54% respectively. A small shift in the rank of the decisive error rarely changed a batch purchase.
+
+Finally, the minimax game deliberately removes margin information. In a hypothetical example with at most 16 lost witnesses, a failure probability of one half and the M1 pilot prices for indexed reads, even an adaptive choice of batch lengths cannot guarantee 1% savings over the cheapest full-panel partition on either model. This [worst-case calculation](scale/BATCH.md) uses a hard placement with exactly $K$ errors. The timed networks often have many extra errors and informative margins. Move uses these margins and a stable order across checks. It does not implement the randomized minimax rule.
+
+## 11. Interpretation
 
 The three campaign studies separate the effect of choosing a ranking from the cost of implementing its test. Rebuilding an identical table is avoidable across campaigns. The algorithm for computing it matters most when the key changes or storage is short lived. When a deployment can keep the tables, the relevant comparison charges each build once. On that comparison only one of the two tasks supported the proposed ranking over Uniform at the prespecified margin. The experiments do not establish that a large network on a different accelerator would make the same choice.
 
 For a fixed validation grid, start by measuring full validation and the cost of splitting it. Estimate a power curve from earlier complete counts. If a single split is already profitable, several cheap looks may increase net savings. If the charge depends only on the destination index and every single look loses, Theorem 1 rules out a profitable committed list. For path-dependent prices one must first bound the incremental charges. Before ruling out adaptive screens, check whether prices are common, rewards match the model and the empirical distribution resembles the intended workload.
 
-The distinction matters most when a first hit is essential. If the endpoint permits any later checkpoint, tune a delayed full schedule on separate starts as well. A [wider network](../transferlab/results/REPORT.md) reached 55% on all three starts at its first scheduled check. There were no failed checkpoints to shorten. None of the five earlier training studies passed its primary test on both tasks. A second machine, realistic later targets with both passing and failing checkpoints, and independently selected schedules remain important tests of external validity.
+The distinction matters most when a first hit is essential. If the endpoint permits any later checkpoint, tune a delayed full schedule on separate starts as well. A [wider network](../transferlab/results/REPORT.md) reached 55% on all three starts at its first scheduled check. There were no failed checkpoints to shorten. None of the five earlier training studies passed its primary test on both tasks. The text study adds a second processor and pilot-selected schedules. It uses one corpus, two related architectures, a single held-out panel and short runs on shared hosts. Its two processors repeat the same seeds. More intensive dense models, training to convergence, later targets and independent replication remain open tests.
 
 ## Reproducibility
 
-The [reproduction guide](README.md) separates evidence replay, numerical exploration and exact certificate checks. The [cache study](cache/README.md), [arithmetic intervention](fast/REPORT.md) and [table reuse transfer](warm/REPORT.md) include raw clocks, policy freezes and replay checks. The [earlier records](EVIDENCE.md) and the [priority study archive](priority/README.md) retain all failed attempts and missed criteria. Appendix A gives the general paid bounds, Appendix B treats uniform panels, Appendix C proves the free-observation reduction and Appendix D documents the earlier training comparisons. Appendices E through I give the fixed-risk bounds, counterexample, convergence proof, group envelope and shift analysis. Appendices J through M treat the cost of a ranking, the empirical profiles, robust policy design and the finite-depth decision rule. Computational checks and internal AI reviews provide reproducibility evidence. The manuscript has not undergone external peer review.
+The [reproduction guide](README.md) separates evidence replay, numerical exploration and exact certificate checks. The [cache study](cache/README.md), [arithmetic intervention](fast/REPORT.md) and [table reuse transfer](warm/REPORT.md) include raw clocks, policy freezes and replay checks. The [earlier records](EVIDENCE.md) and the [priority study archive](priority/README.md) retain all failed attempts and missed criteria. Appendix A gives the general paid bounds, Appendix B treats uniform panels, Appendix C proves the free-observation reduction and Appendix D documents the earlier training comparisons. Appendices E through I give the fixed-risk bounds, counterexample, convergence proof, group envelope and shift analysis. Appendices J through M treat the cost of a ranking, the empirical profiles, robust policy design and the finite-depth decision rule. Appendix N gives the order invariance and empirical bound. Appendices O and P give the search and batching results. The [text study archive](scale/README.md) contains the paired CPU receipts, pilot, reproduction instructions and exact checks. Computational checks and internal AI reviews provide reproducibility evidence. The manuscript has not undergone external peer review.
