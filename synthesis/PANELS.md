@@ -125,7 +125,7 @@ G_f&\ge g_1[c_N(1-\eta_{\varepsilon,N})+(1-c_N)\alpha].
 $$
 Use $Q_d\le\pi_d$ for the first inequality. The difference is at most $g_1(m_N+\tau_{\varepsilon,N}+\eta_{\varepsilon,N})$, and $G_f\ge g_1\alpha$. Divide and take the successive limits. $\square$
 
-**Numerical check inside the window.** The [normal approximation](price/price.py) with one failing level, $\varphi=1$, $D=0.36$ and $\alpha=0.01$ returns a factor of $1.000$ on a 36-look grid. The code reports one when the estimated optimal net saving at $G$ is at most $0.0002G$. The quadrature and optimization have no certified error bound. Allowing a lottery over first looks with pooled risk gives about $1.272$ in the same calculation. This comparison illustrates the dependence on the risk convention. It does not settle whether the fixed-first factor equals one in the normal limit.
+**Numerical check inside the window.** The [normal approximation](price/price.py) with one failing level, $\varphi=1$, $D=0.36$ and $\alpha=0.01$ returns a factor of $1.000$ on a 36-look grid. The code reports one when the estimated optimal net saving at $G$ is at most $0.0002G$. The quadrature and optimization have no certified error bound. Allowing a lottery over first looks with pooled risk gives about $1.272$ in the same calculation. This comparison illustrates the dependence on the risk convention. The [fixed-risk analysis](boundary/UPPER.md) establishes equality on two ranges and a [strict separation](boundary/LOWER.md) at $D=0.38$. The grid calculation at $D=0.36$ remains inconclusive.
 
 ## Certificates for recorded panels
 

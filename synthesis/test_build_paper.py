@@ -11,7 +11,7 @@ class PaperTests(unittest.TestCase):
     def setUpClass(cls):
         cls.root = Path(__file__).parent
         cls.source = (cls.root / "MANUSCRIPT.md").read_text(encoding="utf-8")
-        cls.proofs = [(cls.root / name).read_text(encoding="utf-8") for name in paper.PROOFS]
+        cls.proofs = [paper.proof_source(cls.root, name) for name in paper.PROOFS]
         cls.text = "\n".join([cls.source, *cls.proofs])
         cls.tex = "\n".join(paper.render(cls.source, cls.proofs))
 
@@ -20,7 +20,7 @@ class PaperTests(unittest.TestCase):
             self.assertIn(r"\textbf{" + label + ".}", self.tex)
         self.assertEqual(self.tex.count(r"\tablecaption{"), self.text.count("**Table "))
         self.assertEqual(self.tex.count(r"\label{proof:"), len(self.proofs))
-        self.assertEqual(self.tex.count(r"\begin{equation}"), self.text.count("$$") // 2)
+        self.assertEqual(self.tex.count(r"\begin{equation}") + self.tex.count(r"\begin{equation*}"), self.text.count("$$") // 2)
         self.assertNotRegex(self.text, r"\b(?:TODO|FIXME|TBD|PLACEHOLDER)\b|\?\?")
         self.assertNotRegex(self.tex, r"(?m)^\s*(?:#{1,3} |\*\*Table |!\[Figure )")
         for theorem in ("Theorem 1.", "Theorem 2.", "Theorem 3.", "Proposition 4.",
@@ -45,6 +45,12 @@ class PaperTests(unittest.TestCase):
         entries = re.findall(r"\\bibitem\{(source\d+)\}", self.tex)
         self.assertEqual(list(dict.fromkeys(citations)), entries)
         self.assertEqual(len(entries), len(paper.REFERENCES))
+
+    def test_nested_appendices(self):
+        self.assertIn("](boundary/LOWER.md)", self.proofs[4])
+        self.assertIn("](PANELS.md)", self.proofs[4])
+        self.assertIn("](boundary/lower.py)", self.proofs[5])
+        self.assertIn("](boundary/SIDE.md)", self.source)
 
     def test_missing_caption(self):
         with self.assertRaisesRegex(ValueError, "Missing table caption"):

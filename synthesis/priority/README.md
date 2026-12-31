@@ -1,6 +1,6 @@
 # Priority validation
 
-[Design](PROTOCOL.md) · [Policy search](SEARCH.md) · [Frozen forecasts](development/freeze.json) · [Measured contrasts](summary.json) · [Price bound](PRICES.md) · [Schedule control](SCHEDULES.md) · [Study report](REPORT.md)
+[Design](PROTOCOL.md) · [Policy search](SEARCH.md) · [Frozen forecasts](development/freeze.json) · [Measured contrasts](summary.json) · [Price bound](PRICES.md) · [Fixed order](FIXED_ORDER.md) · [Schedule control](SCHEDULES.md) · [Study report](REPORT.md)
 
 This study uses a fixed set of examples ranked by four other models. It asks whether those examples expose failing checkpoints sooner and whether that translates into lower time per verified hit. It is separate from the [earlier training studies](../EVIDENCE.md). The labels are known. The resource here is the cost of scoring a model on them.
 
@@ -9,7 +9,7 @@ This study uses a fixed set of examples ranked by four other models. It asks whe
 1. [Design commit](https://github.com/htvarkali/SecondLook/commit/091d9b31014c47e3783c2d645e3ebb46ce585346) recorded the collector, protocol and optimizer before fitting.
 2. [Freeze commit](https://github.com/htvarkali/SecondLook/commit/63c9b96de2e8e34a77904d05edf1f84c64f4c41a) recorded the development receipts, targets, analysis, prices and policy choices before evaluation. SHA-256 of the frozen file is `7d1d217b0298f9336ab1d93be9821625640e1d76f02b9fb1de164a3158fcf7ce`.
 3. The [session](results/session.json) references that exact file. The [200 attempts](results/attempts.jsonl) include setup and clock readings, chunk lengths and packed error indicators. The [receipt](results/done.json) identifies the log. [Analysis](analyze.py) replays the boundaries and compares predictions on every overlapping example against the full runs.
-4. The finite price comparison and optimized subset replay were added after the freeze. They are exploratory. Only the five measured arms and the endpoints in the protocol determine the primary result.
+4. The finite price comparisons and optimized subset replay were added after the freeze. They are exploratory. Only the five measured arms and the endpoints in the protocol determine the primary result.
 
 All reviews recorded here were internal Codex checks. They are neither external peer review nor independent replication on another system.
 
@@ -23,6 +23,7 @@ cd synthesis/priority
 python -B -m unittest discover
 python -B analyze.py --audit-forecast | diff -u summary.json -
 python -B price_limits.py | diff -u frontier.json -
+python -B fixed_order.py | diff -u fixed_order.json -
 python -B schedules.py | diff -u schedules.json -
 python -B figure.py
 ~~~

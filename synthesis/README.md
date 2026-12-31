@@ -4,10 +4,14 @@
 
 ## Reproduce SecondLook
 
-The main analysis concerns the break-even price of a partial validation check. The twelve empirical distributions, the five training studies and the synthetic timing test answer different questions. All timing measurements use one Mac. The public archive includes the failures and the forecasts committed before the new evaluation began.
+The main analysis concerns the break-even price of a partial validation check. The twelve archived distributions, five earlier studies, synthetic timing replay and new priority study answer different questions. All timing measurements use one Mac. The public archive includes the failures and the forecasts committed before the new evaluation began.
 
 | Question | Argument | Reproduction |
 |---|---|---|
+| What does adapting the time buy? | [Limit proof](boundary/LIMIT.md) and [no-gain regions](boundary/UPPER.md) | [Strict witness](boundary/LOWER.md) and [rational certificate](boundary/lower.py) |
+| What does a known group buy? | [Sharp envelope](boundary/SIDE.md) | [Finite upper bound](priority/PRICES.md) and [same-ranking control](priority/FIXED_ORDER.md) |
+| Did ranking save time? | [New study](priority/REPORT.md) | [Offline audit](priority/README.md) and [scheduling comparison](priority/SCHEDULES.md) |
+| How far can we transfer scores? | [Clustered confidence band](boundary/TRANSFER.md) | [Finite checks](boundary/test_transfer.py) |
 | What can a paid look earn? | [Sharp bounds and learning from starts](PRICE.md) | [Numerical diagnostics](price/price.py) |
 | When do uniform panels behave differently? | [Finite and asymptotic results](PANELS.md) | [Linear verifier](price/certify.py) and [launch verifier](price/affine.py) |
 | What if every intermediate result were free? | [Risk-spending proof](SPENDING.md) | [Conditional bounds](MULTIPLE.md) |
@@ -20,6 +24,15 @@ Start at the repository root. The recorded timing environment used Python 3.12.4
 
 ~~~sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+python -B synthesis/boundary/upper.py
+python -B synthesis/boundary/lower.py
+python -B -m unittest discover -s synthesis/boundary
+python -B -m unittest discover -s synthesis/priority
+python -B synthesis/priority/analyze.py --audit-forecast | diff -u synthesis/priority/summary.json -
+python -B synthesis/priority/price_limits.py | diff -u synthesis/priority/frontier.json -
+python -B synthesis/priority/fixed_order.py | diff -u synthesis/priority/fixed_order.json -
+python -B synthesis/priority/schedules.py | diff -u synthesis/priority/schedules.json -
+python -B synthesis/priority/figure.py
 python -B synthesis/price/certify.py
 python -B synthesis/price/affine.py
 python -B synthesis/dial/verify.py --predictions-sha256 5759216125a520301491d5470e6541f7fe759f3669941e069ff12c4a5cfb1d70

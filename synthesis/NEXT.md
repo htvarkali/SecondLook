@@ -1,8 +1,16 @@
 # Choosing when to pay for validation
 
-## Completed diagnostic and remaining question
+## Priority study completed
 
-The [new evidence](dial/README.md) concerns a controlled replay. Delaying full validation until the earliest recorded hit and then applying the adaptive rule saved time on both residual streams. The forecast failed its magnitude criterion and the direction test never had enough predicted losses. The [break-even bounds](PRICE.md) permit different behavior below threshold. The [panel certificates](PANELS.md) are conditional on the archived counts and specified cost models.
+The [paired test](priority/REPORT.md) missed the end-to-end criterion. The [price comparison](priority/PRICES.md) separated access to a group from additional uniform looks on the recorded distributions. The mathematical [envelope](boundary/SIDE.md) and the [adaptive limit](boundary/LIMIT.md) explain why those comparisons have different scope.
+
+The next practical test should target **cached rankings and amortized packing**. On MNIST, setup spent more than screening saved in validation. Reuse contiguous layouts where valid, charge all data movement, and compare against similarly packed uniform screens, ranked single, full and an independently tuned late start. Preserve uniform random order on each complement. Measure the cost of obtaining every pilot prediction, with separate cases for already available predictions and fresh training. Use disjoint future panels and declare whether the first scheduled hit is required. Test repeated sessions on another device with genuine training targets and enough failures before any general claim.
+
+The remaining theoretical question is to classify the intermediate shortfalls between the [proved regions](boundary/UPPER.md), including the size of the gap with mixed failing counts. The sharp group envelope optimizes the error arrangement. A bound using only pilot rank accuracy or predicted error concentration would put its assumptions closer to deployment.
+
+## Earlier timing diagnostic
+
+The [synthetic evidence](dial/README.md) concerns a controlled replay. Delaying full validation until the earliest recorded hit and then applying the adaptive rule saved time on both residual streams. The forecast failed its magnitude criterion and the direction test never had enough predicted losses. The [break-even bounds](PRICE.md) permit different behavior below threshold. The [panel certificates](PANELS.md) are conditional on the archived counts and specified cost models.
 
 The unresolved test is whether the advantage survives **independently selected delays and actual later training targets on another device**. Prefer complete trajectories collected past the first hit or prospective randomized assignment of the comparator. Freeze candidate schedules, calibration cost allocation, success threshold, first-hit protection, handling of zero-hit arms and time budget before opening a new test set. Report sign performance only when both predicted gains and losses occur. No new live experiment is authorized or scheduled by this document.
 

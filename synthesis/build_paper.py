@@ -18,7 +18,9 @@ from urllib.parse import urljoin, urlsplit
 
 
 ROOT = "https://github.com/htvarkali/SecondLook/blob/main/synthesis/"
-PROOFS = ("PRICE.md", "PANELS.md", "SPENDING.md", "EVIDENCE.md")
+PROOFS = ("PRICE.md", "PANELS.md", "SPENDING.md", "EVIDENCE.md",
+          "boundary/UPPER.md", "boundary/LOWER.md", "boundary/LIMIT.md",
+          "boundary/SIDE.md", "boundary/TRANSFER.md")
 ESCAPE = {c: "\\" + c for c in "#%&_{}$"}
 ESCAPE.update({"~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
                "\\": r"\textbackslash{}", "−": r"\ensuremath{-}"})
@@ -38,7 +40,7 @@ exp sup inf lim le leq ge geq ne neq approx equiv sim simeq in notin subset
 subseteq mid cap cup to mapsto implies iff cdot times pm mp Rightarrow
 left right lfloor rfloor lceil rceil lvert rvert big Big bigl Bigl bigr Bigr
 cdots ldots dots quad qquad longrightarrow infty hat bar overline underbrace overset
-liminf limsup downarrow varepsilon rm varphi kappa ln ast square
+liminf limsup downarrow varepsilon rm varphi kappa ln ast square widehat tag
 """.split())
 ESCAPE.update({"×": r"\ensuremath{\times}", "·": r"\ensuremath{\cdot}",
                "–": "--", "’": "'", "è": r"\`{e}"})
@@ -67,7 +69,9 @@ def escape(text):
 
 def equation(source):
     """Accept mathematical notation and reject file access and macro definitions."""
-    checked = source.removeprefix(r"\begin{aligned}").removesuffix(r"\end{aligned}")
+    checked = source
+    for env in ("aligned", "cases"):
+        checked = checked.replace(r"\begin{" + env + "}", "").replace(r"\end{" + env + "}", "")
     unknown = set(re.findall(r"\\([A-Za-z]+)", checked)) - COMMANDS
     if unknown or any(c in source.replace(r"\%", "") for c in ("^^", "#", "%", "$", "\0")):
         raise ValueError(f"Unsupported equation {source!r}, unknown commands {unknown}")
@@ -76,6 +80,8 @@ def equation(source):
 
 def display(source):
     math = equation(source.strip())
+    if r"\tag{" in math:
+        return r"\begin{equation*}" + math + r"\end{equation*}"
     return r"\begin{equation}" + math + r"\end{equation}"
 
 
@@ -247,6 +253,18 @@ def bibliography():
     yield r"\end{thebibliography}"
 
 
+def proof_source(root, name):
+    """Resolve links relative to the appendix file for the combined document."""
+    content = (root / name).read_text(encoding="utf-8")
+    def link(match):
+        target = match[1]
+        if urlsplit(target).scheme:
+            return match[0]
+        url = urljoin(ROOT + name, target)
+        return "](" + (url[len(ROOT):] if url.startswith(ROOT) else target) + ")"
+    return re.sub(r"\]\(([^)]+)\)", link, content)
+
+
 def render(source, proofs=()):
     title, subtitle, abstract, keywords, body = front_matter(source)
     yield PREAMBLE
@@ -308,7 +326,7 @@ def main():
         parser.error("Supply Springer Nature's sn-jnl.cls with --class-file or SN_JNL_CLASS")
     proofs = []
     if args.appendices:
-        proofs = [args.source.with_name(name).read_text(encoding="utf-8") for name in PROOFS]
+        proofs = [proof_source(args.source.parent, name) for name in PROOFS]
     tex = "\n".join(render(args.source.read_text(encoding="utf-8"), proofs))
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)

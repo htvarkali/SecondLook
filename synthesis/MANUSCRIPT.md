@@ -1,16 +1,16 @@
 # Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
-*SecondLook · The break-even price of a partial validation check*
+*SecondLook · The cost of deciding when and what to inspect*
 
 ## Abstract
 
-**Purpose.** A validation pass can end early when a checkpoint is unlikely to reach its target accuracy. Reading a partial result can also interrupt the accelerator. How large a price per read can a screen afford?
+**Purpose.** A training loop can reject a weak checkpoint before finishing validation. Which is more valuable when reading a partial result costs time, adapting the next read or knowing which examples to inspect first?
 
-**Methods.** We compare nested tests at a fixed risk of discarding a passing checkpoint. We derive sharp worst-case break-even prices, specialize them to sampling without replacement and compute integer certificates for 12 archived count distributions. Five paired studies provide 1,680 training attempts on one Apple M1.
+**Methods.** We maximize expected work saved on correct rejections per paid observation, subject to a risk cap at every passing count. We prove a local limit for adaptive sampling without replacement, derive a sharp envelope for inspecting a known group, and compare charged reads with training times on one Apple M1.
 
-**Results.** A fixed list followed until rejection can profit only if a single look can, under conservative charges for errors. A rule allowed to complete early or skip looks has a larger sharp ceiling. At 1% risk and linear image cost, its critical price exceeds the single-look optimum by at most 1.1% on each archived distribution. In the last plain-network study, screening saved 14–18% of validation images while time per hit changed by less than 0.23%. A separate synthetic replay favored screening over a delayed full check on two residual workloads. The forecasts missed their three-point error target.
+**Results.** With one failing count, a 1% risk cap and performance measured on failures, adaptation has no asymptotic price advantage at standardized shortfalls up to 0.354 or at least 2. A certified two-look rule strictly improves the price at 0.38. Information about the location of errors can have much greater value. On two empirical checkpoint distributions, one frozen ranked look tolerates at least 38.2% and 12.3% higher prices than any policy seeing only a uniform sequence of correctness bits. It also exceeds the best reward from reading the identical ranking in fixed order, even with free subsequent reads. Across 200 timed training attempts the ranked multistage policy saved only 1.69% and 1.79% against tuned uniform multistage screening. Both intervals include zero. Charging for the four ranking models reversed both estimates.
 
-**Conclusion.** The critical price measures tolerance to overhead. It leaves room for appreciable savings from several cheap reads. Any claim about elapsed training time must also account for the comparison schedule, implementation and missed hits.
+**Conclusion.** The price limit measures tolerance to overhead. A timing comparison must also charge for the ranking, the time spent training and any first hits missed.
 
 **Keywords:** sequential testing, model validation, observation costs, finite populations, early stopping
 
@@ -20,13 +20,17 @@ Consider a training run whose first checkpoint above a target accuracy must be s
 
 Two comparisons give different answers. On a residual network, a screen reduced time per verified hit by 15.1% and 21.8% relative to full validation, yet the differences fell to 1.6% and 2.4% against a simpler two-look screen. On a plain network, changing the implementation of full validation produced a larger measured benefit than adding the screen to that implementation. The same count of omitted images can have different value on the two networks.
 
-We separate three questions. First, at what price does any screen become worthwhile? Second, below that price, how much work can a sequence save? Third, does a price measured in isolation predict a complete run? The first question leads to a sharp distinction between committing to a list and allowing an early return to full evaluation. The second depends on the distribution of failing counts. The third requires measurements and can fail even when the first two answers are exact.
+Our main question is how much a practitioner can gain by changing **when to read** or **which examples to score**. We give an exact asymptotic comparison for one known group against a uniform screen that can adapt every look. The proof separates a Brownian experiment describing the evidence from a decreasing reward describing the work still avoidable. This separation lets us compare policies with different group sizes on the same observation process. A complementary finite calculation uses recorded panels without a normal approximation.
+
+We test the engineering claim separately. Earlier experiments compared completion rules on convolutional networks. A new experiment freezes a ranking of likely errors learned from four other training runs and compares it with uniform sampling after the same delayed start. All timing claims concern a single shared computer. The controls distinguish the cost of checking a model from the cost of reaching a verified target.
 
 ### Related work and scope
 
 [Arviv and colleagues](https://arxiv.org/pdf/2607.08522#page=8) study how much data model evaluation requires. [STAVAT](https://proceedings.mlr.press/v335/vossler26a.html) addresses sequential tier placement. [Asyncval](https://arxiv.org/abs/2202.12510) changes the schedule by separating validation from training. Our setting fixes a synchronous checkpoint grid. The test may reject a candidate early. A positive decision still requires the full count.
 
-[Novikov](https://arxiv.org/abs/2210.07203) optimizes group sizes with group-dependent costs for sequential hypothesis tests. [Kalman and Moscovich](https://arxiv.org/abs/2606.15237) optimize stopping for binary ensemble votes under disagreement constraints. Both are close precedents for the policy calculations. Our question is the largest price a constrained screen can afford compared with a single observation.
+[Novikov](https://arxiv.org/abs/2210.07203) studies group-dependent testing costs. In particular, [his continuous-time work](https://doi.org/10.1080/07474946.2026.2620793) compares paid adaptive Brownian observations to a single one at matched risks. [Dyrssen and Ekström](https://www2.math.uu.se/~ereks021/screening.pdf) optimize Bayesian observation times. [Pilz and colleagues](https://api.repository.cam.ac.uk/server/api/core/bitstreams/73fc964b-11c9-488c-a2b3-1dbded220f83/content#page=3) continue a two-stage normal test within an intermediate band. The Gaussian likelihood-ratio calculation for one increment also appears in [Balle and Wang](https://proceedings.mlr.press/v80/balle18a/balle18a.pdf#page=3). Here elapsed information time determines the fraction of evaluation work left, and a positive decision requires completion. [Kalman and Moscovich](https://arxiv.org/abs/2606.15237) instead optimize stopping for binary ensemble votes under disagreement constraints.
+
+[Active testing](https://proceedings.mlr.press/v139/kossen21a.html) selects examples to label. [Prabhu and colleagues](https://arxiv.org/pdf/2402.19472#page=5) rank examples by prior models' summed correctness. [Wu and colleagues](https://arxiv.org/abs/2601.20251) use historical responses for adaptive evaluation with replacement. Appendix B.4 of [Kato and Nakagawa](https://arxiv.org/pdf/2604.06116#page=19) handles a full inspection of selected risks followed by sampling the remainder. We reuse these ideas. Our comparison asks how much one such group can increase the price a screen can pay, even against every uniform adaptive policy in the stated class. The [literature notes](RELATED_PAID.md) specify which assumptions change.
 
 [Multistage testing](https://arxiv.org/abs/0712.0721) already charges for stages and observations. [Alpha spending](https://doi.org/10.1111/rssb.12379), [finite-population audit sampling](https://arxiv.org/pdf/2604.06116#page=19) and [power comparisons under stopping](https://arxiv.org/pdf/2101.11595#page=15) offer ways to allocate risk. We use an error constraint on the whole decision at each possible passing count. Appendix C presents the free-observation comparison that motivates the paid problem.
 
@@ -85,7 +89,44 @@ Take $N=9$, $T=2$, and let every observed candidate have one correct prediction.
 
 The extra reward is $16/2025$ at a mean cost of $32/225$ extra reads. This policy raises the break-even price by a factor of $325/257$, about 1.26. The improvement depends on skipping the eighth read for most candidates. Following the same list whenever the first decision is inconclusive would forfeit the advantage.
 
-This example has two distinct extensions. With one failing count, fixed $T\ge4$ and $\alpha=T/N^2$, Proposition 7 approaches a factor of at least $2-1/T$. With mixtures, Theorem 8 bounds the factor by $1+\ln(N-1)$ and constructs a lower bound of $(1/2-o(1))\ln N$ at very small risk. Conversely, on a fixed grid of fractions with fixed risk, Proposition 9 gives convergence to one if negligible failure mass lies at shortfalls comparable to $\sqrt N$. The intermediate regime matters for practical panels.
+This example has two distinct extensions. With one failing count, fixed $T\ge4$ and $\alpha=T/N^2$, Proposition 7 approaches a factor of at least $2-1/T$. With mixtures, Theorem 8 bounds the factor by $1+\ln(N-1)$ and constructs a lower bound of $(1/2-o(1))\ln N$ at very small risk. Conversely, on a fixed grid of fractions with fixed risk, Proposition 9 gives convergence to one if negligible failure mass lies at shortfalls comparable to $\sqrt N$. We next resolve two regions inside that window and give a strict counterexample between them.
+
+### The limit with every prefix available
+
+**Theorem 10.** Suppose there is one failing count in the local regime above, and measure performance on failures while protecting every passing count. Let $A_\alpha(D)$ be the optimal adaptive critical price in the following experiment. Observe Brownian motion with drift $D$ on failure and any drift at most zero on a pass. A read after fraction $f$ reveals the path through information time $t=f/(1-f)$. Rejection earns $g(t)=1/(1+t)$ on failure. The first time is fixed and each subsequent time uses only purchased information. The finite uniform price converges to $A_\alpha(D)$ even if every prefix is available.
+
+At $\alpha=0.01$, with $G_\alpha(D)$ denoting the limiting single price,
+$$
+\begin{aligned}
+A_\alpha(D)&=G_\alpha(D) && (0<D\le0.354\ \mathrm{or}\ D\ge2),\\
+A_\alpha(0.38)&>0.01321451>0.01321313>G_\alpha(0.38).
+\end{aligned}
+$$
+These are sufficient ranges. We leave the rest of the intermediate region unclassified. The strict inequality concerns a very small price difference.
+
+**Proof idea.** A finite grid can simulate a finer policy by purchasing each requested prefix rounded up and revealing the requested evidence internally. This costs at most one grid spacing in gross reward. On each fixed grid, adding independent uniform jitter to the counts permits a total variation comparison with Gaussian increments. Completing on extreme first observations protects passing totals far outside the local window. [Appendix G](boundary/LIMIT.md) gives the full argument.
+
+For a proposed new time $s>t$, put $h=D\sqrt{s-t}$. The most a likelihood-ratio potential can gain in expectation from the new evidence is
+$$
+H(t,s)=\max_u \{g(s)\Phi(u+h)-g(t)\Phi(u)\}.
+$$
+If every increment is worth at most $G_\alpha(D)$, no policy can raise the price. At large signals one also uses the gap between a suboptimal first observation and the best first price. In the reverse direction, at a maximizing first time, $H(t,s)>G_\alpha(D)$ makes a narrow continuation band profitable. [Appendix E](boundary/UPPER.md) proves the upper bounds. [Appendix F](boundary/LOWER.md) gives exact rational inequalities for the counterexample over the entire continuum of competing first times.
+
+### What knowing a group can buy
+
+Now inspect a known group of fraction $1-m$ together with a uniform prefix of its complement in one read. Only the group's correct count is used. Conditional on that count, test the remaining requirement on the complement. The risk cap still holds for every passing pattern. If the complement's fraction correct on failure approaches $q$, its standardized shortfall becomes
+$$
+D'=D\sqrt{\frac{p(1-p)}{m q(1-q)}} .
+$$
+The price is $mG_\alpha(D')$ for one read and $mA_\alpha(D')$ with adaptive continuation. A smaller residual variance helps detection, but every inspected group member reduces the possible saving.
+
+**Theorem 11.** Write $a=\max(p,1-p)$. For either price function $V=G_\alpha$ or $V=A_\alpha$, the sharp envelope over group fractions and compositions is
+$$
+\sup_{m,q} mV(D')=\max\{a,V(D)\}.
+$$
+Take the supremum over fixed local limits with $0<m\le1$, $0<q<1$ and $0\le p-mq\le1-m$. Consequently the sharp ratio of the best grouped single price to the uniform adaptive price, also optimizing over shortfall $D$, is $\max\{1,a/\alpha\}$.
+
+The key comparison changes clocks to $u=(D')^2t$. All compositions then face the same drift experiment. Only the reward changes. For $m>a$, a convex chord bounds that reward at every stopping time by a weighted average of the ungrouped reward and $a$. For $m\le a$ the reward is already at most $a$. The endpoints are approached by using no group or leaving an almost pure complement. [Appendix H](boundary/SIDE.md) gives the sharp formula at every fixed group size. It requires extreme concentration to approach the upper endpoint. Even with $p=0.9$, $q=0.99$, $m=0.82$, $D=0.35$ and $\alpha=0.01$, a known group can exceed the uniform adaptive price by a factor of six. The comparison charges for scoring the group and assumes it is known in advance.
 
 ### A certificate for the empirical distributions
 
@@ -124,6 +165,12 @@ $$
 R\frac{\sqrt{\pi/8}+\sqrt{1-p}}{\sqrt{mp}}+2\epsilon,
 $$
 where $\epsilon$ bounds any approximation error in the per-count scores uniformly. The proof draws one random slot per start only for analysis. Repeating one informative observation throughout a start gives a matching worst-case rate. This is a learning guarantee for a stable workload. A change of device or count law requires additional evidence.
+
+[Appendix I](boundary/TRANSFER.md) gives a simultaneous alternative for selecting among policies after seeing the data. Let $b$ be the observed number of checks divided by a fixed upper bound on checks per start. Let $\gamma$ bound the change in the count CDF and $\eta$ bound the error of a candidate's conditional score. For $b>0$, subtract
+$$
+\min\left\{1,\gamma+\sqrt{\frac{\ln(2e/\delta)}{2b}}\right\}V+\eta
+$$
+from its empirical saving, where $V$ is total variation of the score over successive counts. The resulting lower bounds hold jointly with probability at least $1-\delta$ for independent identically distributed source starts. Abstain if none is positive or there are no checks. This result concerns expected saving per check. For a ranked group, a shift in error locations at fixed count also requires control through $\eta$.
 
 ## 5. Training experiments
 
@@ -190,12 +237,62 @@ In an [exploratory comparison](dial/contrasts.py) against the single look, the a
 
 The [sixth arm](dial/README.md) delayed the start using an earlier session. Granting it an immediate pass whenever it skipped a hit reduced residual totals to 29.82 and 41.72 seconds. Those hypothetical continuations put it ahead of the adaptive arm on the original grid. Whether this competing schedule would retain its hits in actual training remains unresolved.
 
-## 7. Interpretation
+## 7. A prospective test of example priority
+
+A reusable labeled panel allows earlier models to identify likely errors. We trained four auxiliary models per task and ranked examples by their error counts, breaking ties with a fixed random order. We used separate panels of 12,288 examples for development and evaluation from the training portions of [MNIST](https://bottou.org/papers/lecun-98h) and [Fashion-MNIST](https://arxiv.org/abs/1708.07747). The remaining 35,424 examples trained two-hidden-layer networks of widths (128,64) and (256,128) respectively. No official test labels entered the study.
+
+On twelve development starts per task we set the passing count to the median at update 320, rounded down. We began validation one scheduled check before the earliest development hit. Every arm used this grid with 16 updates between checks and a horizon of 480. The frozen targets were 11,490 correct at or after step 256 on MNIST and 10,339 at or after step 160 on Fashion-MNIST. We have no evidence about hits before these grids.
+
+The [search](priority/SEARCH.md) compared 71,717 policies, including 12,881 uniform policies, using 32 paired permutations per development check. Each family chose one or up to three reads on an eleven-length grid. We split the 1% risk into integer multiples of 0.1% and used exact hypergeometric upper tails of error counts. Ranked policies inspected a fixed group with the first prefix. Each rule confirmed every success in full.
+
+We committed the [design](priority/PROTOCOL.md) before development and the [price forecasts and policies](priority/development/freeze.json) before evaluation. Twenty fresh starts per task ran in five arms each on one CPU thread, balanced across order positions. The primary comparison required at least 12 full hits, identical first hits, no disagreement on overlapping predictions, at least 3% lower time per hit than both uniform multistage and full validation, and positive lower endpoints of both paired 97.5% intervals. Both tasks had to pass. Forecasts omitted repacking overhead, which was included in wall time. Training and scoring the four ranking models were charged separately.
+
+### What the extra information changed
+
+On failing checkpoints, 12.5% of the MNIST validation examples accounted for 84.72% of errors. The corresponding figures on Fashion-MNIST were 25% and 88.29%. The groups had been chosen using the four auxiliary models. The following post hoc calculation asks whether additional uniform reads could compensate for that information on the observed distribution.
+
+**Proposition 12.** Partition all prefix lengths into consecutive bins. Let $s_i$ be the maximum unconditional probability of a correct rejection at the right endpoint of bin $i$ and $g_i$ the unseen fraction at its left endpoint. For uniform screens without identities or other side information the adaptive price is at most
+$$
+\max_{i\le j}\frac{g_i s_i+\sum_{\ell=i+1}^j g_\ell(s_\ell-s_{\ell-1})}{1+s_j-s_i}.
+$$
+Indeed, for first bin $i$ and total correct rejection probability $u$, one can simulate every decision through bin $\ell$ using that bin's right endpoint. The cumulative correct mass is therefore at most $\min(u,s_\ell)$. Filling these caps as early as possible bounds gross reward above. Mean visits are at least $1+(u-s_i)_+$, since any rejection in a later bin requires another visit. Their ratio is linear fractional between successive caps. It suffices to check $u=s_j$ for $j\ge i$.
+
+Using bins of 64 items and [integer bounds](priority/PRICES.md) on the full-arm distributions through first hit, the uniform adaptive prices were at most 0.14620 and 0.32043. The frozen single ranked looks at lengths 5,120 and 6,144 achieved at least 0.20205 and 0.35988. This separation covers every integer length and every number of adaptive reads, at a fixed first choice or with a separate cap for each first choice. It uses the empirical laws of 48 and 148 checks, linear scoring costs and a group already known. It excludes policies using the training step, identities or earlier checkpoints. It concerns the price threshold on these samples and has no sampling-error guarantee for future runs.
+
+**Giving the comparator the same ranking.** A second post hoc control scores prefixes of the entire historical ranking in its original tie order. Give it free reads after the first, arbitrary jumps and randomized decisions. On a failing pattern let $\tau$ be the position of the first error beyond the allowance and $g(n)=1-n/N$. The best possible gross reward is exactly
+$$
+\alpha g(1)+(1-\alpha)g(\tau).
+$$
+A passing pattern can agree through $\tau-1$ by being correct thereafter. Coupling the decisions shows that at most $\alpha$ probability can be spent before $\tau$. Spending this probability at item one and otherwise inspecting until $\tau$ attains the bound. Averaged over all checks with zero reward on passes, the [fixed-order ceilings](priority/FIXED_ORDER.md) are 0.16414 and 0.34044 rounded up. The ranked single rule exceeds them by at least 23.0% and 5.7%. It uses the same ranking but draws a uniform complement, so the test can infer failure before the decisive error. Other randomized uses of historical scores remain open competitors.
+
+![Figure 4. A compares single-look prices on the eleven-length grid. The pale extensions reach upper bounds for any uniform adaptive rule on that grid. B compares ranked multistage training with full and uniform multistage validation. The rows follow the same task order as A. Bars are paired 97.5% intervals. The dashed line marks the 3% target.](figures/priority.png)
+
+### What the clock charged
+
+**Table 2.** Mean milliseconds per verified hit across 20 starts per task. Each observed time includes initialization and any reordering of inputs. The four auxiliary models are charged separately below.
+
+| Screening rule | MNIST forecast | MNIST time | Fashion forecast | Fashion time |
+|---|---:|---:|---:|---:|
+| Full | 1212.7 | 941.7 | 994.1 | 1714.8 |
+| Uniform single | 1202.6 | 992.6 | 966.6 | 1633.5 |
+| Uniform multi | 1200.5 | 1017.5 | 966.5 | 1615.1 |
+| Ranked single | 1178.8 | 1027.7 | 955.2 | 1578.2 |
+| Ranked multi | 1174.1 | 1000.2 | 954.8 | 1586.2 |
+
+Every arm recovered all 40 first scheduled hits. No overlapping prediction differed. Neither task passed the primary criterion. Against uniform multistage, ranked multistage saved 1.69% on MNIST (97.5% interval −6.85% to 9.16%) and 1.79% on Fashion-MNIST (−7.57% to 8.23%). The forecasts were 2.20% and 1.21%. Against full validation the changes were −6.22% and 7.50%. Uncertainty includes variation across paired starts within this session. Shared load and fixed panels limit interpretation.
+
+On MNIST the 18.1 ms saved on validation relative to full evaluation did not cover the extra 22.6 ms of setup. Identical training steps also took 54.1 ms longer on average. On Fashion-MNIST, full validation cost 404.1 ms per start even though the development tariff applied to the observed checks implied 166.2 ms. Charging 4.67 and 7.41 seconds once for the respective rankings made the campaigns 21.26% and 21.14% slower than uniform multistage. Against uniform multistage, the validation component alone saved 13.6 and 20.7 ms per start. Even matching setup and training times at these measured validation costs would yield only 1.34% and 1.28% savings. The [study report](priority/REPORT.md) includes all timed controls and a split by session half.
+
+### What if a later hit is acceptable?
+
+A [supplementary replay](priority/SCHEDULES.md) optimized a common subset of full validation times using development only. Dynamic programming tracked the unresolved starts and total cost at each update, covering 32,767 MNIST and 2,097,151 Fashion-MNIST subsets. The choices delayed 15 MNIST hits and lost five Fashion-MNIST hits on evaluation. A simpler development-selected late start on Fashion-MNIST cost 1538.2 ms per hit in replay, below the measured ranked times, with two delays and no losses. This calculation assumes omitted checks do not alter the cost of any other step. It changes the endpoint and cannot establish a measured speed advantage.
+
+## 8. Interpretation
 
 For a fixed validation grid, start by measuring full validation and the cost of splitting it. Estimate a power curve from earlier complete counts. If a single split is already profitable, several cheap looks may increase net savings. If the charge depends only on the destination index and every single look loses, Theorem 1 rules out a profitable committed list. For path-dependent prices one must first bound the incremental charges. Before ruling out adaptive screens, check whether prices are common, rewards match the model and the empirical distribution resembles the intended workload.
 
-The distinction matters most when a first hit is essential. If the endpoint permits any later checkpoint, tune a delayed full schedule on separate starts as well. A [wider network](../transferlab/results/REPORT.md) reached 55% on all three starts at its first scheduled check. There were no failed checkpoints to shorten. None of the five training studies passed its primary test on both tasks. A second machine, realistic later targets with both passing and failing checkpoints, and independently selected schedules remain important tests of external validity.
+The distinction matters most when a first hit is essential. If the endpoint permits any later checkpoint, tune a delayed full schedule on separate starts as well. A [wider network](../transferlab/results/REPORT.md) reached 55% on all three starts at its first scheduled check. There were no failed checkpoints to shorten. None of the five earlier training studies passed its primary test on both tasks. A second machine, realistic later targets with both passing and failing checkpoints, and independently selected schedules remain important tests of external validity.
 
 ## Reproducibility
 
-The [reproduction guide](README.md) separates evidence replay, numerical exploration and exact certificate checks. The [training records](EVIDENCE.md) retain all failed attempts and missed criteria. Appendix A gives the general paid bounds, Appendix B treats uniform panels, Appendix C proves the free-observation reduction and Appendix D documents the training comparisons. Computational checks and internal AI reviews provide reproducibility evidence. The manuscript has not undergone external peer review.
+The [reproduction guide](README.md) separates evidence replay, numerical exploration and exact certificate checks. The [earlier records](EVIDENCE.md) and the [priority study archive](priority/README.md) retain all failed attempts and missed criteria. Appendix A gives the general paid bounds, Appendix B treats uniform panels, Appendix C proves the free-observation reduction and Appendix D documents the earlier training comparisons. Appendices E through I give the fixed-risk bounds, counterexample, convergence proof, group envelope and shift analysis. Computational checks and internal AI reviews provide reproducibility evidence. The manuscript has not undergone external peer review.

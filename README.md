@@ -1,16 +1,24 @@
 # Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
-**[Paper with four technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
+**[Paper with nine technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
 
-**SecondLook** asks when reading part of a validation panel justifies the extra cost of splitting a batch. The [paid-observation bounds](synthesis/PRICE.md) separate two decisions. A committed list can break even only if a single look can, under the stated error charges. A policy that can finish early or jump to a later prefix sometimes tolerates a higher price.
+**SecondLook** asks which saves more work during model validation, adapting when to check or using prior models to decide which examples to inspect first. A failing checkpoint may be rejected early. Every reported success still requires a full count.
 
-On twelve archived count distributions with 1% per-passing-count risk and linear scoring costs, the increase in the critical price is at most 1.1%. The [integer certificates](synthesis/PANELS.md) apply to eleven prefix lengths and an empirical count law. The bound describes break-even prices, not elapsed training time.
+### Main finding
 
-[See the timed studies](synthesis/EVIDENCE.md) · [Inspect the frozen forecasts](synthesis/dial/FREEZE.md) · [Check timing outcomes](synthesis/dial/README.md) · [Run the independent verifiers](synthesis/README.md)
+One ranked read tolerated at least **38.2% more cost per read on MNIST** and **12.3% more on Fashion-MNIST** than any adaptive policy restricted to the correctness bits of a uniform permutation. These are [integer-certified price comparisons](synthesis/priority/PRICES.md) on the two recorded checkpoint distributions, assuming linear image costs and a ranking available in advance. The same rule also beats a [fixed-order benchmark](synthesis/priority/FIXED_ORDER.md) that uses the identical ranking and can read for free after its first observation.
 
-Five training studies included 1,680 attempts with 165 failures. None passed its primary test on both tasks. The later synthetic timing diagnostic uses random images and weights to replay decisions on one machine. It provides no new model-quality evidence.
+**The training study missed its primary target.** Across 200 new timed attempts the ranked multistage rule saved 1.69% and 1.79% against optimized uniform multistage screening. Both paired intervals span zero. Compared with direct full validation, it was 6.22% slower on MNIST and 7.50% faster on Fashion-MNIST. Paying for the ranking once across 20 starts made it slower than uniform screening on both. All five arms agreed on the first scheduled hit for every start. The [study report](synthesis/priority/REPORT.md) includes failures of the forecast and stronger scheduling controls.
 
-In the [wider CIFAR-10 study](transferlab/results/REPORT.md), all three starts cleared the 55% target on the first scheduled check. This left no failed check for screening to shorten. The variant is closed. The [retrospective schedule calculation](synthesis/OPPORTUNITY.md) asks how much opportunity remains even if all failed checks are free. All timings come from a single device.
+[Design](synthesis/priority/PROTOCOL.md) · [Frozen forecasts and raw data](synthesis/priority/README.md) · [Schedule replay](synthesis/priority/SCHEDULES.md) · [Related work](synthesis/RELATED_PAID.md)
+
+### Mathematical results
+
+- A [limit theorem](synthesis/boundary/LIMIT.md) allows all adaptive prefix lengths. At fixed 1% risk and a single failing level, the [no-gain proof](synthesis/boundary/UPPER.md) covers small and large standardized shortfalls with performance measured on failures. A [certified counterexample](synthesis/boundary/LOWER.md) establishes a strict but tiny gain at 0.38.
+- A [sharp envelope](synthesis/boundary/SIDE.md) quantifies the value of inspecting one known group together with a uniform sample of the rest. It charges for all inspected items and separates acquisition of the ranking from using it.
+- A [confidence band](synthesis/boundary/TRANSFER.md) accounts for repeated observations within a run, workload shift and errors in measured prices. It bounds expected savings per check, with no claim of a universal end-to-end timing guarantee.
+
+The [general bounds](synthesis/PRICE.md) and [earlier integer certificates](synthesis/PANELS.md) treat a different comparison. On twelve archived count distributions, adaptive timing increased the uniform break-even price by at most 1.1% under linear costs on an eleven-length grid. Five [earlier training studies](synthesis/EVIDENCE.md) included 1,680 attempts with 165 failures. None passed its primary test on both tasks. The [separate synthetic timing replay](synthesis/dial/README.md) uses random images and weights. All measurements are from one shared M1 computer. The [wider CIFAR-10 development study](transferlab/results/REPORT.md) found no failed checks to shorten on three starts.
 
 ## Earlier live results
 
