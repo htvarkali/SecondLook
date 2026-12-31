@@ -1,0 +1,61 @@
+name: SecondLook full-network CPU replication
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stream-check:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'htvarkali/SecondLook' &&
+      github.event.repository.visibility == 'public' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONHASHSEED: "0"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PIP_NO_CACHE_DIR: "1"
+
+    steps:
+      - name: Check out the dispatched revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Select CPython 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          architecture: x64
+
+      - name: Install verified Linux NumPy wheel
+        run: |
+          python -m venv "$RUNNER_TEMP/stream-venv"
+          source "$RUNNER_TEMP/stream-venv/bin/activate"
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+          cat > "$RUNNER_TEMP/wheels.txt" <<'WHEELS'
+          numpy==2.6.0 --hash=sha256:9c1737987e8ec612b39a357447e3a6a4d5dbb385b05aa234ea913b2dacd3ecf4
+          WHEELS
+          python -m pip install --require-hashes --only-binary=:all: -r "$RUNNER_TEMP/wheels.txt"
+          python -m pip check
+
+
+      - name: Check the network and replay logic
+        run: python -B -m unittest discover -s synthesis/stream -p 'test_*8.py'
+
+      - name: Replicate the frozen experiment
+        run: python -B -u synthesis/stream/study8.py ci "$RUNNER_TEMP/panels"
