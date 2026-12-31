@@ -4,7 +4,7 @@
 
 ## Reproduce SecondLook
 
-Sections 1–7 cover the main studies. Sections S1–S11 and Appendices A–M preserve the earlier evidence. Appendices N–S contain the new proofs.
+Sections 1–8 cover the main studies. Sections S1–S11 and Appendices A–M preserve the earlier evidence. Appendices N–X contain the new proofs.
 
 Start with the MovieLens [joint training](retrieval/REPORT.md) and [personalization replay](retrieval/REPLAY.md) studies. The two experiments contain 392 and 1,176 matched attempts. The reported timing comparisons can be reconstructed without the source archive. New training requires the [licensed MovieLens archive](https://grouplens.org/datasets/movielens/1m/) kept outside the repository. Native tests need the Apple silicon environment in the [protocol](retrieval/PROTOCOL.md). Mathematical tests use NumPy and SciPy. The plot requires Matplotlib.
 
@@ -48,7 +48,18 @@ The earlier analysis concerns the break-even price of a partial validation check
 | What happened in training? | [Study accounting and late starts](EVIDENCE.md) | [Archived replay](price/archive.json) |
 | Do forecasts transfer to measured costs? | [Frozen design](dial/PROTOCOL.md) and [release](https://github.com/htvarkali/SecondLook/commit/845ff9741f33e97d9c5384d1ef93cf250dc7a6d2) | [Analysis](dial/README.md) and [independent verifier](dial/verify.py) |
 
-### Reproduce the new material offline
+### Reproduce the search and first-crossing studies
+
+See [sequential](sequential/README.md) for design and freeze commits, forecast scoring, the first 3,168 new timed attempts, the 600-episode campaign on each image corpus and exact mathematical tests. With Python 3.12 and NumPy, run these public-record checks from the repository root. The full native experiment tests additionally require Apple Accelerate, clang++, Pillow and PyTorch.
+
+~~~sh
+cd synthesis/sequential
+python -B -m unittest test_results7 test_matroid test_hierarchy test_policy test_lengths test_universal test_expiry test_decision test_certificates
+python -B -m doctest hierarchy.py certificates.py
+cd ../..
+~~~
+
+### Reproduce the earlier material offline
 
 Start at the repository root. The recorded timing environment used Python 3.12.4, NumPy 2.6.0, SciPy 1.18.1 and PyTorch 2.16.0. Figure generation used Matplotlib 3.11.2. The independent timing replay uses only NumPy and the standard library. Tests of the timing implementation also require PyTorch and pytest. No image download, model training or device timing is needed to audit the release.
 
@@ -127,7 +138,7 @@ The synthetic measurements in defer.py and the --measure modes of backend.py and
 
 ## Building the manuscript
 
-The PDF uses the single-column A4 layout of the [Springer Nature LaTeX template](https://www.springernature.com/la/authors/campaigns/latex-author-support). The manuscript and nineteen appendix files supply the text and equations. [references.json](references.json) supplies publication details for the linked literature in citation order. The earlier Boolean-network paper in `paper/` is a separate research direction.
+The PDF uses the single-column A4 layout of the [Springer Nature LaTeX template](https://www.springernature.com/la/authors/campaigns/latex-author-support). The manuscript and 24 appendix files supply the text and equations. [references.json](references.json) supplies publication details for the linked literature in citation order. The earlier Boolean-network paper in `paper/` is a separate research direction.
 
 Use Python 3.10 or later, Tectonic with a populated package cache and a local copy of `sn-jnl.cls` from the template. This build uses the class dated 2019/11/18 v0.1 with `sn-mathphys-num`. A different class version may change page breaks. Set `SN_JNL_CLASS` to its path, place it beside the manuscript, or pass the path explicitly.
 
@@ -137,4 +148,4 @@ python3 -B synthesis/build_paper.py --appendices \
   synthesis/MANUSCRIPT.md /tmp/paper.pdf
 ```
 
-The build runs offline. To edit the standalone LaTeX version, keep the generated `paper.tex`, `sn-jnl.cls` and the seven PDF files from `synthesis/figures/` in one directory. References are included in the TeX source.
+The build runs offline. To edit the standalone LaTeX version, keep the generated `paper.tex`, `sn-jnl.cls` and the eight PDF files from `synthesis/figures/` in one directory. References are included in the TeX source.

@@ -23,7 +23,9 @@ PROOFS = ("PRICE.md", "PANELS.md", "SPENDING.md", "EVIDENCE.md",
           "boundary/SIDE.md", "boundary/TRANSFER.md", "cache/QUALITY.md",
           "cache/TRANSFER.md", "cache/MINIMAX.md",
           "boundary/MONOTONE.md", "scale/MOVE.md", "scale/REPAIR.md",
-          "scale/BATCH.md", "retrieval/FIXED.md", "retrieval/SHARP.md", "retrieval/ORACLE.md")
+          "scale/BATCH.md", "retrieval/FIXED.md", "retrieval/SHARP.md", "retrieval/ORACLE.md",
+          "sequential/UNIVERSAL.md", "sequential/LENGTHS.md", "sequential/EXPIRY.md",
+          "sequential/HIERARCHY.md", "sequential/MATROID.md")
 ESCAPE = {c: "\\" + c for c in "#%&_{}$"}
 ESCAPE.update({"~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
                "\\": r"\textbackslash{}", "−": r"\ensuremath{-}"})
@@ -40,13 +42,13 @@ alpha beta gamma delta epsilon eta theta lambda mu nu pi rho sigma tau phi psi o
 Delta Gamma Lambda Sigma Phi Omega ell Pr mathbb mathbf mathrm mathcal text
 textnormal operatorname frac tfrac dfrac sqrt binom sum prod int max min arg log
 exp sup inf lim le leq ge geq ne neq approx equiv sim simeq in notin subset
-subseteq mid cap cup to mapsto implies iff cdot times pm mp Rightarrow
+subseteq substack setminus mid cap cup to mapsto implies iff cdot times pm mp Rightarrow
 left right lfloor rfloor lceil rceil lvert rvert big Big bigl Bigl bigr Bigr
 cdots ldots dots quad qquad longrightarrow infty hat bar overline underbrace overset
 liminf limsup downarrow varepsilon rm varphi kappa ln ast square widehat tag
 """.split())
 ESCAPE.update({"×": r"\ensuremath{\times}", "·": r"\ensuremath{\cdot}",
-               "–": "--", "’": "'", "è": r"\`{e}"})
+               "–": "--", "’": "'", "è": r"\`{e}", "ö": r'\"{o}'})
 REFERENCES = json.loads(Path(__file__).with_name("references.json").read_text(encoding="utf-8"))
 CITATIONS = {url: i for i, url in enumerate(REFERENCES, 1)}
 

@@ -1,6 +1,12 @@
 # Choosing when to pay for validation
 
-## What would change the conclusion?
+## The next decisive comparison
+
+The [endpoint experiment](sequential/SEGMENTS.md) beat every tested exact control on both repeated-update orders and neither corpus under shuffling. It failed to transfer to [file order](sequential/TRANSFER.md). The activity results identify a concrete failure mode. Segment paid to prepare a full batch before finding the first run unsafe. A new comparison should test checking that first bound before speculation, include a control specialized for same-class runs, and require a benefit after feature preparation on a genuinely reused production workload. Freeze the rule and the reuse horizon before timing it on a different machine. The [600-episode check](sequential/COSTS.md) then tested a fixed mixture with feature preparation charged once. The separate archive-to-answer clocks have one observation per method and corpus. Replication on another host and a workload mix fixed by external usage remain open. The old panels are now development evidence.
+
+An independent specialist should check the [matroid result](sequential/MATROID.md), especially priority for the coupling equivalence and shared-slot policy. The [snapshot results](sequential/EXPIRY.md) leave a gap between the lower and upper bounds for online cost. None of these open checks is scheduled automatically.
+
+## Earlier recommendation results
 
 The [joint fit](retrieval/REPORT.md) and [event replay](retrieval/REPLAY.md) are closed. Neither method cleared the strongest controls. In the joint fit even free scoring would not have saved 3% against Double with other costs unchanged. In personalization, the exact [hindsight bound](retrieval/ORACLE.md) leaves at most 7.32% of Wait's refreshes removable across each recorded frequency. A new permutation alone has limited room to improve.
 

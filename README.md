@@ -1,14 +1,26 @@
 # Statistical Limits and Computational Costs of Sequential Validation in Neural Network Training
 
-**[Paper with nineteen technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
+**[Paper with 24 technical appendices · PDF](synthesis/MANUSCRIPT.pdf)** · [Markdown](synthesis/MANUSCRIPT.md) · [Proofs and code](synthesis/README.md) · [Next research question](synthesis/NEXT.md) · [Review log](https://github.com/htvarkali/SecondLook/issues/27)
 
 **SecondLook** asks which saves more work during model validation, adapting when to check or choosing which examples to inspect first. A failing checkpoint may be rejected early. Every reported success requires an exact certificate. The classification studies also require a full count on success.
 
 ### The main findings
 
-The main studies include **2,504 timed attempts** across three classifiers and two recommendation experiments. Nineteen technical appendices and earlier validation studies follow in the same PDF. This is an AI-assisted research draft without external peer review.
+The main studies include **12,872 timed attempts** plus 2,400 repeated fits on a separate clock in classification, recommendation and prototype learning. The first part of the PDF presents the main article. The supplement and 24 technical appendices follow. This is an AI-assisted research draft without external peer review.
 
-**The cost of feedback has a sharp limit.** With a fixed sequence of batch sizes and prices, changing which items to buy after each observation saves strictly less than 20% of the best fixed order's worst-case cost. On the three classifier configurations this ceiling falls below 0.71%. Both methods must know a valid limit on turnover. This conclusion does not apply to the benefit of changing batch sizes or learning a ranking from scores.
+**What survived the cost of extracting features?** On fresh image panels with 600 training jobs sharing one ResNet-18 extraction per corpus, Segment saved **6.76% on CIFAR-100** and **7.88% on Tiny ImageNet** against the fastest of four measured exact controls. Each corpus mixed fixed and variable runs with shuffled streams. This is a specific reuse workload on one M1. In separate uninterrupted sessions with independent preparation, Segment was 15.17% faster on CIFAR-100 and 2.37% slower on Tiny ImageNet. Each method ran once per corpus. LateBlock was faster but changed 435 of 1,200 first crossings.
+
+[Charged costs and separate direct clocks](synthesis/sequential/COSTS.md) · [Frozen campaign](synthesis/sequential/CAMPAIGN.md) · [Portable score certificate](synthesis/sequential/certificates.py)
+
+**Which updates can be skipped?** When consecutive updates changed the same class, Segment saved **19.54% to 31.50%** of head training time against the fastest measured exact control in each of eight frozen-feature settings. All 32 planned contrasts passed. No shuffled or file-order setting cleared its controls. A delayed start was faster in 11 of 12 image settings but changed 111 of 288 first crossings. Charging for both extraction jobs on every individual attempt put every observed gain in that study below 0.08%. The [reuse calculation](synthesis/sequential/REUSE.md) estimates how many jobs would need to share that cost.
+
+![Time saved against four exact methods by stream and model](synthesis/figures/expiry.png)
+
+[First study](synthesis/sequential/REPORT.md) · [Run endpoint study](synthesis/sequential/SEGMENTS.md) · [Activity and speech transfer](synthesis/sequential/TRANSFER.md) · [Methods and reproduction](synthesis/sequential/README.md)
+
+**The cost of searching nested groups is exact.** The [hierarchy theorem](synthesis/sequential/HIERARCHY.md) and [rational solver](synthesis/sequential/hierarchy.py) allow a different inspection price per item. The [matroid characterization](synthesis/sequential/MATROID.md) connects equality to negative correlation, gives an explicit obstruction and solves the case of groups sharing one extra allowance. The [snapshot analysis](synthesis/sequential/EXPIRY.md) asks a separate question about what can be inferred between checks.
+
+**The cost of feedback has a sharp limit.** With a fixed sequence of batch sizes and prices, changing which items to buy after each observation saves strictly less than 20% of the best fixed order's worst-case cost. On the three classifier configurations this ceiling falls below 0.71%. Both methods must know a valid limit on turnover. The [adaptive length analysis](synthesis/sequential/LENGTHS.md) gives a separate bound for setup costs plus linear work. Irregular prices can admit unbounded cost ratios. Neither analysis prices learning a ranking from scores.
 
 [Two-price classification](synthesis/retrieval/FIXED.md) · [Sharp bound](synthesis/retrieval/SHARP.md) · [Prior art and claim boundaries](synthesis/retrieval/PRIOR.md)
 
