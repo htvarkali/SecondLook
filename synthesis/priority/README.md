@@ -1,6 +1,6 @@
 # Priority validation
 
-[Design](PROTOCOL.md) · [Policy search](SEARCH.md) · [Frozen forecasts](development/freeze.json) · [Measured contrasts](summary.json) · [Price bound](PRICES.md) · [Fixed order](FIXED_ORDER.md) · [Schedule control](SCHEDULES.md) · [Study report](REPORT.md)
+[Design](PROTOCOL.md) · [Policy search](SEARCH.md) · [Frozen forecasts](development/freeze.json) · [Measured contrasts](summary.json) · [Price bound](PRICES.md) · [Fixed order](FIXED_ORDER.md) · [Schedule control](SCHEDULES.md) · [Study report](REPORT.md) · [CNN transfer](CACHE.md)
 
 This study uses a fixed set of examples ranked by four other models. It asks whether those examples expose failing checkpoints sooner and whether that translates into lower time per verified hit. It is separate from the [earlier training studies](../EVIDENCE.md). The labels are known. The resource here is the cost of scoring a model on them.
 
@@ -25,6 +25,7 @@ python -B analyze.py --audit-forecast | diff -u summary.json -
 python -B price_limits.py | diff -u frontier.json -
 python -B fixed_order.py | diff -u fixed_order.json -
 python -B schedules.py | diff -u schedules.json -
+python -B cache_transfer.py | diff -u cache_transfer.json -
 python -B figure.py
 ~~~
 

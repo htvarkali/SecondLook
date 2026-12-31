@@ -12,6 +12,8 @@ One ranked read tolerated at least **38.2% more cost per read on MNIST** and **1
 
 [Design](synthesis/priority/PROTOCOL.md) · [Frozen forecasts and raw data](synthesis/priority/README.md) · [Schedule replay](synthesis/priority/SCHEDULES.md) · [Related work](synthesis/RELATED_PAID.md)
 
+A [retrospective CNN comparison](synthesis/priority/CACHE.md) tests rankings cached from earlier full validation on 144 separate starts. With four cached models neither rule cleared the uniform upper bound on any stream. Using all available earlier models, at least one rule cleared it on three of four streams. No new CNN timing was measured.
+
 ### Mathematical results
 
 - A [limit theorem](synthesis/boundary/LIMIT.md) allows all adaptive prefix lengths. At fixed 1% risk and a single failing level, the [no-gain proof](synthesis/boundary/UPPER.md) covers small and large standardized shortfalls with performance measured on failures. A [certified counterexample](synthesis/boundary/LOWER.md) establishes a strict but tiny gain at 0.38.

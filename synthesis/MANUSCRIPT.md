@@ -287,6 +287,21 @@ On MNIST the 18.1 ms saved on validation relative to full evaluation did not cov
 
 A [supplementary replay](priority/SCHEDULES.md) optimized a common subset of full validation times using development only. Dynamic programming tracked the unresolved starts and total cost at each update, covering 32,767 MNIST and 2,097,151 Fashion-MNIST subsets. The choices delayed 15 MNIST hits and lost five Fashion-MNIST hits on evaluation. A simpler development-selected late start on Fashion-MNIST cost 1538.2 ms per hit in replay, below the measured ranked times, with two delays and no losses. This calculation assumes omitted checks do not alter the cost of any other step. It changes the endpoint and cannot establish a measured speed advantage.
 
+### Can earlier full runs supply the ranking?
+
+A [retrospective check](priority/CACHE.md) used the same panel identities across training starts on noisy CIFAR-100 and Tiny ImageNet. We took the last complete predictions of earlier full runs and ranked by prior correctness. Correct answers were rare on these low-target tasks, so the inspected group prioritized likely correct examples. The targets were 486 and 117 out of 6,000. Two rules kept the group and prefix fractions from the ranked single policies above. We retained the original grids in the later full arms, totaling 1,062 checks over 144 starts.
+
+**Table 3.** Prices as fractions of full image work. The uniform column rounds the upper bound over all adaptive lengths up. The other columns round ranked single prices down. Four and All use the last four or all earlier starts. Rules A and B inspect groups of 750 and 1,500 in total prefixes of 2,500 and 3,000.
+
+| Network and data | Uniform | Four A | Four B | All A | All B |
+|---|---:|---:|---:|---:|---:|
+| Plain, CIFAR | 0.18513 | 0.15987 | 0.16784 | 0.17687 | 0.20132 |
+| Plain, Tiny | 0.22170 | 0.18943 | 0.17362 | 0.22554 | 0.21686 |
+| Residual, CIFAR | 0.39004 | 0.37163 | 0.34496 | 0.37991 | 0.35950 |
+| Residual, Tiny | 0.39964 | 0.38607 | 0.34313 | 0.41004 | 0.36116 |
+
+With four earlier models, neither rule cleared the uniform upper bound. With all 24 earlier plain or eight earlier residual starts, rule A cleared it on both Tiny streams and rule B on plain CIFAR only. These outcomes do not identify a single winning rule across streams. Overlap with an upper bound alone is inconclusive. These are additional calculations on existing trajectories already used in this project. They supply no independent timing or generalization guarantee.
+
 ## 8. Interpretation
 
 For a fixed validation grid, start by measuring full validation and the cost of splitting it. Estimate a power curve from earlier complete counts. If a single split is already profitable, several cheap looks may increase net savings. If the charge depends only on the destination index and every single look loses, Theorem 1 rules out a profitable committed list. For path-dependent prices one must first bound the incremental charges. Before ruling out adaptive screens, check whether prices are common, rewards match the model and the empirical distribution resembles the intended workload.
