@@ -10,6 +10,7 @@ The article combines five closed timing experiments and a new three-start develo
 | Can adaptive jumps help if intermediate reads are free? | [Dominance, dual and sharpness](SPENDING.md) · [Precedents](SPENDING_PRIOR.md) | [Conditional upper bounds](MULTIPLE.md) |
 | Is the numerical factor new? | [Prophet-inequality reduction](FACTOR.md) | [Where linear prices force a gap](LINEAR.md) · [Exact finite checks](LINEAR_CHECK.md) · [1% numerical certificates](GRID_BOUND.md) |
 | What if decisions omit whole checkpoints? | [Conditional coverage and joint scheduling](GRID.md) · [Prior art](GRID_PRIOR.md) | [Synthetic optimizer](COUPLED.md) · [Replay of 208 starts](SCHEDULE.md) |
+| How much screening remains after a late start? | [Scripted timing pilot](overlap/PREREG.md) | [Failed forecast and overlap bounds](overlap/README.md) |
 | How strong should a residual control be? | [AdamW by validation batch size](CONTROL.md) | [Same-host CPU and MPS](BACKEND.md) |
 | Is the opportunity large at 55% on a wider network? | [Frozen development design](../transferlab/PROTOCOL.md) | [Negative result](../transferlab/results/REPORT.md) · [Costs](../transferlab/results/NOTES.md) |
 | Could changing the target create apparent room to save time? | [Post hoc grid comparison](OPPORTUNITY.md) | [Raw checkpoints](../transferlab/results/attempts.jsonl) |
